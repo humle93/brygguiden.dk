@@ -7,6 +7,7 @@ Dette repo er **plan-, dokumentations- og designrepoet** for **Brygguiden** (`br
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — faser, status og hvad der er næste.
 - [`docs/DEPLOY-PLAN.md`](docs/DEPLOY-PLAN.md) — udrulningstrin mod AdSense og affiliate, kontroller, adgang og rollback.
 - [`assets/brygguiden-adsense.css`](assets/brygguiden-adsense.css) — CSS med faste annoncehøjder (0 CLS) og nordisk kaffe-æstetik.
+- [`docs/sider/`](docs/sider/) — udkast til nye tillidssider, der endnu ikke findes som grundtekst i steamgears-site (p.t. `kontakt.md`), med WordPress-felter og kontrolpunkter.
 - Grundteksterne til de første 14 sider ligger i [`humle93/steamgears-site`](https://github.com/humle93/steamgears-site/tree/main/docs/library) under `kaffeguiden-*`.
 
 ## Regler

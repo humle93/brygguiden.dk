@@ -41,7 +41,7 @@ Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, m
 | 1.1 | Engelsk skabelonindhold erstattet med dansk indhold | ✓ |
 | 1.2 | Over 20 danske guides og købsguides udgivet | ✓ |
 | 1.3 | Tillidssider: Om, Sådan tester vi, Affiliate, Privatliv og cookies i footer | ✓ |
-| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ☐ **først** |
+| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ☐ **først** — siden er live (29. nov., 97 ord, e-mail + svartid), udvidet udkast i [`docs/sider/kontakt.md`](sider/kontakt.md); **footer-link mangler** |
 | 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ☐ |
 | 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ☐ |
 
