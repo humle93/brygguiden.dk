@@ -14,7 +14,7 @@ Sitet har 32 indekserbare sider og de fleste tillidssider live. Denne plan dækk
 | FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
 | Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
 | 8 genudskrivninger (≥800 ord) — endnu ikke pushet | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
-| 10 nye sider (≥800 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
+| 10 nye sider (804–871 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
 | AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
 
 ## Trin
@@ -45,10 +45,11 @@ Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/b
 
 ### 3. Udrul kladderne (30–60 min)
 
-Alle kladder er ≥800 ord og har gyldigt FAQPage-schema. Kør først tør kørsel — den viser hvilke sider der opdateres eller oprettes:
+Alle kladder i repoet er **804–871 ord**. Kør først schema-generatoren, så hver kladde får et FAQPage-schema der matcher dens FAQ-tekst — tre kladder har det ikke inline endnu:
 
 ```bash
-python3 tools/brygguiden_push.py
+python3 tools/brygguiden_faq_schema.py   # indsætter/opdaterer FAQPage-JSON-LD
+python3 tools/brygguiden_push.py         # tør kørsel: viser mål og ordtal
 ```
 
 Med adgangskode i miljøet og `--apply` skrives de til WordPress. Nye sider oprettes som **kladde**, så intet udgives uden ejerens ja. Se [`drafts/INDEX.md`](../drafts/INDEX.md) for kortlægningen fil → punkt → slug.
@@ -74,8 +75,8 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | 32 sider hentet fra sitemap | ✓ |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
 | Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
-| Kladder under 800 ord | ✓ ingen (mindste: 803) |
-| FAQPage-schema i kladder | ✓ alle gyldige |
+| Kladder under 800 ord | ✓ ingen (mindste: 804) |
+| FAQPage-schema i kladder | ◐ 7 af 10 inline; genereres af `brygguiden_faq_schema.py` |
 | Gammelt brandnavn i brødtekst | ✗ 3 sider |
 | Gammelt brandnavn i footer | ✗ alle sider |
 | Kontakt-link i footer | ✗ mangler |
