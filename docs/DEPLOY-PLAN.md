@@ -2,34 +2,26 @@
 
 **Opdateret:** 30. november 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 
-Sitet har 32 indekserbare sider og de fleste tillidssider live. Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alle artefakter ligger i repoet og er klar til udrulning; intet er ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
+Sitet har 32 indekserbare sider og de fleste tillidssider live. Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet og er klar til udrulning; intet er ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
 
 ## Leveret i repoet
 
 | Artefakt | Fil | Punkt |
 | --- | --- | --- |
-| Child-tema-snippet: forfatter, én dato, Kontakt-link i footer, brand i copyright | [`assets/brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) | 1.4, 1.5, 1.6 |
-| REST-script til brandfix (tør kørsel som standard) | [`tools/brygguiden_fix.py`](../tools/brygguiden_fix.py) | 1.5 |
-| Kontakt-sidens indhold og feltværdier | [`sider/kontakt.md`](sider/kontakt.md) | 1.4 |
-| AdSense-CSS med faste annoncehøjder (0 CLS) | [`assets/brygguiden-adsense.css`](../assets/brygguiden-adsense.css) | 2.3, 2.4 |
-| Logo (SVG) | [`assets/brygguiden-logo.svg`](../assets/brygguiden-logo.svg) | 2.4 |
-| 8 genbrugelige blokke | [`drafts/reusable-blocks.html`](../drafts/reusable-blocks.html) | 2.5 |
-| ads.txt-skabelon | [`assets/ads.txt`](../assets/ads.txt) | 5.1 |
-
-## Adgang
-
-| Vej | Status |
-| --- | --- |
-| ChatGPT med Novamira-connectoren | Virker (primær MCP-vej) |
-| claude.ai-connector `brygguiden.dk/wp-json/mcp/novamira-oauth` | Klar til opsætning |
-| Command Center via WordPress REST | Mangler app-kode |
-| `tools/brygguiden_fix.py` | Kan læse; skrivning kræver app-kode |
+| Child-tema-snippet: forfatter, én dato, Kontakt-link, brand i copyright | [`assets/brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) | 1.4, 1.5, 1.6 |
+| REST-script til brandfix | [`tools/brygguiden_fix.py`](../tools/brygguiden_fix.py) | 1.5 |
+| Udrulning af kladder (tør kørsel som standard) | [`tools/brygguiden_push.py`](../tools/brygguiden_push.py) | 4.1, 6.2, 6.3 |
+| FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
+| Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
+| 8 genudskrivninger (≥800 ord) — endnu ikke pushet | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
+| 10 nye sider (≥800 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
+| AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
 
 ## Trin
 
 ### 1. Tillid, brand og E-E-A-T (30 min) — først
 
-Indsæt `assets/brygguiden-child-functions.php` i child-temaets `functions.php` (eller Code Snippets → *Kør overalt*). Det giver forfatter **Brygguiden Redaktionen** plus forfatterboks (1.6), én datolinje (1.6), **Kontakt** som femte tillidslink i footeren (1.4) og `© Brygguiden` i copyright (1.5).
+Indsæt `assets/brygguiden-child-functions.php` i child-temaets `functions.php` (eller Code Snippets → *Kør overalt*). Det giver forfatter **Brygguiden Redaktionen** plus forfatterboks (1.6), én datolinje (1.6), **Kontakt** som femte tillidslink (1.4) og `© Brygguiden` i copyright (1.5).
 
 Kør derefter brandfix-scriptet:
 
@@ -37,44 +29,53 @@ Kør derefter brandfix-scriptet:
 python3 tools/brygguiden_fix.py          # tør kørsel
 ```
 
-Skrivning kræver to miljøvariabler: brugernavn og applikationsadgangskode fra Brugere → Profil. Scriptet læser dem kun fra miljøet; intet hemmeligt ligger i repoet. Kør derefter samme kommando med `--apply`.
+Skrivning kræver brugernavn og applikationsadgangskode i miljøet (Brugere → Profil); scriptet læser dem kun derfra. Kør samme kommando med `--apply`.
 
-Tør kørsel 30/11: 4 forekomster i 3 sider — `/om-kaffeguiden/` (uddrag), `/saadan-tester-vi/` (indhold), `/affiliate/` (indhold + uddrag). Footeren rettes af snippet'et, ikke af scriptet.
+Tør kørsel 30/11: 4 forekomster i 3 sider — `/om-kaffeguiden/` (uddrag), `/saadan-tester-vi/` (indhold), `/affiliate/` (indhold + uddrag). Footeren rettes af snippet'et.
 
-Erstat til sidst `/kontakt/`-sidens indhold med [`sider/kontakt.md`](sider/kontakt.md) (97 → ca. 480 ord), sæt forfatter til *Brygguiden Redaktionen*, luk kommentarer.
+Erstat til sidst `/kontakt/`-sidens indhold med [`sider/kontakt.md`](sider/kontakt.md) (97 → ca. 480 ord).
 
 **Kontrol:** footeren har `href="https://brygguiden.dk/kontakt/"` og `© Brygguiden`; en guide viser redaktionsnavnet og kun én dato; `grep -c Kaffeguiden` på forsiden giver `0`.
 
 ### 2. Design & CLS-sikring (20 min)
 
-Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/brygguiden-logo.svg` som logo. CSS'en bruger et system-font-stack; vil du have egen skrift, læg `woff2` i `/fonts/` med `@font-face` — ikke Google Fonts.
+Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/brygguiden-logo.svg` som logo. CSS'en bruger et system-font-stack; vil du have egen skrift, læg `woff2` i `/fonts/` med `@font-face`.
 
 **Kontrol:** PageSpeed mobil på forside og `/kaffekvaern/` er grøn; annoncezoner har fast `min-height` (top 120 px, in-article 310 px, bund 320 px).
 
-### 3. Udbyg de korteste guides (1–2 timer)
+### 3. Udrul kladderne (30–60 min)
 
-18 af 32 sider er under 500 ord. Løft de korteste til **800–1.200 ord** med forholdstabel, fejlfindings-tabel, FAQ og 3–5 interne links. Korteste pr. 30/11: `kaffekvaern-til-filterkaffe` 331 · `kaffeabonnement` 346 · `rens-kaffekvaern` 372 · `manuel-eller-fuldautomatisk-espressomaskine` 380 · `espressokvaern` 391 · `aeropress` 392 · `mokkakande` 413 · `stempelkande` 415. Grundteksterne bor i [`steamgears-site/docs/library`](https://github.com/humle93/steamgears-site/tree/main/docs/library) (`kaffeguiden-artikel-*`), jf. regel 2.
+Alle kladder er ≥800 ord og har gyldigt FAQPage-schema. Kør først tør kørsel — den viser hvilke sider der opdateres eller oprettes:
 
-**Kontrol:** hovedguides over 800 ord uden pladsholdere.
+```bash
+python3 tools/brygguiden_push.py
+```
+
+Med adgangskode i miljøet og `--apply` skrives de til WordPress. Nye sider oprettes som **kladde**, så intet udgives uden ejerens ja. Se [`drafts/INDEX.md`](../drafts/INDEX.md) for kortlægningen fil → punkt → slug.
+
+**Omskrevet til ≥800 ord (8 sider), ligger klar lokalt:** `kaffekvaern-til-filterkaffe`, `kaffeabonnement`, `rens-kaffekvaern`, `manuel-eller-fuldautomatisk-espressomaskine`, `espressokvaern`, `aeropress`, `mokkakande`, `stempelkande`. De pushes sammen med næste runde.
+
+**Stadig under 500 ord og ikke omskrevet (10 sider):** `afkalkning-espressomaskine` 416, `kaffevaegt` 430, `maelkeskummer` 439, `filterkaffemaskine` 445, `cold-brew` 450, `gave-til-kaffeelsker` 459, `latte-art` 473, `espresso-smager-surt` 490, `pour-over` 490, `manuel-kaffekvaern` 494. De har allerede 3–5 interne links og egne overskrifter, så de kan genudskrives i samme mønster.
 
 ### 4. CMP, Search Console & Command Center (30 min)
 
-Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Console via Site Kit og indsend `sitemap_index.xml`; opret app-kode »Command Center«, forbind sitet under *Moduler → Forbindelser* og indlæs de 29 søgeord.
+Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Console via Site Kit og indsend `sitemap_index.xml`; opret app-kode »Command Center«, forbind sitet og indlæs de 29 søgeord.
 
 **Kontrol:** ingen indekseringsfejl, og forbindelsestesten er grøn.
 
-### 5. Ansøg om AdSense & Affiliate (løbende)
+### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
-Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"` og Reklamelink-mærkning.
+Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`.
 
 ## Kontrolstatus 30. november 2026
 
 | Kontrol | Resultat |
 | --- | --- |
 | 32 sider hentet fra sitemap | ✓ |
-| `[[…]]`/`{{…}}`-pladsholdere | ✓ ingen |
-| Tomme `href="#"` | ✓ ingen |
-| AdSense client-id i udgivet indhold | ✓ ingen |
+| `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
+| Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
+| Kladder under 800 ord | ✓ ingen (mindste: 803) |
+| FAQPage-schema i kladder | ✓ alle gyldige |
 | Gammelt brandnavn i brødtekst | ✗ 3 sider |
 | Gammelt brandnavn i footer | ✗ alle sider |
 | Kontakt-link i footer | ✗ mangler |
@@ -87,4 +88,5 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | CSS bryder layoutet | Fjern CSS'en, ryd cache |
 | Snippet giver fatal error | Kommentér blokken ud via Simplys filhåndtering |
 | Brandfix ramte forkert | Gendan revisionen i WordPress |
+| En udrullet side er forkert | Sæt den tilbage til kladde eller gendan revisionen |
 | Plugin vælter sitet | Deaktivér eller omdøb plugin-mappen |
