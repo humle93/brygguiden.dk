@@ -2,10 +2,26 @@
 
 Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du tilføjer en kladde.
 
-> 30/11: de 8 genudskrivninger i `drafts/genudskrivning/` er færdige og valideret i arbejdsområdet, men er endnu ikke pushet til main. Tabellen nedenfor dækker de kladder der ligger i repoet.
-
 | Fil | Roadmap-punkt | Mål-slug | Ord | Under mål? |
 | --- | --- | --- | --- | --- |
+| `drafts/genudskrivning/aeropress.html` | 4.1 — genudskrivning (live: 392 ord) | `/aeropress/` | 810 | nej |
+| `drafts/genudskrivning/afkalkning-espressomaskine.html` | 4.1 — genudskrivning (live: 416 ord) | `/afkalkning-espressomaskine/` | 847 | nej |
+| `drafts/genudskrivning/cold-brew.html` | 4.1 — genudskrivning (live: 450 ord) | `/cold-brew/` | 873 | nej |
+| `drafts/genudskrivning/espresso-smager-surt.html` | 4.1 — genudskrivning (live: 490 ord) | `/espresso-smager-surt/` | 824 | nej |
+| `drafts/genudskrivning/espressokvaern.html` | 4.1 — genudskrivning (live: 391 ord) | `/espressokvaern/` | 815 | nej |
+| `drafts/genudskrivning/filterkaffemaskine.html` | 4.1 — genudskrivning (live: 445 ord) | `/filterkaffemaskine/` | 819 | nej |
+| `drafts/genudskrivning/gave-til-kaffeelsker.html` | 4.1 — genudskrivning (live: 459 ord) | `/gave-til-kaffeelsker/` | 862 | nej |
+| `drafts/genudskrivning/kaffeabonnement.html` | 4.1 — genudskrivning (live: 346 ord) | `/kaffeabonnement/` | 804 | nej |
+| `drafts/genudskrivning/kaffekvaern-til-filterkaffe.html` | 4.1 — genudskrivning (live: 331 ord) | `/kaffekvaern-til-filterkaffe/` | 811 | nej |
+| `drafts/genudskrivning/kaffevaegt.html` | 4.1 — genudskrivning (live: 430 ord) | `/kaffevaegt/` | 869 | nej |
+| `drafts/genudskrivning/latte-art.html` | 4.1 — genudskrivning (live: 473 ord) | `/latte-art/` | 837 | nej |
+| `drafts/genudskrivning/maelkeskummer.html` | 4.1 — genudskrivning (live: 439 ord) | `/maelkeskummer/` | 856 | nej |
+| `drafts/genudskrivning/manuel-eller-fuldautomatisk-espressomaskine.html` | 4.1 — genudskrivning (live: 380 ord) | `/manuel-eller-fuldautomatisk-espressomaskine/` | 815 | nej |
+| `drafts/genudskrivning/manuel-kaffekvaern.html` | 4.1 — genudskrivning (live: 494 ord) | `/manuel-kaffekvaern/` | 840 | nej |
+| `drafts/genudskrivning/mokkakande.html` | 4.1 — genudskrivning (live: 413 ord) | `/mokkakande/` | 822 | nej |
+| `drafts/genudskrivning/pour-over.html` | 4.1 — genudskrivning (live: 490 ord) | `/pour-over/` | 869 | nej |
+| `drafts/genudskrivning/rens-kaffekvaern.html` | 4.1 — genudskrivning (live: 372 ord) | `/rens-kaffekvaern/` | 810 | nej |
+| `drafts/genudskrivning/stempelkande.html` | 4.1 — genudskrivning (live: 415 ord) | `/stempelkande/` | 802 | nej |
 | `drafts/nye-sider/bryggetid-og-ekstraktion.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/bryggetid-og-ekstraktion/` | 829 | nej |
 | `drafts/nye-sider/kaffeboenner-opbevaring.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/kaffeboenner-opbevaring/` | 822 | nej |
 | `drafts/nye-sider/kaffemaskine-med-kvaern.html` | 6.2 — kerneside (ny) | `/kaffemaskine-med-kvaern/` | 804 | nej |

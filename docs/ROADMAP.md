@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 30. november 2026 · **Status:** 17 af 38 punkter færdige (45 %) · **Klar til udrulning:** 7 punkter → 24 af 38 (63 %) når de er live · **Næste:** rul kladderne ud med `tools/brygguiden_push.py`
+**Opdateret:** 30. november 2026 · **Status:** 17 af 38 punkter færdige (45 %) · **Klar til udrulning:** 8 punkter → 25 af 38 (66 %) når de er live · **Næste:** rul kladderne ud med `tools/brygguiden_push.py`
 
 Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
@@ -16,10 +16,10 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | 1. Dansk indhold og oprydning | 3 af 6 | ◐ Klar til udrulning (1.4–1.6) |
 | 2. Design & Core Web Vitals | 3 af 5 | ◐ Klar til udrulning (2.4–2.5) |
 | 3. Command Center | 2 af 5 | ☐ Kræver applikationsadgangskode |
-| 4. AdSense-klargøring & indeksering | 0 af 4 | ☐ 4.1 delvis (8 af 18); 4.2–4.4 kræver ejer |
+| 4. AdSense-klargøring & indeksering | 0 af 4 | ◐ 4.1 klar til udrulning (18 af 18); 4.2–4.4 kræver ejer |
 | 5. Indtægt (AdSense & Affiliate) | 0 af 5 | ☐ Ejer: konti og ansøgninger |
 | 6. Vækst og dag 90 | 1 af 5 | ◐ 6.2 og 6.3 klar; 6.5 kræver dag 90 |
-| **I alt** | **17 af 38 (45 %)** | 7 ◐ klar → 63 % når udrullet |
+| **I alt** | **17 af 38 (45 %)** | 8 ◐ klar → 66 % når udrullet |
 
 ## 0. Fundament — færdig
 
@@ -71,7 +71,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live, men mangler d
 
 | # | Punkt | Status |
 | --- | --- | --- |
-| 4.1 | Udbyg 5–8 korte guides til 800–1.200 ord med tabeller, fejlfinding og FAQ | ☐ 8 af 18 sider omskrevet (≥800 ord, valideret lokalt); 10 mangler |
+| 4.1 | Udbyg 5–8 korte guides til 800–1.200 ord med tabeller, fejlfinding og FAQ | ◐ Alle 18 korte guides omskrevet til 800+ ord i `drafts/genudskrivning/` og verificeret i frisk klon (0 problem(er)). Ligger klar til push, ikke udrullet |
 | 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ☐ Kræver live-adgang |
 | 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ☐ Ejer: Google-konto |
 | 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ☐ Pladsholdere: 0 fund 30/11; CWV mangler |
