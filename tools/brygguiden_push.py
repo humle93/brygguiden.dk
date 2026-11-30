@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Brygguiden – udrulning af kladder til WordPress (roadmap 4.1, 6.2, 6.3).
+
+Læser HTML-kladderne i drafts/genudskrivning/ og drafts/nye-sider/, finder
+målsiden via slug og opdaterer eller opretter den via WordPress REST.
+
+Standard er TØR KØRSEL: intet skrives. Med --apply kræves WP_USER og
+WP_APP_PASSWORD (applikationsadgangskode fra Brugere → Profil).
+
+Brug:
+    python3 tools/brygguiden_push.py              # rapport + tør kørsel
+    python3 tools/brygguiden_push.py --min-words 0 --report-only
+    WP_USER=... WP_APP_PASSWORD=... python3 tools/brygguiden_push.py --apply
+
+Kolonnner: fil, slug, handling, ord før → efter.
+"--min-words 800" (standard) gør kørslen rød, hvis en kladde er under målet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIRS = (ROOT / "drafts" / "genudskrivning", ROOT / "drafts" / "nye-sider")
+
+BASE = os.environ.get("WP_URL", "https://brygguiden.dk").rstrip("/")
+API = f"{BASE}/wp-json/wp/v2"
+USER = os.environ.get("WP_USER", "")
+APP_PASSWORD = os.environ.get("WP_APP_PASSWORD", "")
+
+
+def request(path: str, *, method: str = "GET", payload: dict | None = None, auth: bool = True):
+    url = path if path.startswith("http") else f"{API}{path}"
+    headers = {"Accept": "application/json", "User-Agent": "brygguiden-push/1.0"}
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    if auth and USER and APP_PASSWORD:
+        token = base64.b64encode(f"{USER}:{APP_PASSWORD}".encode()).decode("ascii")
+        headers["Authorization"] = f"Basic {token}"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8") or "null")
+    except urllib.error.HTTPError as err:
+        return err.code, {"error": err.read().decode("utf-8", "replace")[:300]}
+    except Exception as err:  # netværk
+        return 0, {"error": str(err)}
+
+
+HEADER_RE = re.compile(r"<!--(.*?)-->", re.S)
+FIELD_RE = re.compile(r"^\s*([A-Za-z æøåÆØÅ-]+):\s*(.+)$", re.M)
+
+
+def parse_draft(path: Path) -> dict:
+    raw = path.read_text(encoding="utf-8")
+    m = HEADER_RE.match(raw.lstrip())
+    meta: dict[str, str] = {}
+    body = raw
+    if m:
+        for key, value in FIELD_RE.findall(m.group(1)):
+            meta[key.strip().lower()] = value.strip()
+        body = raw.lstrip()[m.end():]
+    return {
+        "path": path,
+        "meta": meta,
+        "slug": meta.get("slug", path.stem),
+        "title": meta.get("titel", path.stem),
+        "roadmap": meta.get("roadmap", ""),
+        "body": body.strip(),
+    }
+
+
+def word_count(html: str) -> int:
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"&[a-zA-Z#0-9]+;", " ", text)
+    return len([w for w in re.split(r"\s+", text) if re.search(r"\w", w)])
+
+
+def find_target(slug: str) -> tuple[str, int, int] | None:
+    """Returnerer (content_type, id, ord) for den publicerede side med slugen."""
+    for collection in ("pages", "posts"):
+        status, data = request(f"/{collection}?slug={slug}&status=any&per_page=1", auth=True)
+        if status == 200 and isinstance(data, list) and data:
+            item = data[0]
+            content = item.get("content", {})
+            html = content.get("raw") or content.get("rendered") or ""
+            return collection, int(item["id"]), word_count(html)
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Udrul Brygguiden-kladder til WordPress (tør kørsel som standard).")
+    parser.add_argument("--apply", action="store_true", help="skriv til WordPress")
+    parser.add_argument("--min-words", type=int, default=800, help="mindste ordantal pr. kladde (standard 800)")
+    parser.add_argument("--report-only", action="store_true", help="kun lokal rapport, ingen REST-kald")
+    parser.add_argument("--index", action="store_true", help="skriv drafts/INDEX.md med kortlægning fil → punkt → slug")
+    args = parser.parse_args()
+
+    if args.apply and not (USER and APP_PASSWORD):
+        print("FEJL: --apply kræver WP_USER og WP_APP_PASSWORD i miljøet.", file=sys.stderr)
+        return 2
+
+    drafts: list[dict] = []
+    for directory in DIRS:
+        if directory.is_dir():
+            drafts.extend(parse_draft(p) for p in sorted(directory.glob("*.html")))
+
+    if not drafts:
+        print("Ingen kladder fundet i drafts/genudskrivning/ eller drafts/nye-sider/.")
+        return 1
+
+    print(f"Kladder: {len(drafts)} · mål: mindst {args.min_words} ord\n")
+    print(f"{'fil':<52} {'slug':<44} {'handling':<9} {'ord'}")
+    print("-" * 118)
+
+    problems = 0
+    planned = 0
+    for draft in drafts:
+        words = word_count(draft["body"])
+        target = None if args.report_only else find_target(draft["slug"])
+        if target:
+            action = "opdater"
+            info = f"{target[2]:>4} → {words}"
+        elif args.report_only:
+            action = "?"
+            info = f"{'':>4}   {words}"
+        else:
+            action = "opret"
+            info = f"{'—':>4} → {words}"
+        flag = ""
+        if words < args.min_words:
+            flag = "  ← UNDER MÅL"
+            problems += 1
+        if re.search(r"\[(?!\s*\.\.\.)[A-Za-zæøåÆØÅ ]{3,}\]|\{\{", draft["body"]):
+            flag += "  ← PLADSHOLDER"
+            problems += 1
+        print(f"{draft['path'].relative_to(ROOT).as_posix():<52} {draft['slug']:<44} {action:<9} {info}{flag}")
+        planned += 1
+        draft["_words"] = words
+        draft["_target"] = target
+
+    print("-" * 118)
+    print(f"{planned} kladder · {problems} problem(er)")
+
+    if args.index:
+        lines = [
+            "# Kladdeindeks — brygguiden.dk",
+            "",
+            "Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du tilføjer en kladde.",
+            "",
+            "| Fil | Roadmap-punkt | Mål-slug | Ord | Under mål? |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        for draft in drafts:
+            flag = "ja" if draft["_words"] < args.min_words else "nej"
+            lines.append(
+                f"| `{draft['path'].relative_to(ROOT).as_posix()}` | {draft['roadmap'] or '—'} | `/{draft['slug']}/` | {draft['_words']} | {flag} |"
+            )
+        lines.append("")
+        (ROOT / "drafts" / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
+        print("Skrev drafts/INDEX.md")
+
+    if args.report_only:
+        return 1 if problems else 0
+
+    if not args.apply:
+        print(f"\nTØR KØRSEL – intet er ændret. {planned} kladder ville blive opdateret/oprettet med --apply.")
+        return 1 if problems else 0
+
+    failures = 0
+    for draft in drafts:
+        payload = {
+            "title": draft["title"],
+            "slug": draft["slug"],
+            "content": draft["body"],
+            "status": "draft" if draft["_target"] is None else "publish",
+        }
+        if draft["_target"]:
+            collection, item_id, _ = draft["_target"]
+            status, body = request(f"/{collection}/{item_id}", method="POST", payload=payload)
+        else:
+            status, body = request("/pages", method="POST", payload=payload)
+        if status in (200, 201):
+            print(f"  OK   {draft['slug']} ({draft['_words']} ord)")
+        else:
+            failures += 1
+            print(f"  FEJL {draft['slug']}: HTTP {status} {body}")
+
+    print(f"\nFærdig: {len(drafts) - failures} udrullet, {failures} fejlede.")
+    return 1 if failures or problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
