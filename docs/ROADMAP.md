@@ -74,13 +74,13 @@ Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, m
 | 4.1 | Udbyg 5–8 korte guides (bl.a. `/mokkakande/` på ~350–400 ord) til 800–1.200 ord med tabeller, fejlfinding og FAQ | ☐ |
 | 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ☐ |
 | 4.3 | Site Kit forbundet, Search Console bekræftet og `sitemap_index.xml` indsendt | ☐ |
-| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ◐ Pladsholder-kontrollen er kørt 30/11 (0 fund); Core Web Vitals mangler måling |
+| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ☐ Pladsholdere: 0 fund 30/11; CWV mangler |
 
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status |
 | --- | --- | --- |
-| 5.1 | Ansøg om Google AdSense + `ads.txt` i roden | ◐ [`assets/ads.txt`](../assets/ads.txt) klar; mangler publisher-id og upload |
+| 5.1 | Ansøg om Google AdSense + `ads.txt` i roden | ☐ Skabelon klar; mangler id + ansøgning |
 | 5.2 | AdSense forbundet i Command Center (Sites & AdSense) | ☐ |
 | 5.3 | Konto hos Partner-Ads og ansøgning til kaffebutikkernes programmer | ☐ |
 | 5.4 | Konto hos Adtraction (evt. Awin og Daisycon) | ☐ |
