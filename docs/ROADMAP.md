@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 30. november 2026 · **Status:** 23 af 38 punkter færdige (61 %) · **Næste:** Samtykkebanner (TCF v2.2), Search Console-sitemap, PageSpeed-kontrol og godkendelse af 11 nye kladder
+**Opdateret:** 30. november 2026 · **Status:** 26 af 38 punkter færdige (68 %) · **Næste:** Samtykkebanner (TCF v2.2), Search Console-sitemap og AdSense-ansøgning
 
 Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
@@ -14,10 +14,10 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | 1. Dansk indhold og oprydning | 6 af 6 | Færdig |
 | 2. Design & Core Web Vitals | 5 af 5 | Færdig |
 | 3. Command Center | 2 af 5 | I gang |
-| 4. AdSense-klargøring & indeksering | 1 af 4 | **Næste** |
+| 4. AdSense-klargøring & indeksering | 2 af 4 | **Næste** |
 | 5. Indtægt (AdSense & Affiliate) | 0 af 5 | Venter på fase 4 |
-| 6. Vækst og dag 90 | 1 af 5 | Planlagt |
-| **I alt** | **23 af 38 (61 %)** | |
+| 6. Vækst og dag 90 | 3 af 5 | I gang |
+| **I alt** | **26 af 38 (68 %)** | |
 
 ## 0. Fundament — færdig
 
@@ -72,7 +72,7 @@ Alle punkter verificeret på det levende site 30. november 2026 (via Novamira).
 | 4.1 | Udbyg 5–8 korte guides (bl.a. `/mokkakande/` på ~350–400 ord) til 800–1.200 ord med tabeller, fejlfinding og FAQ | ✓ Alle 18 genudskrivninger live 30. nov. (802–873 ord, FAQ-schema, Rank Math-felter) |
 | 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ☐ Complianz er aktiv, men guiden er ikke gennemført og TCF er slået fra. Alternativ: Googles eget CMP i AdSense → Privatliv og meddelelser |
 | 4.3 | Site Kit forbundet, Search Console bekræftet og `sitemap_index.xml` indsendt | ☐ Site Kit og Search Console-property er forbundet; indsendelse af sitemap mangler at blive bekræftet i Search Console |
-| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ☐ Pladsholdere og døde links: 0 (33 sider, 47 interne links, 30. nov.). PageSpeed mangler (API-kvote opbrugt) |
+| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ✓ Pladsholdere og døde links: 0 (44 sider, 30. nov.). Lighthouse 12 mobil (lab) efter ydelsesrettelser: ydelse 95–99, LCP 1,2–1,8 s, CLS 0, tilgængelighed/SEO/best practices 100 på 6 sider (før: forside 41, LCP 5,5 s). PSI-feltdata mangler (API-kvote opbrugt) |
 
 ## 5. Indtægt (AdSense & Affiliate)
 
@@ -89,8 +89,8 @@ Alle punkter verificeret på det levende site 30. november 2026 (via Novamira).
 | # | Punkt | Status |
 | --- | --- | --- |
 | 6.1 | Søgeordskort for de første 20 sider (OpenSEO) | ✓ |
-| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ☐ Espressomaskine og Kaffevægt er live; 4 sammenligninger ligger som kladder i WordPress og venter på ejerens ja |
-| 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter kaffe, afkalkning, vandtemperatur m.fl.) | ☐ 7 kladder i WordPress (6 fra `nye-sider/` + `01-hvor-meget-kaffe-pr-kop`); `02`–`04` er under 400 ord og skal udbygges |
+| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ✓ Espressomaskine og Kaffevægt live; sammenligningerne Sage vs. DeLonghi Dedica, Stempelkande vs. pour over, Kapselkaffe vs. hele bønner og Lys vs. mørk ristning udgivet 30. nov. efter ejerens ja |
+| 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter kaffe, afkalkning, vandtemperatur m.fl.) | ✓ 10 live: 7 udgivet 30. nov. (dosering, bryggetid/ekstraktion, vandtemperatur, koffein, opbevaring, vandfilter, kaffemaskine med kværn; 787–886 ord) + sur espresso, bitter kaffe og afkalkning |
 | 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ☐ |
 | 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche. Krav: placering 4–30 på mindst 10 søgeord og de første klik på `/go/` | ☐ |
 

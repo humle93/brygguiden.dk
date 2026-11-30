@@ -378,3 +378,54 @@ add_action(
 	},
 	1
 );
+
+/* =========================================================
+ * 14. YDELSE (30. nov. 2026)
+ * Emoji-scripts, jQuery Migrate og sprogskifter-assets fjernes,
+ * scripts defer'es, logoet indlæses med det samme (LCP).
+ * ========================================================= */
+add_action( 'init', function () {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+} );
+
+add_action( 'wp_default_scripts', function ( $scripts ) {
+	if ( is_admin() || empty( $scripts->registered['jquery'] ) ) {
+		return;
+	}
+	$scripts->registered['jquery']->deps = array_diff( $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	// Sitet har kun dansk – sprogskifteren fra TranslatePress er skjult og unødvendig.
+	wp_dequeue_script( 'trp-language-switcher-js-v2' );
+	wp_dequeue_style( 'trp-language-switcher-v2' );
+	foreach ( array( 'jquery-core', 'jquery', 'ta_main_js', 'generate-menu' ) as $handle ) {
+		if ( wp_script_is( $handle, 'registered' ) ) {
+			wp_script_add_data( $handle, 'strategy', 'defer' );
+		}
+	}
+}, 999 );
+
+add_filter( 'generate_logo_attributes', function ( $attr ) {
+	$attr['width']         = '320';
+	$attr['height']        = '72';
+	$attr['fetchpriority'] = 'high';
+	$attr['decoding']      = 'async';
+	return $attr;
+} );
+
+add_filter( 'w3tc_lazyload_excludes', function ( $excludes ) {
+	$excludes   = (array) $excludes;
+	$excludes[] = 'is-logo-image';
+	return $excludes;
+} );
+
+add_filter( 'wp_revisions_to_keep', function () {
+	return 10;
+} );

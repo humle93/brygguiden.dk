@@ -20,11 +20,28 @@ Backup før ændringerne: database-dump `/var/www/brygguiden.dk/backup-2026-11-3
 | Trin | Resultat |
 | --- | --- |
 | 1. Tillid, brand og E-E-A-T | Færdig: Kontakt-side (576 ord) + footer-link, »© Brygguiden«, logo, én dato, forfatterboks, `/author/redaktionen/` |
-| 2. Design & CLS-sikring | Komponent- og annonce-CSS i child-temaet ([`assets/child-theme/`](../assets/child-theme/)); PageSpeed-kontrol mangler |
+| 2. Design & CLS-sikring | Færdig: komponent- og annonce-CSS i child-temaet ([`assets/child-theme/`](../assets/child-theme/)) + ydelsespakke (se nedenfor) |
 | 3. Udbyg de korteste guides | Færdig: 18 genudskrivninger live (802–873 ord). Links til upublicerede sider vises som tekst, til målsiden udgives |
-| Nye sider (6.2/6.3) | 11 kladder oprettet i WordPress (ID 341–351) — **venter på ejerens ja** |
+| Nye sider (6.2/6.3) | Færdig: 11 artikler (ID 341–351) udgivet efter ejerens ja; alle 44 sitemap-URL'er svarer 200 |
 | 4. CMP, Search Console | Mangler: Complianz-guide/TCF, sitemap i Search Console |
 | 5. AdSense & affiliate | Mangler: AdSense-konto i Site Kit er ikke sat op, så `ads.txt` kan ikke udfyldes endnu |
+
+### Ydelsespakke (30. nov. 2026)
+
+Backup: `themes/kaffeguiden/backup/functions-20261130-pre-ydelse.php` og `/var/www/brygguiden.dk/htaccess-20261130-pre-ydelse.bak`.
+
+| Ændring | Hvor |
+| --- | --- |
+| Site Kit-modulet »Sign in with Google« slået fra (blokerede 1,2–1,7 s) | Site Kit-moduler |
+| Emoji-scripts og jQuery Migrate fjernet; jQuery, ThirstyAffiliates og menu-JS indlæses med `defer` | `functions.php` afsnit 14 |
+| TranslatePress-sprogskifterens CSS/JS fjernet (sitet har kun dansk) | `functions.php` afsnit 14 |
+| Logo uden lazy-load, `fetchpriority="high"`, `width`/`height`; logobredde 300 px | `functions.php` + GeneratePress |
+| Browsercache 1 år for CSS/JS/billeder (før 10 min) | `.htaccess`, blok »Brygguiden browsercache« |
+| Linkfarve `#9a5428` (5,7:1, før 4,0:1) og læsbart aktivt menupunkt | Ekstra CSS + GeneratePress-farver |
+| Rank Math: ubrugte moduler (WooCommerce, BuddyPress, bbPress, ACF, Web Stories) slået fra; standard-delingsbillede 1200×630 og organisationslogo | Rank Math |
+| Maks. 10 revisioner pr. indlæg; udløbne transients ryddet | `functions.php` / database |
+
+Lighthouse 12 mobil (lab): forside 41 → 97, LCP 5,5 → 1,7 s; artikler 76 → 95–99, CLS 0,18 → 0.
 
 Bemærk: Redirection-pluginets databasetabeller findes ikke (opsætningsguiden er ikke kørt); 301 for forfatter-URL'en ligger derfor i child-temaets `functions.php`.
 
