@@ -13,7 +13,7 @@ Sitet har 32 indekserbare sider og de fleste tillidssider live. Denne plan dækk
 | Udrulning af kladder (tør kørsel som standard) | [`tools/brygguiden_push.py`](../tools/brygguiden_push.py) | 4.1, 6.2, 6.3 |
 | FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
 | Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
-| 8 genudskrivninger (≥800 ord) — endnu ikke pushet | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
+| 18 genudskrivninger (802–873 ord) — på main, endnu ikke pushet | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
 | 10 nye sider (804–871 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
 | AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
 
@@ -45,18 +45,17 @@ Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/b
 
 ### 3. Udrul kladderne (30–60 min)
 
-Alle kladder i repoet er **804–871 ord**. Kør først schema-generatoren, så hver kladde får et FAQPage-schema der matcher dens FAQ-tekst — tre kladder har det ikke inline endnu:
+Alle 28 kladder i repoet er **802–873 ord**. Så snart `WP_USER` og `WP_APP_PASSWORD` findes i miljøet, udrulles hele leverancen i denne rækkefølge — først FAQ-schema-værktøjet, så push-scriptet:
 
 ```bash
-python3 tools/brygguiden_faq_schema.py   # indsætter/opdaterer FAQPage-JSON-LD
-python3 tools/brygguiden_push.py         # tør kørsel: viser mål og ordtal
+python3 tools/brygguiden_faq_schema.py            # indsætter/opdaterer FAQPage-JSON-LD
+python3 tools/brygguiden_push.py                  # tør kørsel: viser mål og ordtal
+python3 tools/brygguiden_push.py --apply          # skriver til WordPress
 ```
 
-Med adgangskode i miljøet og `--apply` skrives de til WordPress. Nye sider oprettes som **kladde**, så intet udgives uden ejerens ja. Se [`drafts/INDEX.md`](../drafts/INDEX.md) for kortlægningen fil → punkt → slug.
+De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 10 nye sider oprettes som **kladde**, så intet udgives uden ejerens ja.
 
-**Omskrevet til ≥800 ord (8 sider), ligger klar lokalt:** `kaffekvaern-til-filterkaffe`, `kaffeabonnement`, `rens-kaffekvaern`, `manuel-eller-fuldautomatisk-espressomaskine`, `espressokvaern`, `aeropress`, `mokkakande`, `stempelkande`. De pushes sammen med næste runde.
-
-**Stadig under 500 ord og ikke omskrevet (10 sider):** `afkalkning-espressomaskine` 416, `kaffevaegt` 430, `maelkeskummer` 439, `filterkaffemaskine` 445, `cold-brew` 450, `gave-til-kaffeelsker` 459, `latte-art` 473, `espresso-smager-surt` 490, `pour-over` 490, `manuel-kaffekvaern` 494. De har allerede 3–5 interne links og egne overskrifter, så de kan genudskrives i samme mønster.
+**Genudskrevet til 800+ ord i `drafts/genudskrivning/` (18 sider, alle erstatter deres live-slug):** `aeropress` 810, `afkalkning-espressomaskine` 847, `cold-brew` 873, `espresso-smager-surt` 824, `espressokvaern` 815, `filterkaffemaskine` 819, `gave-til-kaffeelsker` 862, `kaffeabonnement` 804, `kaffekvaern-til-filterkaffe` 811, `kaffevaegt` 869, `latte-art` 837, `maelkeskummer` 856, `manuel-eller-fuldautomatisk-espressomaskine` 815, `manuel-kaffekvaern` 840, `mokkakande` 822, `pour-over` 869, `rens-kaffekvaern` 810, `stempelkande` 802. Verificeret i frisk klon 30/11: 28 kladder, 0 problem(er).
 
 ### 4. CMP, Search Console & Command Center (30 min)
 
@@ -75,8 +74,8 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | 32 sider hentet fra sitemap | ✓ |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
 | Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
-| Kladder under 800 ord | ✓ ingen (mindste: 804) |
-| FAQPage-schema i kladder | ◐ 7 af 10 inline; genereres af `brygguiden_faq_schema.py` |
+| Kladder under 800 ord | ✓ ingen (mindste: 802, 28 kladder) |
+| FAQPage-schema i kladder | ◐ 25 af 28 inline; genereres af `brygguiden_faq_schema.py` |
 | Gammelt brandnavn i brødtekst | ✗ 3 sider |
 | Gammelt brandnavn i footer | ✗ alle sider |
 | Kontakt-link i footer | ✗ mangler |
