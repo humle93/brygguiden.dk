@@ -1,0 +1,5 @@
+# ads.txt — brygguiden.dk
+# Udfyld når AdSense-kontoen er godkendt: erstat pub-XXXXXXXXXXXXXXXX med
+# publisher-id'et fra Google AdSense (Konto → Kontooplysninger).
+# Google kræver linjen i roden: https://brygguiden.dk/ads.txt
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
