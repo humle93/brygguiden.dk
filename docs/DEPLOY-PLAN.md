@@ -1,6 +1,6 @@
 # Deployplan — brygguiden.dk (AdSense & Monetisering)
 
-**Opdateret:** 29. november 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+**Opdateret:** 30. november 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 
 Sitet har allerede over 20 danske guides og de fleste tillidssider live. Denne plan dækker de sidste tekniske og indholdsmæssige trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate-omsætning.
 
@@ -10,7 +10,23 @@ Sitet har allerede over 20 danske guides og de fleste tillidssider live. Denne p
 | --- | --- | --- |
 | ChatGPT med Novamira-connectoren | Virker | Primær MCP-vej |
 | claude.ai-connector `https://brygguiden.dk/wp-json/mcp/novamira-oauth` | Klar til opsætning | Tilføjes i claude.ai → Indstillinger → Connectors |
+| Novamira CLI (OAuth, enhedskode) | Virker | Brugt til udrulningen 30. nov. 2026 |
 | Command Center (WordPress REST API) | Mangler app-kode | Kræver applikationsadgangskode under Brugere → Profil |
+
+## Udrullet 30. november 2026
+
+Backup før ændringerne: database-dump `/var/www/brygguiden.dk/backup-2026-11-30-pre-roadmap.sql` (uden for webroden) og `wp-content/themes/kaffeguiden/backup/functions-20261130.php` + `style-20261130.css`.
+
+| Trin | Resultat |
+| --- | --- |
+| 1. Tillid, brand og E-E-A-T | Færdig: Kontakt-side (576 ord) + footer-link, »© Brygguiden«, logo, én dato, forfatterboks, `/author/redaktionen/` |
+| 2. Design & CLS-sikring | Komponent- og annonce-CSS i child-temaet ([`assets/child-theme/`](../assets/child-theme/)); PageSpeed-kontrol mangler |
+| 3. Udbyg de korteste guides | Færdig: 18 genudskrivninger live (802–873 ord). Links til upublicerede sider vises som tekst, til målsiden udgives |
+| Nye sider (6.2/6.3) | 11 kladder oprettet i WordPress (ID 341–351) — **venter på ejerens ja** |
+| 4. CMP, Search Console | Mangler: Complianz-guide/TCF, sitemap i Search Console |
+| 5. AdSense & affiliate | Mangler: AdSense-konto i Site Kit er ikke sat op, så `ads.txt` kan ikke udfyldes endnu |
+
+Bemærk: Redirection-pluginets databasetabeller findes ikke (opsætningsguiden er ikke kørt); 301 for forfatter-URL'en ligger derfor i child-temaets `functions.php`.
 
 ## Trin mod AdSense-godkendelse
 

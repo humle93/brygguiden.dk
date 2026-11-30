@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 29. november 2026 · **Status:** 17 af 38 punkter færdige (45 %) · **Næste:** Kontakt-side, brandnavn (Brygguiden), forfatter/dato-fix og AdSense-klargøring
+**Opdateret:** 30. november 2026 · **Status:** 23 af 38 punkter færdige (61 %) · **Næste:** Samtykkebanner (TCF v2.2), Search Console-sitemap, PageSpeed-kontrol og godkendelse af 11 nye kladder
 
 Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
@@ -11,13 +11,13 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | Fase | Færdig | Status |
 | --- | --- | --- |
 | 0. Fundament | 8 af 8 | Færdig |
-| 1. Dansk indhold og oprydning | 3 af 6 | **Næste — før AdSense** |
-| 2. Design & Core Web Vitals | 3 af 5 | I gang |
+| 1. Dansk indhold og oprydning | 6 af 6 | Færdig |
+| 2. Design & Core Web Vitals | 5 af 5 | Færdig |
 | 3. Command Center | 2 af 5 | I gang |
-| 4. AdSense-klargøring & indeksering | 0 af 4 | Venter på fase 1–2 |
+| 4. AdSense-klargøring & indeksering | 1 af 4 | **Næste** |
 | 5. Indtægt (AdSense & Affiliate) | 0 af 5 | Venter på fase 4 |
 | 6. Vækst og dag 90 | 1 af 5 | Planlagt |
-| **I alt** | **17 af 38 (45 %)** | |
+| **I alt** | **23 af 38 (61 %)** | |
 
 ## 0. Fundament — færdig
 
@@ -32,18 +32,18 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | 0.7 | Dubletterne rankingCoach, iubenda og MonsterInsights er slået fra | ✓ |
 | 0.8 | Sitemap (`/sitemap_index.xml`) og `robots.txt` svarer | ✓ |
 
-## 1. Dansk indhold og oprydning — næste
+## 1. Dansk indhold og oprydning — færdig
 
-Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, men mangler de sidste rettelser før AdSense-ansøgning.
+Alle punkter verificeret på det levende site 30. november 2026 (via Novamira).
 
 | # | Punkt | Status |
 | --- | --- | --- |
 | 1.1 | Engelsk skabelonindhold erstattet med dansk indhold | ✓ |
 | 1.2 | Over 20 danske guides og købsguides udgivet | ✓ |
 | 1.3 | Tillidssider: Om, Sådan tester vi, Affiliate, Privatliv og cookies i footer | ✓ |
-| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ☐ **først** |
-| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ☐ |
-| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ☐ |
+| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ✓ 576 ord fra [`sider/kontakt.md`](sider/kontakt.md), Kontakt er 5. link i footeren |
+| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ✓ SVG-logo i headeren, »© Brygguiden 2026«, temanavn, tekst og Rank Math-beskrivelser. Slug `/om-kaffeguiden/` og temamappen `kaffeguiden` er bevaret med vilje |
+| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ✓ »Redaktionen på Brygguiden«, `/author/redaktionen/` (301 fra `/author/humle91/`), én dato »Opdateret: …« og forfatterboks |
 
 ## 2. Design & Core Web Vitals
 
@@ -52,8 +52,8 @@ Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, m
 | 2.1 | GeneratePress og child-tema installeret | ✓ |
 | 2.2 | Dansk sprog på hele sitet (`html lang="da-DK"`) | ✓ |
 | 2.3 | AdSense-optimeret CSS med faste annoncehøjder (CLS < 0,1) skrevet (`assets/brygguiden-adsense.css`) | ✓ |
-| 2.4 | CSS rullet ud i child-temaet + lokal skrift og Brygguiden-logo | ☐ |
-| 2.5 | Genbrugelige blokke: affiliate-linje, produktboks, »Du skal bruge«-boks, FAQ | ☐ |
+| 2.4 | CSS rullet ud i child-temaet + lokal skrift og Brygguiden-logo | ✓ Komponent- og annonce-CSS (`bg-brew-box`, `bg-ad-*` med fast `min-height`) i child-temaet, systemskrift (ingen eksterne fonte), logo. Kopi i [`assets/child-theme/`](../assets/child-theme/) |
+| 2.5 | Genbrugelige blokke: affiliate-linje, produktboks, »Du skal bruge«-boks, FAQ | ✓ Blokmønstre i kategorien Kaffeguiden: affiliate-linje, produktboks, du-skal-bruge, annonceplads og FAQ |
 
 ## 3. Command Center
 
@@ -69,10 +69,10 @@ Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, m
 
 | # | Punkt | Status |
 | --- | --- | --- |
-| 4.1 | Udbyg 5–8 korte guides (bl.a. `/mokkakande/` på ~350–400 ord) til 800–1.200 ord med tabeller, fejlfinding og FAQ | ☐ |
-| 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ☐ |
-| 4.3 | Site Kit forbundet, Search Console bekræftet og `sitemap_index.xml` indsendt | ☐ |
-| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ☐ |
+| 4.1 | Udbyg 5–8 korte guides (bl.a. `/mokkakande/` på ~350–400 ord) til 800–1.200 ord med tabeller, fejlfinding og FAQ | ✓ Alle 18 genudskrivninger live 30. nov. (802–873 ord, FAQ-schema, Rank Math-felter) |
+| 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ☐ Complianz er aktiv, men guiden er ikke gennemført og TCF er slået fra. Alternativ: Googles eget CMP i AdSense → Privatliv og meddelelser |
+| 4.3 | Site Kit forbundet, Search Console bekræftet og `sitemap_index.xml` indsendt | ☐ Site Kit og Search Console-property er forbundet; indsendelse af sitemap mangler at blive bekræftet i Search Console |
+| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde Core Web Vitals | ☐ Pladsholdere og døde links: 0 (33 sider, 47 interne links, 30. nov.). PageSpeed mangler (API-kvote opbrugt) |
 
 ## 5. Indtægt (AdSense & Affiliate)
 
@@ -89,8 +89,8 @@ Sitet har over 20 danske guides/købsguides og de vigtigste tillidssider live, m
 | # | Punkt | Status |
 | --- | --- | --- |
 | 6.1 | Søgeordskort for de første 20 sider (OpenSEO) | ✓ |
-| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ☐ |
-| 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter kaffe, afkalkning, vandtemperatur m.fl.) | ☐ |
+| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ☐ Espressomaskine og Kaffevægt er live; 4 sammenligninger ligger som kladder i WordPress og venter på ejerens ja |
+| 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter kaffe, afkalkning, vandtemperatur m.fl.) | ☐ 7 kladder i WordPress (6 fra `nye-sider/` + `01-hvor-meget-kaffe-pr-kop`); `02`–`04` er under 400 ord og skal udbygges |
 | 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ☐ |
 | 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche. Krav: placering 4–30 på mindst 10 søgeord og de første klik på `/go/` | ☐ |
 

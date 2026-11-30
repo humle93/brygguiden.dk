@@ -1,0 +1,55 @@
+
+/* 13. BRYGGUIDEN-KOMPONENTER (roadmap 2.4/2.5) =============================
+   Klasser brugt i kladderne (drafts/) og forfatterboksen fra functions.php.
+   Annoncezoner har fast min-height, så CLS forbliver under 0,1.
+   ========================================================================= */
+
+.bg-brew-box {
+	background: var(--kg-flade-let, #FAF6F0);
+	border: 1px solid var(--kg-flade, #F3ECE2);
+	border-left: 4px solid var(--kg-accent, #8B5A2B);
+	border-radius: 10px;
+	padding: 1.1rem 1.35rem;
+	margin: 1.75rem 0;
+}
+.bg-brew-box > :first-child { margin-top: 0; }
+.bg-brew-box > :last-child { margin-bottom: 0; }
+.bg-brew-box ul { margin-bottom: 0; }
+
+.bg-author-box {
+	margin-top: 2.5rem;
+	font-size: 0.95rem;
+}
+.bg-author-box p { margin-bottom: 0.5em; }
+
+.bg-ad-slot,
+.bg-ad-top,
+.bg-ad-in-article,
+.bg-ad-bottom {
+	display: block;
+	width: 100%;
+	min-height: 280px;
+	margin: 2rem auto;
+	background: var(--kg-flade-let, #FAF6F0);
+	position: relative;
+	contain: layout;
+}
+.bg-ad-top { min-height: 100px; }
+.bg-ad-slot::before,
+.bg-ad-top::before,
+.bg-ad-in-article::before,
+.bg-ad-bottom::before {
+	content: "ANNONCE";
+	position: absolute;
+	top: -1.25rem;
+	left: 0;
+	font-size: 0.7rem;
+	letter-spacing: 0.08em;
+	color: var(--kg-tekst-3, #6B5F53);
+}
+@media (min-width: 769px) {
+	.bg-ad-top { min-height: 250px; }
+}
+
+/* Kun ét sprog (da_DK): skjul TranslatePress' flydende sprogvælger, der dækker teksten på mobil. */
+.trp-floating-switcher { display: none !important; }
