@@ -51,7 +51,6 @@ function bg_editorial_author_name( $name ) {
 }
 add_filter( 'the_author', 'bg_editorial_author_name', 10, 1 );
 add_filter( 'get_the_author_display_name', 'bg_editorial_author_name', 10, 1 );
-add_filter( 'generate_post_author_output', 'bg_editorial_author_name', 10, 1 );
 
 /**
  * Kort forfatterboks efter indholdet på indlæg (E-E-A-T).
@@ -72,13 +71,13 @@ function bg_author_box() {
 add_action( 'generate_after_entry_content', 'bg_author_box', 10 );
 
 /* ---------------------------------------------------------------------------
- * 1.6 – Én dato: skjul "Publiceret" og vis "Opdateret: …"
+ * 1.6 – Én dato: "Publiceret" eller "Opdateret", aldrig begge
  * ------------------------------------------------------------------------- */
 
 /**
  * Erstatter temaets dobbelte datovisning med ét tydeligt format.
  *
- * @param string $output      Færdig HTML fra GeneratePress.
+ * @param string $output      Ubrugt; GeneratePress' HTML erstattes helt.
  * @param string $time_string Ubrugt; bevares for filter-signaturen.
  * @return string
  */
