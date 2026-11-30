@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brygguiden" viewBox="0 0 320 72" width="320" height="72">
+  <title>Brygguiden</title>
+  <!-- Kop med dråbe -->
+  <g fill="none" stroke="#b5651d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 22h34v20a15 15 0 0 1-15 15H23A15 15 0 0 1 8 42V22Z"/>
+    <path d="M42 28h7a8 8 0 0 1 0 16h-7"/>
+    <path d="M17 13c0-3 3-3 3-6M28 13c0-3 3-3 3-6"/>
+  </g>
+  <!-- Dråbe -->
+  <path d="M26 34c0 0 7 7 7 11a7 7 0 0 1-14 0c0-4 7-11 7-11Z" fill="#b5651d"/>
+  <!-- Ordmaerke -->
+  <text x="66" y="47" fill="#231c18" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="0.5">Brygguiden</text>
+</svg>
