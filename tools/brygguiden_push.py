@@ -2,7 +2,12 @@
 """Brygguiden – udrulning af kladder til WordPress (roadmap 4.1, 6.2, 6.3).
 
 Læser HTML-kladderne i drafts/genudskrivning/ og drafts/nye-sider/, finder
-målsiden via slug og opdaterer eller opretter den via WordPress REST.
+målsiden via slug og opretter eller opdaterer den via WordPress REST.
+
+VIKTIGT: scriptet skriver ALTID kladder. Også når målsiden findes i forvejen.
+Det følger repoets regel 1 ("altid kladde først"): en publiceret side må ikke
+ændres af en automatisk kørsel. Publicering sker gennem broen med en signeret
+godkendelse — se docs/BRIDGE-CONTRACT.md og tools/job_runner.py --publish.
 
 Standard er TØR KØRSEL: intet skrives. Med --apply kræves WP_USER og
 WP_APP_PASSWORD (applikationsadgangskode fra Brugere → Profil).
@@ -12,7 +17,7 @@ Brug:
     python3 tools/brygguiden_push.py --min-words 0 --report-only
     WP_USER=... WP_APP_PASSWORD=... python3 tools/brygguiden_push.py --apply
 
-Kolonnner: fil, slug, handling, ord før → efter.
+Kolonner: fil, slug, handling, ord før → efter.
 "--min-words 800" (standard) gør kørslen rød, hvis en kladde er under målet.
 """
 
@@ -35,6 +40,10 @@ BASE = os.environ.get("WP_URL", "https://brygguiden.dk").rstrip("/")
 API = f"{BASE}/wp-json/wp/v2"
 USER = os.environ.get("WP_USER", "")
 APP_PASSWORD = os.environ.get("WP_APP_PASSWORD", "")
+
+
+# Al skrivning går gennem denne status. Den er ikke en parameter med vilje.
+DRAFT_STATUS = "draft"
 
 
 def request(path: str, *, method: str = "GET", payload: dict | None = None, auth: bool = True):
@@ -89,7 +98,7 @@ def word_count(html: str) -> int:
 
 
 def find_target(slug: str) -> tuple[str, int, int] | None:
-    """Returnerer (content_type, id, ord) for den publicerede side med slugen."""
+    """Returnerer (content_type, id, ord) for den side, der har slugen."""
     for collection in ("pages", "posts"):
         status, data = request(f"/{collection}?slug={slug}&status=any&per_page=1", auth=True)
         if status == 200 and isinstance(data, list) and data:
@@ -101,8 +110,8 @@ def find_target(slug: str) -> tuple[str, int, int] | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Udrul Brygguiden-kladder til WordPress (tør kørsel som standard).")
-    parser.add_argument("--apply", action="store_true", help="skriv til WordPress")
+    parser = argparse.ArgumentParser(description="Udrul Brygguiden-kladder til WordPress som kladder (tør kørsel som standard).")
+    parser.add_argument("--apply", action="store_true", help="skriv til WordPress (altid som kladde)")
     parser.add_argument("--min-words", type=int, default=800, help="mindste ordantal pr. kladde (standard 800)")
     parser.add_argument("--report-only", action="store_true", help="kun lokal rapport, ingen REST-kald")
     parser.add_argument("--index", action="store_true", help="skriv drafts/INDEX.md med kortlægning fil → punkt → slug")
@@ -131,7 +140,7 @@ def main() -> int:
         words = word_count(draft["body"])
         target = None if args.report_only else find_target(draft["slug"])
         if target:
-            action = "opdater"
+            action = "kladde"
             info = f"{target[2]:>4} → {words}"
         elif args.report_only:
             action = "?"
@@ -176,7 +185,7 @@ def main() -> int:
         return 1 if problems else 0
 
     if not args.apply:
-        print(f"\nTØR KØRSEL – intet er ændret. {planned} kladder ville blive opdateret/oprettet med --apply.")
+        print(f"\nTØR KØRSEL – intet er ændret. {planned} kladder ville blive oprettet/opdateret som kladder med --apply.")
         return 1 if problems else 0
 
     failures = 0
@@ -185,7 +194,7 @@ def main() -> int:
             "title": draft["title"],
             "slug": draft["slug"],
             "content": draft["body"],
-            "status": "draft" if draft["_target"] is None else "publish",
+            "status": DRAFT_STATUS,
         }
         if draft["_target"]:
             collection, item_id, _ = draft["_target"]
@@ -193,12 +202,13 @@ def main() -> int:
         else:
             status, body = request("/pages", method="POST", payload=payload)
         if status in (200, 201):
-            print(f"  OK   {draft['slug']} ({draft['_words']} ord)")
+            print(f"  OK   {draft['slug']} ({draft['_words']} ord) — gemt som kladde")
         else:
             failures += 1
             print(f"  FEJL {draft['slug']}: HTTP {status} {body}")
 
-    print(f"\nFærdig: {len(drafts) - failures} udrullet, {failures} fejlede.")
+    print(f"\nFærdig: {len(drafts) - failures} skrevet som kladde, {failures} fejlede.")
+    print("Publicering kræver en signeret godkendelse gennem broen.")
     return 1 if failures or problems else 0
 
 
