@@ -13,10 +13,11 @@ Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). 
 | Udrulning af kladder (tør kørsel som standard) | [`tools/brygguiden_push.py`](../tools/brygguiden_push.py) | 4.1, 6.2, 6.3 |
 | FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
 | Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
-| 18 genudskrivninger (802–873 ord) — på main, endnu ikke pushet | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
-| 10 nye sider (804–871 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
-| 20 nye guides, batch 2 (803–1.086 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.6 |
-| 8 tillids- og struktursider (816–872 ord) — på main | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
+| 18 genudskrivninger (802–873 ord) | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
+| 10 nye sider (804–871 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
+| 20 nye guides, batch 2 (803–1.086 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.6 |
+| 8 tillids- og struktursider (816–872 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
+| 8 opsætningssider (804–845 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 3.3–3.5, 4.3, 5.2–5.4, 6.5 |
 | AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
 
 ## Trin
@@ -35,7 +36,7 @@ Skrivning kræver brugernavn og applikationsadgangskode i miljøet (Brugere → 
 
 Tør kørsel 30/11: 4 forekomster i 3 sider — `/om-kaffeguiden/` (uddrag), `/saadan-tester-vi/` (indhold), `/affiliate/` (indhold + uddrag). Footeren rettes af snippet'et.
 
-Erstat til sidst `/kontakt/`-sidens indhold med [`sider/kontakt.md`](sider/kontakt.md) (97 → ca. 480 ord).
+Erstat til sidst `/kontakt/`-sidens indhold med [`drafts/nye-sider/kontakt.html`](../drafts/nye-sider/kontakt.html).
 
 **Kontrol:** footeren har `href="https://brygguiden.dk/kontakt/"` og `© Brygguiden`; en guide viser redaktionsnavnet og kun én dato; `grep -c Kaffeguiden` på forsiden giver `0`.
 
@@ -47,7 +48,7 @@ Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/b
 
 ### 3. Udrul kladderne (30–60 min)
 
-Alle 56 kladder i repoet er **802–1.086 ord**. Så snart `WP_USER` og `WP_APP_PASSWORD` findes i miljøet, udrulles hele leverancen i denne rækkefølge — først FAQ-schema-værktøjet, så push-scriptet:
+Alle 64 kladder i repoet er **802–1.086 ord**. Så snart `WP_USER` og `WP_APP_PASSWORD` findes i miljøet, udrulles hele leverancen i denne rækkefølge — først FAQ-schema-værktøjet, så push-scriptet:
 
 ```bash
 python3 tools/brygguiden_faq_schema.py            # indsætter/opdaterer FAQPage-JSON-LD
@@ -55,19 +56,19 @@ python3 tools/brygguiden_push.py                  # tør kørsel: viser mål og 
 python3 tools/brygguiden_push.py --apply          # skriver til WordPress
 ```
 
-De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 38 nye sider (10 fra batch 1, 20 fra batch 2 og 8 tillids- og struktursider) oprettes som **kladde**, så intet udgives uden ejerens ja. Batch 2 er: `americano-vs-filterkaffe` 833, `arabica-vs-robusta` 864, `chemex-brygning` 833, `cortado-og-macchiato` 822, `cupping-derhjemme` 852, `dansk-kaffekultur` 854, `espresso-forhold-og-dosis` 836, `flat-white-latte-cappuccino` 862, `kaffe-i-fryseren` 1086, `kaffegrums-i-haven` 868, `kaffens-vej-fra-boenne-til-kop` 809, `koffeinfri-kaffe` 868, `maelk-til-kaffe` 830, `pre-infusion-og-blooming` 893, `ristretto-espresso-lungo` 838, `single-origin-vs-blend` 877, `smagshjulet-for-kaffe` 803, `supermarkedskaffe-vs-friskristet` 836, `tamping-og-distribution` 943, `vasket-vs-naturlig-kaffe` 825. Tillids- og struktursiderne er: `affiliate-og-reklame` 816, `billedguide-ai` 872, `espressomaskine` 826, `guides-oversigt` 824, `kontakt` 826, `om-brygguiden` 831, `privatliv-og-cookies` 816, `saadan-tester-vi` 817.
+De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 46 nye sider (10 fra batch 1, 20 fra batch 2, 8 tillids- og struktursider og 8 opsætningssider) oprettes som **kladde**, så intet udgives uden ejerens ja.
 
-**Genudskrevet til 800+ ord i `drafts/genudskrivning/` (18 sider, alle erstatter deres live-slug):** `aeropress` 810, `afkalkning-espressomaskine` 847, `cold-brew` 873, `espresso-smager-surt` 824, `espressokvaern` 815, `filterkaffemaskine` 819, `gave-til-kaffeelsker` 862, `kaffeabonnement` 804, `kaffekvaern-til-filterkaffe` 811, `kaffevaegt` 869, `latte-art` 837, `maelkeskummer` 856, `manuel-eller-fuldautomatisk-espressomaskine` 815, `manuel-kaffekvaern` 840, `mokkakande` 822, `pour-over` 869, `rens-kaffekvaern` 810, `stempelkande` 802. Verificeret i frisk klon 1/12: 56 kladder, 0 problem(er).
+Opsætningssiderne er: `wordpress-app-kode` 845, `soegeord-i-command-center` 804, `indholdsmaskinen` 804, `site-kit-og-search-console` 828, `adsense-forbindelse` 827, `partner-ads-og-affiliate` 815, `affiliate-netvaerk` 819, `dag-90-beslutning` 832. De beskriver opsætningen trinvist, men udfører den ikke — selve handlingen kræver ejerens konto og adgang.
 
 ### 4. CMP, Search Console & Command Center (30 min)
 
-Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Console via Site Kit og indsend `sitemap_index.xml`; opret app-kode »Command Center«, forbind sitet og indlæs de 29 søgeord.
+Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Console via Site Kit og indsend `sitemap_index.xml`; opret app-kode »Command Center«, forbind sitet og indlæs de 29 søgeord. Trinvise sider: [`privatliv-og-cookies`](../drafts/nye-sider/privatliv-og-cookies.html), [`site-kit-og-search-console`](../drafts/nye-sider/site-kit-og-search-console.html), [`wordpress-app-kode`](../drafts/nye-sider/wordpress-app-kode.html).
 
 **Kontrol:** ingen indekseringsfejl, og forbindelsestesten er grøn.
 
 ### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
-Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`.
+Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
 
 ## Kontrolstatus 1. december 2026
 
@@ -76,10 +77,11 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | 37 sider hentet fra sitemap | ✓ |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
 | Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
-| Kladder under 800 ord | ✓ ingen (mindste: 802, 56 kladder) |
-| FAQPage-schema i kladder | ✓ 56 af 56 inline og gyldig JSON |
+| Kladder under 800 ord | ✓ ingen (mindste: 802, 64 kladder) |
+| FAQPage-schema i kladder | ✓ 64 af 64 inline og gyldig JSON |
 | 20 nye guides (batch 2) | ✓ alle ≥800 ord, alle med FAQPage-schema |
 | 8 tillids- og struktursider | ✓ alle ≥800 ord, alle med FAQPage-schema |
+| 8 opsætningssider | ✓ alle ≥800 ord, alle med FAQPage-schema |
 | Gammelt brandnavn i brødtekst | ✗ 3 sider |
 | Gammelt brandnavn i footer | ✗ alle sider |
 | Kontakt-link i footer | ✗ mangler |
