@@ -1,3 +1,7 @@
 # Python-bytecode: verifikationen og testene må ikke efterlade utrackede filer
 __pycache__/
 *.py[cod]
+
+# Genereret statisk site: bygges af tools/build_site.py og publiceres af
+# .github/workflows/site.yml — outputtet ligger ikke i git.
+site/
