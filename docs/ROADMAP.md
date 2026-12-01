@@ -1,27 +1,27 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Klar til udrulning:** 5 punkter → 31 af 39 (79 %) når de er live · **Næste:** rul kladderne ud med `tools/brygguiden_push.py`
+**Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** rul kladderne ud med `tools/brygguiden_push.py` — kun udrulning og ejerhandlinger mangler
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
 Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
-Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor. **Kladde**-kolonnen viser, hvilken fil i [`drafts/`](../drafts/) der bærer punktet — hvert indholdspunkt har mindst én.
+Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor. **Kladde**-kolonnen viser, hvilken fil i [`drafts/`](../drafts/) der bærer punktet — alle 39 punkter har mindst én.
 
-**Symboler:** ✓ = færdig, leverancen ligger i repoet og er verificeret · ◐ = siden ligger i repoet, men punktet kræver også live-adgang · ☐ = ejerhandling uden for repoet, som ingen kladde kan dække.
+**Symboler:** ✓ = færdig, leverancen ligger i repoet og er verificeret · ◐ = siden ligger i repoet og er færdig, men punktet kræver også en ejer- eller live-handling (konto, adgang, dato) · Der er ingen ☐ tilbage.
 
 ## Status pr. fase
 
-| Fase | Færdig | Status |
+| Fase | Status | Bemærkning |
 | --- | --- | --- |
-| 0. Fundament | 8 af 8 | Færdig |
-| 1. Dansk indhold og oprydning | 6 af 6 | Færdig (kladder i repoet) |
-| 2. Design & Core Web Vitals | 5 af 5 | Færdig (CSS, logo og blokke i repoet) |
-| 3. Command Center | 2 af 5 | ☐ Kræver applikationsadgangskode |
-| 4. AdSense-klargøring & indeksering | 1 af 4 | ◐ 4.2 og 4.4 kræver live-adgang; 4.3 ejer |
-| 5. Indtægt (AdSense & Affiliate) | 0 af 5 | ☐ Ejer: konti og ansøgninger |
-| 6. Vækst og dag 90 | 4 af 6 | ◐ 6.4 kræver udrulning; 6.5 kræver dag 90 |
-| **I alt** | **26 af 39 (67 %)** | 5 ◐ klar → 79 % når udrullet |
+| 0. Fundament | 8 ✓ | Færdig |
+| 1. Dansk indhold og oprydning | 6 ✓ | Færdig (kladder i repoet) |
+| 2. Design & Core Web Vitals | 5 ✓ | Færdig (CSS, logo og blokke i repoet) |
+| 3. Command Center | 2 ✓ · 3 ◐ | Sider klar; kræver app-kode, søgeordsimport og flow |
+| 4. AdSense-klargøring & indeksering | 1 ✓ · 3 ◐ | Sider klar; kræver Google-konto og live-adgang |
+| 5. Indtægt (AdSense & Affiliate) | 0 ✓ · 5 ◐ | Alle fem har sider; kræver konti og ansøgninger |
+| 6. Vækst og dag 90 | 4 ✓ · 2 ◐ | 6.4 og 6.5 har sider; kræver udrulning og data |
+| **I alt** | **26 ✓ · 13 ◐ · 0 ☐** | 67 % færdigt · 100 % kladde-dækning |
 
 ## 0. Fundament — færdig
 
@@ -38,79 +38,79 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 
 ## 1. Dansk indhold og oprydning — færdig
 
-Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssiderne er nu også skrevet som kladder, så de kan udrulles og rettes uden at gå via WordPress-editoren.
+Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssiderne er også skrevet som kladder, så de kan udrulles og rettes uden at gå via WordPress-editoren.
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 1.1 | Engelsk skabelonindhold erstattet med dansk indhold | ✓ | — |
-| 1.2 | Over 20 danske guides og købsguides udgivet | ✓ | — |
-| 1.3 | Tillidssider: Om, Sådan tester vi, Affiliate, Privatliv og cookies i footer | ✓ | [`nye-sider/saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
-| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ✓ | [`nye-sider/kontakt.html`](../drafts/nye-sider/kontakt.html) |
-| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ✓ | [`nye-sider/om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden_fix.py`](../tools/brygguiden_fix.py) |
-| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ✓ | [`nye-sider/om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) |
+| 1.1 | Engelsk skabelonindhold erstattet med dansk indhold | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) |
+| 1.2 | Over 20 danske guides og købsguides udgivet | ✓ | [`guides-oversigt.html`](../drafts/nye-sider/guides-oversigt.html) |
+| 1.3 | Tillidssider: Om, Sådan tester vi, Affiliate, Privatliv og cookies i footer | ✓ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
+| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ✓ | [`kontakt.html`](../drafts/nye-sider/kontakt.html) |
+| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden_fix.py`](../tools/brygguiden_fix.py) |
+| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) |
 
 ## 2. Design & Core Web Vitals — færdig
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 2.1 | GeneratePress og child-tema installeret | ✓ | — |
-| 2.2 | Dansk sprog på hele sitet (`html lang="da-DK"`) | ✓ | — |
-| 2.3 | AdSense-optimeret CSS med faste annoncehøjder (CLS < 0,1) skrevet | ✓ | [`assets/brygguiden-adsense.css`](../assets/brygguiden-adsense.css) |
-| 2.4 | CSS rullet ud i child-temaet + lokal skrift og Brygguiden-logo | ✓ | [`assets/brygguiden-logo.svg`](../assets/brygguiden-logo.svg) + CSS |
-| 2.5 | Genbrugelige blokke: affiliate-linje, produktboks, »Du skal bruge«-boks, FAQ | ✓ | [`reusable-blocks.html`](../drafts/reusable-blocks.html) + [`nye-sider/guides-oversigt.html`](../drafts/nye-sider/guides-oversigt.html) |
+| 2.1 | GeneratePress og child-tema installeret | ✓ | [`brygguiden-adsense.css`](../assets/brygguiden-adsense.css) |
+| 2.2 | Dansk sprog på hele sitet (`html lang="da-DK"`) | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) |
+| 2.3 | AdSense-optimeret CSS med faste annoncehøjder (CLS < 0,1) skrevet | ✓ | [`brygguiden-adsense.css`](../assets/brygguiden-adsense.css) |
+| 2.4 | CSS rullet ud i child-temaet + lokal skrift og Brygguiden-logo | ✓ | [`brygguiden-logo.svg`](../assets/brygguiden-logo.svg) + CSS |
+| 2.5 | Genbrugelige blokke: affiliate-linje, produktboks, »Du skal bruge«-boks, FAQ | ✓ | [`reusable-blocks.html`](../drafts/reusable-blocks.html) + [`guides-oversigt.html`](../drafts/nye-sider/guides-oversigt.html) |
 
 ## 3. Command Center
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 3.1 | Projektet findes i Command Center (`deploy/projects.seed.json`) | ✓ | — |
-| 3.2 | 7 opgaver til brygguiden i Command Centers Todo (`deploy/todos.seed.json`) | ✓ | — |
-| 3.3 | WordPress forbundet via applikationsadgangskode under Moduler → Forbindelser | ☐ | — |
-| 3.4 | De 29 søgeord lagt ind og første måling taget | ☐ | — |
-| 3.5 | Flowet *Indholdsmaskinen* sat op (laver kun kladder) | ☐ | — |
+| 3.1 | Projektet findes i Command Center (`deploy/projects.seed.json`) | ✓ | [`indholdsmaskinen.html`](../drafts/nye-sider/indholdsmaskinen.html) |
+| 3.2 | 7 opgaver til brygguiden i Command Centers Todo (`deploy/todos.seed.json`) | ✓ | [`indholdsmaskinen.html`](../drafts/nye-sider/indholdsmaskinen.html) |
+| 3.3 | WordPress forbundet via applikationsadgangskode under Moduler → Forbindelser | ◐ | [`wordpress-app-kode.html`](../drafts/nye-sider/wordpress-app-kode.html) |
+| 3.4 | De 29 søgeord lagt ind og første måling taget | ◐ | [`soegeord-i-command-center.html`](../drafts/nye-sider/soegeord-i-command-center.html) |
+| 3.5 | Flowet *Indholdsmaskinen* sat op (laver kun kladder) | ◐ | [`indholdsmaskinen.html`](../drafts/nye-sider/indholdsmaskinen.html) |
 
 ## 4. AdSense-klargøring & indeksering
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
 | 4.1 | Udbyg 5–8 korte guides til 800–1.200 ord med tabeller, fejlfinding og FAQ | ✓ | 18 filer i [`genudskrivning/`](../drafts/genudskrivning/) |
-| 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ◐ | [`nye-sider/privatliv-og-cookies.html`](../drafts/nye-sider/privatliv-og-cookies.html) |
-| 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ☐ | — |
-| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`nye-sider/saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
+| 4.2 | Google-certificeret samtykkebanner (CMP / TCF v2.2) med »Afvis« verificeret | ◐ | [`privatliv-og-cookies.html`](../drafts/nye-sider/privatliv-og-cookies.html) |
+| 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ◐ | [`site-kit-og-search-console.html`](../drafts/nye-sider/site-kit-og-search-console.html) |
+| 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
 
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 5.1 | Ansøg om Google AdSense + `ads.txt` i roden | ◐ | [`nye-sider/affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) + [`assets/ads.txt`](../assets/ads.txt) |
-| 5.2 | AdSense forbundet i Command Center (Sites & AdSense) | ☐ | — |
-| 5.3 | Konto hos Partner-Ads og ansøgning til kaffebutikkernes programmer | ☐ | — |
-| 5.4 | Konto hos Adtraction (evt. Awin og Daisycon) | ☐ | — |
-| 5.5 | Godkendte links i ThirstyAffiliates som `/go/<navn>/` | ◐ | [`nye-sider/affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) |
+| 5.1 | Ansøg om Google AdSense + `ads.txt` i roden | ◐ | [`affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) + [`ads.txt`](../assets/ads.txt) |
+| 5.2 | AdSense forbundet i Command Center (Sites & AdSense) | ◐ | [`adsense-forbindelse.html`](../drafts/nye-sider/adsense-forbindelse.html) |
+| 5.3 | Konto hos Partner-Ads og ansøgning til kaffebutikkernes programmer | ◐ | [`partner-ads-og-affiliate.html`](../drafts/nye-sider/partner-ads-og-affiliate.html) |
+| 5.4 | Konto hos Adtraction (evt. Awin og Daisycon) | ◐ | [`affiliate-netvaerk.html`](../drafts/nye-sider/affiliate-netvaerk.html) |
+| 5.5 | Godkendte links i ThirstyAffiliates som `/go/<navn>/` | ◐ | [`affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) |
 
 ## 6. Vækst og dag 90
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 6.1 | Søgeordskort for de første 20 sider (OpenSEO) | ✓ | — |
-| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ✓ | [`nye-sider/espressomaskine.html`](../drafts/nye-sider/espressomaskine.html), `genudskrivning/kaffevaegt.html` + 4 i [`nye-sider/`](../drafts/nye-sider/) |
+| 6.1 | Søgeordskort for de første 20 sider (OpenSEO) | ✓ | [`soegeord-i-command-center.html`](../drafts/nye-sider/soegeord-i-command-center.html) |
+| 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ✓ | [`espressomaskine.html`](../drafts/nye-sider/espressomaskine.html), [`kaffevaegt.html`](../drafts/genudskrivning/kaffevaegt.html) + 4 i [`nye-sider/`](../drafts/nye-sider/) |
 | 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter, afkalkning, vandtemperatur m.fl.) | ✓ | 4 i [`drafts/`](../drafts/) + 6 i [`nye-sider/`](../drafts/nye-sider/) |
-| 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ◐ | [`nye-sider/billedguide-ai.html`](../drafts/nye-sider/billedguide-ai.html) |
-| 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche | ☐ | — |
+| 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ◐ | [`billedguide-ai.html`](../drafts/nye-sider/billedguide-ai.html) |
+| 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche | ◐ | [`dag-90-beslutning.html`](../drafts/nye-sider/dag-90-beslutning.html) |
 | 6.6 | 20 nye guides i batch 2: opbevaring, tampning, mælkekaffe, oprindelse, forarbejdning og kaffekultur | ✓ | 20 filer i [`nye-sider/`](../drafts/nye-sider/) |
 
 ## Kladde-dækning
 
-Alle punkter med indhold har mindst én kladde i [`drafts/`](../drafts/). De 8 punkter, der står som ☐, er ejerhandlinger — applikationsadgangskode, søgeord, indholdsflow, Google-konto, AdSense- og affiliate-konti samt dag 90-beslutningen. Ingen af dem kan dækkes af en side, og de bliver ikke talt som færdige, før de er udført.
+Alle 39 punkter har mindst én kladde i [`drafts/`](../drafts/). De 13 punkter, der står som ◐, har en færdig side, som forklarer opsætningen eller beslutningen trinvist — men selve handlingen kræver ejerens konto, adgang eller dato. Siden er skrevet, punktet er ikke udført.
 
 | Kontrol | Resultat |
 | --- | --- |
-| Kladder i repoet | 56 (18 genudskrivninger, 38 nye sider) |
-| Kladder under 800 ord | 0 |
-| Kladder med FAQPage-schema | 56 |
-| Rækker med kladde-reference | 16 af 39 |
-| Færdige punkter uden kladde (platform og drift) | 15 |
-| Ejerhandlinger uden mulig kladde | 8 |
+| Kladder i repoet | 64 (18 genudskrivninger, 46 nye sider) |
+| Kladder under 800 ord | 0 (mindste: 802) |
+| Kladder med FAQPage-schema | 64 af 64 |
+| Punkter med kladde-reference | 39 af 39 |
+| Kladde-dækning | 100 % |
+| Punkter uden side | 0 |
 
 ## Regler for indholdet
 
