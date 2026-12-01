@@ -10,7 +10,10 @@ vilje: validatoren nægter at sende noget af sted med pladsholdere, så maskinen
 kan bygge skelettet, men ikke opfinde indhold (repoets regel 2).
 
     pkg = build("kaffekvaern til espresso")
-    validate(pkg)          # ['pladsholder: …', 'for få ord: 0 < 800', …]
+    validate(pkg)          # ['pladsholdere tilbage: …', 'for få ord: …']
+
+    pkg = build("kaffekvaern til espresso", sections=[{"h2": "Kort svar", "paragraphs": ["…"]}])
+    validate(pkg)          # [] når teksten er reel og lang nok
 """
 
 from __future__ import annotations
@@ -55,39 +58,37 @@ def build(keyword: str, *, slug: str | None = None, title: str | None = None, se
         ]
 
     h1 = title or sentence_title(keyword)
-    body_parts = []
-    if False:  # bevidst ingen affiliate-linje før teksten er godkendt
-        pass
-    body_parts.append("<p class=\"affiliate-banner\"><strong>Affiliate:</strong> vi tjener provision på links, ikke på at anbefale dyrere udstyr.</p>")
+    parts = [
+        "<p class=\"affiliate-banner\"><strong>Affiliate:</strong> vi tjener provision på links, "
+        "ikke på at anbefale dyrere udstyr.</p>"
+    ]
 
     for section in sections:
-        body_parts.append(f"<h2>{section['h2']}</h2>")
+        parts.append(f"<h2>{section['h2']}</h2>")
         for paragraph in section.get("paragraphs", []):
             if paragraph.strip().startswith("<"):
-                body_parts.append(paragraph)
+                parts.append(paragraph)
             else:
-                body_parts.append(f"<p>{paragraph}</p>")
+                parts.append(f"<p>{paragraph}</p>")
 
-    body_parts.append("<h2>Tabel: sammenligning</h2>")
-    body_parts.append(
-        "<table class=\"bg-compare\"><thead><tr><th>Model</th><th>Type</th><th>Pris</th><th>Bedst til</th></tr></thead>"
-        "<tbody><tr><td>[[FILL]]</td><td>[[FILL]]</td><td>[[FILL]]</td><td>[[FILL]]</td></tr></tbody></table>"
+    parts.append("<h2>Tabel: sammenligning</h2>")
+    parts.append(
+        '<table class="bg-compare"><thead><tr><th>Model</th><th>Type</th><th>Pris</th><th>Bedst til</th></tr></thead>'
+        '<tbody><tr><td>[[FILL]]</td><td>[[FILL]]</td><td>[[FILL]]</td><td>[[FILL]]</td></tr></tbody></table>'
     )
 
-    body_parts.append("<h2>Ofte stillede spørgsmål</h2>")
-    faq = [{"q": (q), "a": a} for q, a in FAQ]
+    parts.append("<h2>Ofte stillede spørgsmål</h2>")
+    faq = [{"q": q, "a": a} for q, a in FAQ]
     for item in faq:
-        body_parts.append(f"<h3>{item['q']}</h3><p>{item['a']}</p>")
+        parts.append(f"<h3>{item['q']}</h3><p>{item['a']}</p>")
 
-    links = internal_links or []
-    if links:
-        body_parts.append("<ul class=\"internal-links\">" + "".join(
-            f"<li><a href=\"{href}\">{text}</a></li>" for href, text in links
-        ) + "</ul>")
+    if internal_links:
+        items = "".join(f'<li><a href="{href}">{text}</a></li>' for href, text in internal_links)
+        parts.append(f'<ul class="internal-links">{items}</ul>')
 
-    body_parts.append("<div class=\"adsense-zone\" data-bg-zone=\"after-content\"></div>")
+    parts.append('<div class="adsense-zone" data-bg-zone="after-content"></div>')
 
-    content = f"<h1>{h1}</h1>" + "\n".join(body_parts)
+    content = f"<h1>{h1}</h1>" + "\n".join(parts)
 
     return {
         "title": h1,
