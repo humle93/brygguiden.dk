@@ -22,13 +22,33 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/genudskrivning/pour-over.html` | 4.1 — genudskrivning (live: 490 ord) | `/pour-over/` | 869 | nej |
 | `drafts/genudskrivning/rens-kaffekvaern.html` | 4.1 — genudskrivning (live: 372 ord) | `/rens-kaffekvaern/` | 810 | nej |
 | `drafts/genudskrivning/stempelkande.html` | 4.1 — genudskrivning (live: 415 ord) | `/stempelkande/` | 802 | nej |
+| `drafts/nye-sider/americano-vs-filterkaffe.html` | 6.6 — ny guide (batch 2) | `/americano-vs-filterkaffe/` | 833 | nej |
+| `drafts/nye-sider/arabica-vs-robusta.html` | 6.6 — ny guide (batch 2) | `/arabica-vs-robusta/` | 864 | nej |
 | `drafts/nye-sider/bryggetid-og-ekstraktion.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/bryggetid-og-ekstraktion/` | 829 | nej |
+| `drafts/nye-sider/chemex-brygning.html` | 6.6 — ny guide (batch 2) | `/chemex-brygning/` | 833 | nej |
+| `drafts/nye-sider/cortado-og-macchiato.html` | 6.6 — ny guide (batch 2) | `/cortado-og-macchiato/` | 822 | nej |
+| `drafts/nye-sider/cupping-derhjemme.html` | 6.6 — ny guide (batch 2) | `/cupping-derhjemme/` | 852 | nej |
+| `drafts/nye-sider/dansk-kaffekultur.html` | 6.6 — ny guide (batch 2) | `/dansk-kaffekultur/` | 854 | nej |
+| `drafts/nye-sider/espresso-forhold-og-dosis.html` | 6.6 — ny guide (batch 2) | `/espresso-forhold-og-dosis/` | 836 | nej |
+| `drafts/nye-sider/flat-white-latte-cappuccino.html` | 6.6 — ny guide (batch 2) | `/flat-white-latte-cappuccino/` | 862 | nej |
+| `drafts/nye-sider/kaffe-i-fryseren.html` | 6.6 — ny guide (batch 2) | `/kaffe-i-fryseren/` | 1086 | nej |
 | `drafts/nye-sider/kaffeboenner-opbevaring.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/kaffeboenner-opbevaring/` | 822 | nej |
+| `drafts/nye-sider/kaffegrums-i-haven.html` | 6.6 — ny guide (batch 2) | `/kaffegrums-i-haven/` | 868 | nej |
 | `drafts/nye-sider/kaffemaskine-med-kvaern.html` | 6.2 — kerneside (ny) | `/kaffemaskine-med-kvaern/` | 804 | nej |
+| `drafts/nye-sider/kaffens-vej-fra-boenne-til-kop.html` | 6.6 — ny guide (batch 2) | `/kaffens-vej-fra-boenne-til-kop/` | 809 | nej |
 | `drafts/nye-sider/kapselkaffe-vs-hele-boenner.html` | 6.2 — kerne-/sammenligningsside (ny) | `/kapselkaffe-vs-hele-boenner/` | 834 | nej |
 | `drafts/nye-sider/koffein-i-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/koffein-i-kaffe/` | 837 | nej |
+| `drafts/nye-sider/koffeinfri-kaffe.html` | 6.6 — ny guide (batch 2) | `/koffeinfri-kaffe/` | 868 | nej |
 | `drafts/nye-sider/lys-eller-moerk-ristning.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/lys-eller-moerk-ristning/` | 834 | nej |
+| `drafts/nye-sider/maelk-til-kaffe.html` | 6.6 — ny guide (batch 2) | `/maelk-til-kaffe/` | 830 | nej |
+| `drafts/nye-sider/pre-infusion-og-blooming.html` | 6.6 — ny guide (batch 2) | `/pre-infusion-og-blooming/` | 893 | nej |
+| `drafts/nye-sider/ristretto-espresso-lungo.html` | 6.6 — ny guide (batch 2) | `/ristretto-espresso-lungo/` | 838 | nej |
 | `drafts/nye-sider/sage-barista-express-vs-delonghi-dedica.html` | 6.2 — sammenligningsside (ny) | `/sage-barista-express-vs-delonghi-dedica/` | 827 | nej |
+| `drafts/nye-sider/single-origin-vs-blend.html` | 6.6 — ny guide (batch 2) | `/single-origin-vs-blend/` | 877 | nej |
+| `drafts/nye-sider/smagshjulet-for-kaffe.html` | 6.6 — ny guide (batch 2) | `/smagshjulet-for-kaffe/` | 803 | nej |
 | `drafts/nye-sider/stempelkande-vs-pour-over.html` | 6.2 — sammenligningsside (ny) | `/stempelkande-vs-pour-over/` | 871 | nej |
+| `drafts/nye-sider/supermarkedskaffe-vs-friskristet.html` | 6.6 — ny guide (batch 2) | `/supermarkedskaffe-vs-friskristet/` | 836 | nej |
+| `drafts/nye-sider/tamping-og-distribution.html` | 6.6 — ny guide (batch 2) | `/tamping-og-distribution/` | 943 | nej |
 | `drafts/nye-sider/vandfilter-til-espressomaskine.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandfilter-til-espressomaskine/` | 809 | nej |
 | `drafts/nye-sider/vandtemperatur-til-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandtemperatur-til-kaffe/` | 814 | nej |
+| `drafts/nye-sider/vasket-vs-naturlig-kaffe.html` | 6.6 — ny guide (batch 2) | `/vasket-vs-naturlig-kaffe/` | 825 | nej |
