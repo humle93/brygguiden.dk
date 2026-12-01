@@ -29,7 +29,7 @@ Ved afslutningen af uge 12 skal følgende kunne dokumenteres:
 Der findes to komplementære planer med forskellige formål:
 
 - **90-dages forretningsplanen** (dette dokument): uge 1–12, 20 kommercielle artikler, tre værktøjer, Pinterest, e-mail, CRO, GEO og indtægtsbeslutning.
-- **Den tekniske repository-roadmap** (`ROADMAP.md`): 38 tekniske/operationelle kontrolpunkter fordelt på fundament, dansk indhold, design/CWV, Command Center, AdSense, indtægt og vækst.
+- **Den tekniske repository-roadmap** (`ROADMAP.md`): 40 tekniske/operationelle kontrolpunkter fordelt på fundament, dansk indhold, design/CWV, Command Center, AdSense, indtægt og vækst.
 
 Den tekniske roadmap er en afhængigheds- og driftsliste; den er ikke en erstatning for ugeplanens kommercielle leverancer. Begge skal opdateres, når en leverance er verificeret. En opgave i den ene plan lukker ikke automatisk en tilsvarende opgave i den anden.
 
@@ -54,7 +54,7 @@ Status herunder er et øjebliksbillede. "Ikke verificeret" betyder, at der ikke 
 
 ### Verificeret eller observeret
 
-- Repositoryets tekniske roadmap angiver 17/38 punkter (45 %). Dette er repositoryets egen optælling, ikke en samlet procent for 90-dages roadmap'et.
+- Repositoryets tekniske roadmap angiver 21 af 40 punkter (53 %) pr. 1. december 2026, med dato og bevis pr. punkt i verifikationsloggen i `docs/ROADMAP.md`. Dette er repositoryets egen optælling, ikke en samlet procent for 90-dages roadmap'et.
 - Den tekniske roadmap angiver fundamentet (fase 0) som 8/8 færdigt.
 - Den tekniske roadmap angiver over 20 danske guides/købsguides som publiceret.
 - Offentlige sidekontroller viste publicerede kommercielle guider og sammenligninger samt affiliate-oplysning på kontrollerede artikler.
@@ -76,7 +76,7 @@ Status herunder er et øjebliksbillede. "Ikke verificeret" betyder, at der ikke 
 - GA4, Core Web Vitals og CRO-resultater.
 - Faktisk kommission og konverteringsrate.
 
-**Procentregel:** Behold 17/38 (45 %) som teknisk roadmap-status, indtil de 38 punkter er genkontrolleret. Opret ikke en samlet 90-dages procent, før hver uge-leverance har en entydig accepttest og dokumenteret status.
+**Procentregel:** Den tekniske roadmap-procent står ét sted: `docs/ROADMAP.md` (21 af 40 punkter pr. 1. december 2026). Den gentages og genberegnes ikke her. Opret ikke en samlet 90-dages procent, før hver uge-leverance har en entydig accepttest og dokumenteret status.
 
 ## 4. Ugeplan og acceptkriterier
 
@@ -164,7 +164,7 @@ Ingen af disse afhængigheder må løses ved at opfinde credentials eller marker
 - [Deployplan for AdSense og monetisering](DEPLOY-PLAN.md)
 - [AdSense CSS](../assets/brygguiden-adsense.css)
 - [Command Center](https://github.com/humle93/command-center)
-- [Kildeplan: 90-Dages Roadmap — Brygguiden.dk] (brugerleveret PDF, 2 sider, uge 1–12)
+- Kildeplan: *90-Dages Roadmap — Brygguiden.dk* (brugerleveret PDF, 2 sider, uge 1–12; ikke i repoet)
 
 ---
 **Vedligeholdelse:** Opdatér status efter hver ugentlig kontrol. Bevar originalplanens mål og succeskriterier; registrér ændringer som eksplicitte beslutninger i stedet for at overskrive dem stiltiende.
