@@ -22,13 +22,49 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/genudskrivning/pour-over.html` | 4.1 — genudskrivning (live: 490 ord) | `/pour-over/` | 869 | nej |
 | `drafts/genudskrivning/rens-kaffekvaern.html` | 4.1 — genudskrivning (live: 372 ord) | `/rens-kaffekvaern/` | 810 | nej |
 | `drafts/genudskrivning/stempelkande.html` | 4.1 — genudskrivning (live: 415 ord) | `/stempelkande/` | 802 | nej |
+| `drafts/nye-sider/adsense-forbindelse.html` | 5.2 — AdSense forbundet i Command Center | `/adsense-forbindelse/` | 827 | nej |
+| `drafts/nye-sider/affiliate-netvaerk.html` | 5.4 — konto hos Adtraction (evt. Awin og Daisycon) | `/affiliate-netvaerk/` | 819 | nej |
+| `drafts/nye-sider/affiliate-og-reklame.html` | 5.5, 5.1 — affiliate-mærkning og annonceplads | `/affiliate-og-reklame/` | 816 | nej |
+| `drafts/nye-sider/americano-vs-filterkaffe.html` | 6.6 — ny guide (batch 2) | `/americano-vs-filterkaffe/` | 833 | nej |
+| `drafts/nye-sider/arabica-vs-robusta.html` | 6.6 — ny guide (batch 2) | `/arabica-vs-robusta/` | 864 | nej |
+| `drafts/nye-sider/billedguide-ai.html` | 6.4 — AI-billeder pr. side, mærket »Illustration (AI)« | `/billedguide-ai/` | 872 | nej |
 | `drafts/nye-sider/bryggetid-og-ekstraktion.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/bryggetid-og-ekstraktion/` | 829 | nej |
+| `drafts/nye-sider/chemex-brygning.html` | 6.6 — ny guide (batch 2) | `/chemex-brygning/` | 833 | nej |
+| `drafts/nye-sider/cortado-og-macchiato.html` | 6.6 — ny guide (batch 2) | `/cortado-og-macchiato/` | 822 | nej |
+| `drafts/nye-sider/cupping-derhjemme.html` | 6.6 — ny guide (batch 2) | `/cupping-derhjemme/` | 852 | nej |
+| `drafts/nye-sider/dag-90-beslutning.html` | 6.5 — dag 90-beslutningen (fortsæt og skalér, eller skift niche) | `/dag-90-beslutning/` | 832 | nej |
+| `drafts/nye-sider/dansk-kaffekultur.html` | 6.6 — ny guide (batch 2) | `/dansk-kaffekultur/` | 854 | nej |
+| `drafts/nye-sider/espresso-forhold-og-dosis.html` | 6.6 — ny guide (batch 2) | `/espresso-forhold-og-dosis/` | 836 | nej |
+| `drafts/nye-sider/espressomaskine.html` | 6.2 — kerneside (espressomaskine) | `/espressomaskine/` | 826 | nej |
+| `drafts/nye-sider/flat-white-latte-cappuccino.html` | 6.6 — ny guide (batch 2) | `/flat-white-latte-cappuccino/` | 862 | nej |
+| `drafts/nye-sider/guides-oversigt.html` | 2.5 — genbrugelige blokke og guideoversigt | `/guides-oversigt/` | 824 | nej |
+| `drafts/nye-sider/indholdsmaskinen.html` | 3.5 — flowet Indholdsmaskinen (laver kun kladder) | `/indholdsmaskinen/` | 804 | nej |
+| `drafts/nye-sider/kaffe-i-fryseren.html` | 6.6 — ny guide (batch 2) | `/kaffe-i-fryseren/` | 1086 | nej |
 | `drafts/nye-sider/kaffeboenner-opbevaring.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/kaffeboenner-opbevaring/` | 822 | nej |
+| `drafts/nye-sider/kaffegrums-i-haven.html` | 6.6 — ny guide (batch 2) | `/kaffegrums-i-haven/` | 868 | nej |
 | `drafts/nye-sider/kaffemaskine-med-kvaern.html` | 6.2 — kerneside (ny) | `/kaffemaskine-med-kvaern/` | 804 | nej |
+| `drafts/nye-sider/kaffens-vej-fra-boenne-til-kop.html` | 6.6 — ny guide (batch 2) | `/kaffens-vej-fra-boenne-til-kop/` | 809 | nej |
 | `drafts/nye-sider/kapselkaffe-vs-hele-boenner.html` | 6.2 — kerne-/sammenligningsside (ny) | `/kapselkaffe-vs-hele-boenner/` | 834 | nej |
 | `drafts/nye-sider/koffein-i-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/koffein-i-kaffe/` | 837 | nej |
+| `drafts/nye-sider/koffeinfri-kaffe.html` | 6.6 — ny guide (batch 2) | `/koffeinfri-kaffe/` | 868 | nej |
+| `drafts/nye-sider/kontakt.html` | 1.4 — dedikeret Kontakt-side (trust) | `/kontakt/` | 826 | nej |
 | `drafts/nye-sider/lys-eller-moerk-ristning.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/lys-eller-moerk-ristning/` | 834 | nej |
+| `drafts/nye-sider/maelk-til-kaffe.html` | 6.6 — ny guide (batch 2) | `/maelk-til-kaffe/` | 830 | nej |
+| `drafts/nye-sider/om-brygguiden.html` | 1.5, 1.6 — brand og forfatter (trust) | `/om-brygguiden/` | 831 | nej |
+| `drafts/nye-sider/partner-ads-og-affiliate.html` | 5.3 — Partner-Ads og kaffebutikkernes programmer | `/partner-ads-og-affiliate/` | 815 | nej |
+| `drafts/nye-sider/pre-infusion-og-blooming.html` | 6.6 — ny guide (batch 2) | `/pre-infusion-og-blooming/` | 893 | nej |
+| `drafts/nye-sider/privatliv-og-cookies.html` | 4.2 — samtykkebanner og privatliv (CMP) | `/privatliv-og-cookies/` | 816 | nej |
+| `drafts/nye-sider/ristretto-espresso-lungo.html` | 6.6 — ny guide (batch 2) | `/ristretto-espresso-lungo/` | 838 | nej |
+| `drafts/nye-sider/saadan-tester-vi.html` | 1.3, 4.4 — tillid og kvalitetskontrol (trust) | `/saadan-tester-vi/` | 817 | nej |
 | `drafts/nye-sider/sage-barista-express-vs-delonghi-dedica.html` | 6.2 — sammenligningsside (ny) | `/sage-barista-express-vs-delonghi-dedica/` | 827 | nej |
+| `drafts/nye-sider/single-origin-vs-blend.html` | 6.6 — ny guide (batch 2) | `/single-origin-vs-blend/` | 877 | nej |
+| `drafts/nye-sider/site-kit-og-search-console.html` | 4.3 — Site Kit forbundet, Search Console bekræftet, sitemap indsendt | `/site-kit-og-search-console/` | 828 | nej |
+| `drafts/nye-sider/smagshjulet-for-kaffe.html` | 6.6 — ny guide (batch 2) | `/smagshjulet-for-kaffe/` | 803 | nej |
+| `drafts/nye-sider/soegeord-i-command-center.html` | 3.4 — de 29 søgeord lagt ind og første måling | `/soegeord-i-command-center/` | 804 | nej |
 | `drafts/nye-sider/stempelkande-vs-pour-over.html` | 6.2 — sammenligningsside (ny) | `/stempelkande-vs-pour-over/` | 871 | nej |
+| `drafts/nye-sider/supermarkedskaffe-vs-friskristet.html` | 6.6 — ny guide (batch 2) | `/supermarkedskaffe-vs-friskristet/` | 836 | nej |
+| `drafts/nye-sider/tamping-og-distribution.html` | 6.6 — ny guide (batch 2) | `/tamping-og-distribution/` | 943 | nej |
 | `drafts/nye-sider/vandfilter-til-espressomaskine.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandfilter-til-espressomaskine/` | 809 | nej |
 | `drafts/nye-sider/vandtemperatur-til-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandtemperatur-til-kaffe/` | 814 | nej |
+| `drafts/nye-sider/vasket-vs-naturlig-kaffe.html` | 6.6 — ny guide (batch 2) | `/vasket-vs-naturlig-kaffe/` | 825 | nej |
+| `drafts/nye-sider/wordpress-app-kode.html` | 3.3 — WordPress forbundet via applikationsadgangskode | `/wordpress-app-kode/` | 845 | nej |
