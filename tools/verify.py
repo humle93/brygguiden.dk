@@ -23,11 +23,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
-import py_compile
 import re
 import subprocess
 import sys
+
+# Et grønt kald må ikke efterlade bytecode i arbejdstræet: verifikationen skal
+# kunne gentages, uden at `git status` viser noget, der kan forveksles med en
+# indholdsændring. Sættes før importen af det lokale modul, som ellers skriver
+# tools/__pycache__.
+sys.dont_write_bytecode = True
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -88,6 +94,9 @@ def check_tests() -> Result:
         cwd=ROOT,
         capture_output=True,
         text=True,
+        # Testkørslen importerer testmoduler og broklient; den skal heller ikke
+        # skrive __pycache__ i repoet.
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
     )
     output = process.stderr + process.stdout
     ran = re.search(r"Ran (\d+) tests?", output)
@@ -109,10 +118,13 @@ def check_compile() -> Result:
 
     errors: list[str] = []
     for path in files:
+        # compile() giver samme syntakskontrol som py_compile, men uden at
+        # skrive en .pyc-fil ved siden af kilden.
         try:
-            py_compile.compile(str(path), doraise=True)
-        except py_compile.PyCompileError as err:
-            errors.append(f"{path.relative_to(ROOT)}: {err.msg.strip().splitlines()[-1]}")
+            compile(path.read_bytes(), str(path), "exec")
+        except (SyntaxError, ValueError) as err:
+            message = getattr(err, "msg", None) or str(err)
+            errors.append(f"{path.relative_to(ROOT)}: {str(message).strip().splitlines()[-1]}")
 
     return Result(f"python-kompilering ({len(files)} filer)", not errors, errors)
 
