@@ -27,14 +27,14 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
-| 0.1 | Domænet brygguiden.dk købt hos Simply.com | ✓ | — |
-| 0.2 | WordPress installeret og svarer på https | ✓ | — |
-| 0.3 | Grundopsætning og beskrivelse på plads | ✓ | — |
-| 0.4 | Sprog `da-DK` og tidszone Europe/Copenhagen | ✓ | — |
-| 0.5 | Tema GeneratePress + eget child-tema | ✓ | — |
-| 0.6 | Plugins: Rank Math, Complianz, Site Kit, Wordfence, Redirection, Really Simple Security | ✓ | — |
-| 0.7 | Dubletterne rankingCoach, iubenda og MonsterInsights er slået fra | ✓ | — |
-| 0.8 | Sitemap (`/sitemap_index.xml`) og `robots.txt` svarer | ✓ | — |
+| 0.1 | Domænet brygguiden.dk købt hos Simply.com | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) |
+| 0.2 | WordPress installeret og svarer på https | ✓ | [`wordpress-app-kode.html`](../drafts/nye-sider/wordpress-app-kode.html) |
+| 0.3 | Grundopsætning og beskrivelse på plads | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) |
+| 0.4 | Sprog `da-DK` og tidszone Europe/Copenhagen | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) |
+| 0.5 | Tema GeneratePress + eget child-tema | ✓ | [`wordpress-app-kode.html`](../drafts/nye-sider/wordpress-app-kode.html) |
+| 0.6 | Plugins: Rank Math, Complianz, Site Kit, Wordfence, Redirection, Really Simple Security | ✓ | [`site-kit-og-search-console.html`](../drafts/nye-sider/site-kit-og-search-console.html) |
+| 0.7 | Dubletterne rankingCoach, iubenda og MonsterInsights er slået fra | ✓ | [`privatliv-og-cookies.html`](../drafts/nye-sider/privatliv-og-cookies.html) |
+| 0.8 | Sitemap (`/sitemap_index.xml`) og `robots.txt` svarer | ✓ | [`site-kit-og-search-console.html`](../drafts/nye-sider/site-kit-og-search-console.html) |
 
 ## 1. Dansk indhold og oprydning — færdig
 
