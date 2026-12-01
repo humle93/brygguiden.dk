@@ -1,0 +1,107 @@
+"""Læser kladderne i drafts/ som sider til det statiske site."""
+
+from __future__ import annotations
+
+import html
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DRAFTS = ROOT / "drafts"
+SITE_URL = "https://brygguiden.dk"
+MIN_WORDS = 800
+
+HEADER_RE = re.compile(r"\A\s*<!--(.*?)-->", re.S)
+FIELD_RE = re.compile(r"^([A-Za-zÆØÅæøå][A-Za-z ÆØÅæøå]*):[ \t]*(.*)$", re.M)
+AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
+AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
+AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
+HREF_RE = re.compile(r'href="(/[^"]*)"')
+TAG_RE = re.compile(r"<[^>]+>")
+FALLBACK = str.maketrans({"æ": "ae", "ø": "oe", "å": "aa", "Æ": "AE", "Ø": "OE", "Å": "AA"})
+
+
+@dataclass
+class Page:
+    slug: str
+    title: str
+    description: str
+    body: str
+    source: str
+
+    @property
+    def canonical(self) -> str:
+        return f"{SITE_URL}/{self.slug}/"
+
+    @property
+    def words(self) -> int:
+        return word_count(self.body)
+
+
+def sources() -> list[Path]:
+    return (
+        sorted((DRAFTS / "genudskrivning").glob("*.html"))
+        + sorted((DRAFTS / "nye-sider").glob("*.html"))
+        + sorted(DRAFTS.glob("0*.html"))
+    )
+
+
+def word_count(markup: str) -> int:
+    return len(html.unescape(TAG_RE.sub(" ", markup)).split())
+
+
+def clean_body(body: str) -> str:
+    """Fjerner AdSense-pladsholdere; de hører til WordPress-udrulningen."""
+    body = AD_SLOT_RE.sub("", body)
+    body = AD_PUSH_RE.sub("", body)
+    body = AD_INS_RE.sub("", body)
+    return re.sub(r"\n{3,}", "\n\n", body).strip()
+
+
+def sort_key(title: str) -> str:
+    return title.translate(FALLBACK).casefold()
+
+
+def load_pages(verbose: bool = True) -> list[Page]:
+    pages: list[Page] = []
+    seen: dict[str, str] = {}
+    for path in sources():
+        rel = path.relative_to(ROOT).as_posix()
+        raw = path.read_text(encoding="utf-8")
+        match = HEADER_RE.match(raw)
+        if not match:
+            raise SystemExit(f"{rel}: mangler headerkommentar")
+        fields = {key.strip(): value.strip() for key, value in FIELD_RE.findall(match.group(1))}
+        slug = fields.get("Slug", "")
+        title = fields.get("Titel", "")
+        description = fields.get("Rank Math Description", "")
+        if not (slug and title and description):
+            raise SystemExit(f"{rel}: header mangler Slug, Titel eller Rank Math Description")
+        if slug in seen:
+            raise SystemExit(f"{rel}: slug »{slug}« bruges også i {seen[slug]}")
+        body = clean_body(raw[match.end():])
+        words = word_count(body)
+        if words < MIN_WORDS:
+            # Gamle stubbe under repoets egen 800-ords-standard publiceres ikke.
+            if verbose:
+                print(f"  springer over {rel}: {words} ord (under {MIN_WORDS})")
+            continue
+        seen[slug] = rel
+        pages.append(Page(slug=slug, title=title, description=description, body=body, source=rel))
+    if not pages:
+        raise SystemExit("ingen kladder fundet i drafts/")
+    return pages
+
+
+def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
+    """Interne links bliver relative; sider uden for repoet peger på live-sitet."""
+
+    def replace(match: re.Match[str]) -> str:
+        href = match.group(1)
+        slug = href.strip("/").split("/")[0]
+        if href == f"/{slug}/" and slug in slugs:
+            return f'href="{prefix}{slug}/"'
+        return f'href="{SITE_URL}{href}"'
+
+    return HREF_RE.sub(replace, body)
