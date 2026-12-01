@@ -1,0 +1,3 @@
+# Python-bytecode: verifikationen og testene må ikke efterlade utrackede filer
+__pycache__/
+*.py[cod]
