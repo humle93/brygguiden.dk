@@ -1,0 +1,6 @@
+{
+  "tdd_mode": false,
+  "verification": "python3 tools/verify.py plus live HTTP checks",
+  "language": "da",
+  "status_source": "docs/ROADMAP.md (beregnet af tools/roadmap_status.py)"
+}
