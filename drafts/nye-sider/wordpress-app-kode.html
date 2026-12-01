@@ -1,0 +1,80 @@
+<!--
+Titel: WordPress app-kode til Command Center: trin for trin
+Slug: wordpress-app-kode
+Rank Math Title: WordPress app-kode — sådan forbinder du sitet sikkert | Brygguiden
+Rank Math Description: En applikationsadgangskode lader Command Center læse og skrive på brygguiden.dk uden dit login. Se hvordan du opretter den, hvor den må ligge, og hvordan du trækker den tilbage.
+Rank Math Focus Keyword: wordpress app-kode
+Roadmap: 3.3 — WordPress forbundet via applikationsadgangskode
+-->
+
+<div class="bg-brew-box">
+  <p><strong>Det korte svar:</strong> En applikationsadgangskode er et engangsløsenord, du opretter under <em>Brugere → Profil</em> i WordPress. Den bruges i stedet for dit almindelige login, når et værktøj som Command Center skal hente og oprette indhold. Koden vises kun én gang, gemmes i miljøvariabler — aldrig i en fil i repoet — og kan trækkes tilbage når som helst uden at ændre din egen adgang.</p>
+</div>
+
+<p>Når et eksternt værktøj skal arbejde med et WordPress-site, er der to måder: give værktøjet dit brugernavn og din adgangskode, eller give det en nøgle, der kun kan det, du tillader. Den første er nem og dårlig. Den anden er en applikationsadgangskode, og det er den, vi bruger.</p>
+
+<h2>Hvorfor ikke bare bruge sitets adgangskode</h2>
+<p>Dit almindelige login giver fuld adgang til alt: brugere, plugins, indstillinger og filer. Det er ikke det, et publiceringsværktøj skal have, og det kan ikke begrænses. Oveni kommer, at et login med to-faktor-godkendelse ikke kan bruges af et script uden en særlig nøgle.</p>
+<p>En applikationsadgangskode er knyttet til din bruger, men adskilt fra dit login. Du kan se, hvornår den sidst blev brugt, du kan trække den tilbage, og du behøver ikke at ændre din egen adgangskode, hvis den slipper ud.</p>
+
+<figure class="wp-block-table">
+  <table>
+    <thead>
+      <tr><th>Metode</th><th>Kan</th><th>Kan ikke</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dit almindelige login</td><td>Alt i WordPress</td><td>Begrænses eller spores pr. værktøj</td></tr>
+      <tr><td>Applikationsadgangskode</td><td>Det din brugerrolle tillader, via REST</td><td>Logge ind i kontrolpanelet</td></tr>
+      <tr><td>Plugin med egen nøgle</td><td>Kun det plugin'et tilbyder</td><td>Bruges af andre værktøjer</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Sådan opretter du koden</h2>
+<p>Log ind i WordPress som administrator. Gå til <em>Brugere → Profil</em> og rul ned til afsnittet om applikationsadgangskoder. Skriv et navn, der beskriver formålet — fx »Command Center« — og tryk på knappen for at oprette. Koden vises som en streng med mellemrum, og den vises kun denne ene gang.</p>
+<p>Kopier koden med det samme, og læg den et sted, hvor den kan sættes som miljøvariabel. Lander den i en chat, en mail eller et dokument, skal den betragtes som kompromitteret og trækkes tilbage.</p>
+
+<div class="bg-brew-box">
+  <p><strong>Vigtigt:</strong> Koden er et løsenord. Den må ikke stå i repoet, i et screenshot eller i en commit-besked. Scriptet læser den kun fra miljøet.</p>
+</div>
+
+<h2>Hvor oplysningerne skal ligge</h2>
+<p>Der skal tre værdier til: adressen på sitet, dit brugernavn og selve koden. De sættes som miljøvariabler i det miljø, hvor scriptet kører — ikke i en konfigurationsfil, der bliver committet. I vores eget setup hedder de `WP_URL`, `WP_USER` og `WP_APP_PASSWORD`.</p>
+<p>Manglende variabler er den fejl, der oftest stopper en udrulning. Scriptet skal derfor fejle tydeligt med en besked om, hvad der mangler, frem for at forsøge med tomme værdier.</p>
+
+<h2>Sådan tester du forbindelsen</h2>
+<p>Start med den mindst mulige handling: hent noget, der ikke ændrer noget. Det kan være en liste over indlæg eller en enkelt side. Svarer sitet med 200 og gyldig JSON, virker forbindelsen. Svarer det med 401, er koden forkert eller tilbagekaldt. Svarer det med 403, er brugerrollen ikke nok, eller et sikkerhedsplugin blokerer.</p>
+<p>Først når læsningen virker, prøver du en skrivning — og kun på en kladde, aldrig på en publiceret side. Skrivningen skal kunne ses i WordPress med det samme, ellers er det ikke den rigtige side, du har ramt.</p>
+
+<h2>Hvad forbindelsen bruges til</h2>
+<p>Med forbindelsen på plads kan Command Center oprette kladder, opdatere eksisterende sider og læse indhold for at kontrollere det. Det er også den vej, brandfix-scriptet retter gamle forekomster af det tidligere navn, og den vej FAQ-schema-værktøjet lægger strukturerede data ind.</p>
+<p>Forbindelsen ændrer ikke noget af sig selv. Den er en nøgle, ikke en beslutning — hver handling skal stadig startes af et menneske.</p>
+
+<h2>Sikkerhed og tilbagekaldelse</h2>
+<p>Gå tilbage til profilsiden en gang om måneden og se, om der er nøgler, du ikke længere bruger. Sletter du en nøgle, holder den op med at virke med det samme; dit eget login er upåvirket. Skifter du adgangskode, bliver eksisterende applikationsadgangskoder også ugyldige, og der skal oprettes en ny.</p>
+<p>Er der mistanke om misbrug, trækkes nøglen tilbage først, og spørgsmålene stilles bagefter. Det koster et par minutters arbejde at forbinde igen.</p>
+
+<h2>Hvad du gør, når forbindelsen svigter</h2>
+<p>Den mest frustrerende fejl er den, der ser ud som en nettofejl. Sitet svarer, men svaret er tomt eller en HTML-side i stedet for JSON — typisk fordi et sikkerhedsplugin har blokeret kaldet eller sendt det videre til en login-side. Slå plugin'et fra midlertidigt, og prøv igen med det samme kald.</p>
+<p>Virker det så, er årsagen fundet, og plugin'et skal konfigureres til at tillade REST-kald fra det miljø, scriptet kører i — ikke slås helt fra.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+
+<h3>Hvor finder jeg applikationsadgangskoder i WordPress?</h3>
+<p>Under Brugere → Profil, nederst på siden. Feltet vises kun, når sitet kører https.</p>
+
+<h3>Kan jeg se koden igen senere?</h3>
+<p>Nej. Den vises kun ved oprettelsen. Har du mistet den, opretter du en ny og sletter den gamle.</p>
+
+<h3>Hvad gør jeg, hvis scriptet får 401?</h3>
+<p>Kontrollér, at brugernavnet er rigtigt, at koden er kopieret uden de viste mellemrum, og at nøglen ikke er tilbagekaldt.</p>
+
+<h3>Skal koden fornyes?</h3>
+<p>Nej, den har ingen udløbsdato. Vi gennemgår alligevel listen regelmæssigt og fjerner det, vi ikke bruger.</p>
+
+<h3>Kan koden bruges til at logge ind i WordPress?</h3>
+<p>Nej. Den virker kun mod REST-API'et, og kun inden for det, din brugerrolle tillader.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor finder jeg applikationsadgangskoder i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Under Brugere og Profil, nederst på siden. Feltet vises kun, når sitet kører https."}},{"@type":"Question","name":"Kan jeg se koden igen senere?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den vises kun ved oprettelsen. Har du mistet den, opretter du en ny og sletter den gamle."}},{"@type":"Question","name":"Hvad gør jeg, hvis scriptet får 401?","acceptedAnswer":{"@type":"Answer","text":"Kontrollér brugernavn, om koden er kopieret uden mellemrum, og om nøglen er tilbagekaldt."}},{"@type":"Question","name":"Skal koden fornyes?","acceptedAnswer":{"@type":"Answer","text":"Nej, den har ingen udløbsdato. Vi gennemgår alligevel listen regelmæssigt."}},{"@type":"Question","name":"Kan koden bruges til at logge ind i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den virker kun mod REST-API'et, inden for det din brugerrolle tillader."}}]}
+</script>

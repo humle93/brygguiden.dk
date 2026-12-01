@@ -1,0 +1,88 @@
+<!--
+Titel: Indholdsmaskinen: flowet der kun laver kladder
+Slug: indholdsmaskinen
+Rank Math Title: Indholdsmaskinen — sådan er flowet sat op | Brygguiden
+Rank Math Description: Flowet Indholdsmaskinen undersøger, skriver og lægger en kladde klar — men udgiver intet. Se trinnene, stop-punkterne og hvad ejeren godkender.
+Rank Math Focus Keyword: indholdsmaskinen
+Roadmap: 3.5 — flowet Indholdsmaskinen (laver kun kladder)
+-->
+
+<div class="bg-brew-box">
+  <p><strong>Det korte svar:</strong> Indholdsmaskinen er et flow i Command Center, der tager et søgeord og en vinkling, undersøger emnet, skriver et udkast, kontrollerer det mod kvalitetskravene og lægger det som <strong>kladde</strong>. Det udgiver aldrig selv. Sidste trin er altid et menneske, der læser, retter og beslutter.</p>
+</div>
+
+<p>Et flow, der skriver selv, er ikke farligt. Et flow, der udgiver selv, er. Forskellen er et enkelt trin — godkendelsen — og det trin er hele grunden til, at Indholdsmaskinen kan bruges uden at sætte sitets troværdighed på spil.</p>
+
+<h2>Sådan er flowet bygget</h2>
+<figure class="wp-block-table">
+  <table>
+    <thead>
+      <tr><th>Trin</th><th>Hvad der sker</th><th>Kan stoppe flowet</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Input</td><td>Søgeord, vinkling og hvilken type side det er</td><td>Ja — mangler input, kører intet</td></tr>
+      <tr><td>2. Undersøgelse</td><td>Kilder, eksisterende sider, konkurrerende resultater</td><td>Ja — for tynd dækning</td></tr>
+      <tr><td>3. Udkast</td><td>Struktur, brødtekst, tabel, FAQ</td><td>Nej</td></tr>
+      <tr><td>4. Kontrol</td><td>Ordtal, pladsholdere, JSON-LD, interne links</td><td>Ja — fejl rettes eller afvises</td></tr>
+      <tr><td>5. Kladde</td><td>Lægges som kladde i drafts/ eller i WordPress</td><td>—</td></tr>
+      <tr><td>6. Godkendelse</td><td>Menneske læser, retter, publicerer</td><td>Altid</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Inputtet afgør kvaliteten</h2>
+<p>Flowet bliver ikke bedre end det, det får at vide. Derfor skal inputtet indeholde tre ting: det søgeord siden skal ramme, den vinkling der gør den anderledes end de øvrige resultater, og hvilken type side det er — brygmetode, udstyr, fejlfinding eller tillidsside.</p>
+<p>Mangler vinklingen, ender teksten som en opsummering af de første resultater i søgningen. Det er præcis den slags side, ingen har brug for.</p>
+
+<h2>Undersøgelsen</h2>
+<p>Før der skrives, samles det, der findes: eksisterende sider på sitet, de spørgsmål læserne stiller, og hvad de øverste resultater dækker. Er der allerede en side om emnet, stopper flowet og foreslår at opdatere den i stedet for at skrive en ny.</p>
+<p>Det er den vigtigste spærring. To sider om samme emne konkurrerer med hinanden, og begge bliver dårligere af det.</p>
+
+<div class="bg-brew-box">
+  <p><strong>Stop-punkt:</strong> Findes emnet allerede på sitet, skrives der ikke en ny side. Den gamle opdateres.</p>
+</div>
+
+<h2>Udkastet</h2>
+<p>Udkastet følger samme skabelon som resten af sitet: et kort svar øverst, derefter afsnit der forklarer hvorfor, en tabel hvor tal eller valg skal overskues, og en FAQ med de spørgsmål, der ellers ender i en mail. Skabelonen er ikke kosmetik — den gør siderne forudsigelige at læse og hurtige at kontrollere.</p>
+<p>Sproget er dansk, og tonen er den samme som i de øvrige guides: forklarende, uden superlativer, og uden påstande om tests, vi ikke har lavet.</p>
+
+<h2>Kontrollen</h2>
+<p>Inden kladden lægges, kører flowet de samme kontroller som push-scriptet: ordtal over 800, ingen pladsholdere som `[[…]]`, gyldig JSON i FAQPage-blokken, og mindst to interne links til sider, der findes. Fejler en kontrol, bliver kladden ikke lagt.</p>
+<p>Det er med vilje hårdt. En kladde, der ikke består kontrollen, koster mere tid at rette bagefter, end den sparede.</p>
+
+<h2>Hvad ejeren godkender</h2>
+<p>Godkendelsen er ikke en formalitet. Den, der læser kladden, skal svare på tre spørgsmål: Står der noget, vi ikke kan stå inde for? Mangler der et afsnit, læseren har brug for? Og ville vi selv bruge siden?</p>
+<p>Er svaret ja på de to sidste og nej til det første, kan siden udgives. Kladder, der ikke består, bliver rettet — ikke slettet, medmindre emnet var forkert.</p>
+
+<h2>Hvad flowet ikke må</h2>
+<p>Det må ikke publicere, ikke ændre publicerede sider uden godkendelse, og ikke opfinde tal, priser eller personer. Det må heller ikke genbruge tekst fra andre sider — hverken vores egne eller andres.</p>
+<p>Endelig må det ikke skrive om et emne, hvor der ikke findes belæg. Mangler kilderne, er det rigtige svar at lade være.</p>
+
+<h2>Hvad et godt input ser ud</h2>
+<p>Et brugbart input er konkret nok til, at to personer ville skrive nogenlunde samme side. »Skriv om kaffe« er ikke et input. »Skriv om, hvorfor stempelkandekaffe bliver bitter efter ti minutter, til læsere der allerede har en kande« er et input.</p>
+<p>Jo mere præcist input, jo færre gennemløb. Erfaringen er, at et godt input sparer mere tid end nogen anden justering af flowet.</p>
+
+<h2>Sådan bliver flowet bedre over tid</h2>
+<p>Hver kladde, der bliver rettet, er en note om, hvad flowet ikke fangede. Vi fører ikke en lang liste, men når den samme rettelse dukker op tre gange, bliver den et krav i kontrollen — fx at der altid skal stå et interval i stedet for et præcist tal, eller at en tabel skal have en kolonne med hvad man gør i stedet.</p>
+<p>På den måde bliver kontrollen gradvist skarpere, uden at nogen skal huske reglerne i hovedet.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+
+<h3>Publicerer flowet selv?</h3>
+<p>Nej. Det lægger kun kladder. Publicering kræver et menneske.</p>
+
+<h3>Hvor lang tid tager et flow?</h3>
+<p>Typisk 20–40 minutter til et udkast, afhængigt af emnet. Derefter kommer gennemlæsningen.</p>
+
+<h3>Kan flowet skrive om emner, der ikke findes kilder på?</h3>
+<p>Nej. Det stopper og rapporterer, at der mangler belæg.</p>
+
+<h3>Hvad sker der, hvis emnet allerede findes?</h3>
+<p>Så foreslår flowet at opdatere den eksisterende side i stedet for at skrive en ny.</p>
+
+<h3>Hvor ligger kladderne?</h3>
+<p>I `drafts/` i repoet og i WordPress som kladde. Indekset i `drafts/INDEX.md` viser begge dele.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Publicerer flowet selv?","acceptedAnswer":{"@type":"Answer","text":"Nej. Det lægger kun kladder. Publicering kræver et menneske."}},{"@type":"Question","name":"Hvor lang tid tager et flow?","acceptedAnswer":{"@type":"Answer","text":"Typisk 20-40 minutter til et udkast, afhængigt af emnet."}},{"@type":"Question","name":"Kan flowet skrive om emner, der ikke findes kilder på?","acceptedAnswer":{"@type":"Answer","text":"Nej. Det stopper og rapporterer, at der mangler belæg."}},{"@type":"Question","name":"Hvad sker der, hvis emnet allerede findes?","acceptedAnswer":{"@type":"Answer","text":"Så foreslår flowet at opdatere den eksisterende side i stedet for at skrive en ny."}},{"@type":"Question","name":"Hvor ligger kladderne?","acceptedAnswer":{"@type":"Answer","text":"I drafts/ i repoet og i WordPress som kladde."}}]}
+</script>
