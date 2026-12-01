@@ -26,6 +26,11 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MIN_WORDS = 800
 MAX_META = 155
 
+DANISH = (
+    ("æ", "ae"), ("ø", "oe"), ("å", "aa"),
+    ("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"),
+)
+
 FAQ = [
     ("Hvad koster det at komme i gang?", "[[FILL: konkret prisinterval med kilde]]"),
     ("Hvor lang tid tager det?", "[[FILL: realistisk tidsangivelse]]"),
@@ -34,9 +39,14 @@ FAQ = [
 
 
 def slugify(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
-    text = text.lower().replace("oe", "o").replace("ae", "a").replace("aa", "a")
-    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    """Dansk translitteration først — ellers taber NFKD æ/ø/å til tomme tegn."""
+    lowered = text.lower()
+    for source, replacement in DANISH:
+        lowered = lowered.replace(source, replacement)
+
+    ascii_text = unicodedata.normalize("NFKD", lowered).encode("ascii", "ignore").decode("ascii")
+
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
 
 
 def sentence_title(keyword: str) -> str:
