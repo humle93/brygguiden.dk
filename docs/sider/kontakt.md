@@ -1,8 +1,6 @@
 # Udkast: Kontakt-side (`/kontakt/`) — roadmap 1.4
 
-**Udrullet 30. november 2026:** Teksten nedenfor er live på `/kontakt/` (576 ord), og Kontakt er 5. link i footeren. Punkt 1.4 er lukket.
-
-**Tidligere status 29. november 2026:** Siden findes allerede live på `https://brygguiden.dk/kontakt/` (udgivet 29. nov., 97 ord) med e-mail, svartid og link til privatlivspolitikken. Den mangler **link i footeren** og er for tynd. Dette udkast erstatter sidens indhold og lukker punkt 1.4, når footer-linket er på plads.
+**Status 29. november 2026:** Siden findes allerede live på `https://brygguiden.dk/kontakt/` (udgivet 29. nov., 97 ord) med e-mail, svartid og link til privatlivspolitikken. Den mangler **link i footeren** og er for tynd. Dette udkast erstatter sidens indhold og lukker punkt 1.4, når footer-linket er på plads.
 
 Udrulning sker via Command Center / MCP (regel 3) — ikke ved at redigere filer her.
 
