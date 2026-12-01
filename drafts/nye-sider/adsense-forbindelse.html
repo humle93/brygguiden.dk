@@ -1,0 +1,81 @@
+<!--
+Titel: AdSense i Command Center: forbindelse, zoner og kontrol
+Slug: adsense-forbindelse
+Rank Math Title: AdSense-forbindelse — opsætning og annoncezoner | Brygguiden
+Rank Math Description: Sådan forbindes AdSense i Command Center, hvordan annoncezoner placeres uden at layoutet hopper, og hvordan du kontrollerer, at indtægten kan måles.
+Rank Math Focus Keyword: adsense forbindelse
+Roadmap: 5.2 — AdSense forbundet i Command Center
+-->
+
+<div class="bg-brew-box">
+  <p><strong>Det korte svar:</strong> AdSense forbindes i Command Center med den Google-konto, der ejer annoncekontoen, og først når sitet er godkendt, `ads.txt` ligger i roden, og samtykkebanneret virker. Forbindelsen bruges til at se indtægt pr. side — ikke til at ændre annoncer. Annoncezonerne skal have fast højde, så siden ikke hopper, når de indlæses.</p>
+</div>
+
+<p>Der er forskel på at have en AdSense-konto og at have en forbindelse, der kan bruges. Kontoen er aftalen; forbindelsen er den ledning, der gør, at tallene lander samme sted som indholdet. Uden den kan man se, at der kom penge ind, men ikke hvilke sider der tjente dem.</p>
+
+<h2>Forudsætningerne, i rækkefølge</h2>
+<figure class="wp-block-table">
+  <table>
+    <thead>
+      <tr><th>Forudsætning</th><th>Hvorfor den kommer først</th><th>Kan kontrolleres</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sitet er godkendt</td><td>Uden godkendelse vises ingen annoncer</td><td>Status i AdSense</td></tr>
+      <tr><td>`ads.txt` i roden</td><td>Dokumenterer, hvem der må sælge annoncerne</td><td>Hentes direkte i browseren</td></tr>
+      <tr><td>Samtykkebanner (CMP)</td><td>Kræves for annoncer i EU</td><td>»Afvis« skal være synligt</td></tr>
+      <tr><td>Annoncezoner i temaet</td><td>Pladsen skal være reserveret</td><td>Fast højde i CSS</td></tr>
+      <tr><td>Konto med ejeradgang</td><td>Forbindelsen kræver rettigheder</td><td>Kan ses i AdSense</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Forbind kontoen</h2>
+<p>Forbindelsen laves med den konto, der ejer AdSense — ikke en personlig konto, der tilfældigvis har adgang. Er der flere brugere på annoncekontoen, skal den, der forbindes, have ejer- eller administratorrettigheder, ellers kan data ikke læses.</p>
+<p>Efter forbindelsen skal du kunne se indtægt pr. side og pr. annoncezone. Kan du kun se et samlet tal, er forbindelsen halv — og så kan du ikke bruge den til at beslutte, hvilke sider der skal have mere plads.</p>
+
+<h2>Annoncezoner uden layoutspring</h2>
+<p>Det største tekniske problem med annoncer er, at de indlæses efter teksten og skubber indholdet ned. Det føles som en fejl, og det måles som dårlig stabilitet. Løsningen er at reservere pladsen: hver zone får en fast mindstehøjde i CSS, så siden står stille, uanset om annoncen er der endnu.</p>
+<p>Vi bruger tre zoners højder som udgangspunkt: omkring 120 px under titlen, omkring 310 px inde i artiklen og omkring 320 px i bunden. Tallene er valgt, fordi de passer til de annonceformater, der typisk leveres — ikke fordi de er magiske.</p>
+
+<div class="bg-brew-box">
+  <p><strong>Regel:</strong> Ingen annonce må indsættes midt i en tabel eller mellem en overskrift og det afsnit, den hører til.</p>
+</div>
+
+<h2>Hvor annoncerne ikke skal være</h2>
+<p>Vi sætter ikke annoncer over det korte svar, fordi det er det, læseren kom for. Vi sætter ikke annoncer inde i FAQ'en, hvor spørgsmål og svar hører sammen. Og vi sætter ikke annoncer på tillidssider som kontakt, privatliv og om-siden.</p>
+<p>Begrundelsen er ikke æstetisk. En annonce, der står i vejen for svaret, gør siden dårligere, og en dårligere side bliver ikke læst længere — heller ikke af dem, der klikker på annoncer.</p>
+
+<h2>Sådan kontrolleres det</h2>
+<p>Først: hentes `ads.txt` korrekt, og står der det publisher-id, der hører til kontoen? Dernæst: viser siden et samtykkebanner, og kan man afvise? Så: hopper layoutet, når man genindlæser på mobil? Til sidst: dukker indtægten op pr. side i rapporten inden for et døgn?</p>
+<p>Er et af punkterne ikke opfyldt, er forbindelsen ikke færdig. Det er ikke noget, man retter senere, fordi tallene bliver svære at sammenligne, når halvdelen af perioden er målt forkert.</p>
+
+<h2>Hvad forbindelsen ikke bruges til</h2>
+<p>Vi bruger ikke forbindelsen til at skrue op for annoncer på sider, der ikke bliver læst, eller til at eksperimentere med formater, der dækker indhold. Vi bruger den til at se, hvor læserne faktisk er, og til at fjerne annoncer, der skader læsningen mere, end de tjener.</p>
+<p>Indtægten er et resultat af, at nogen bruger tid på siden. Behandles den som et mål i sig selv, falder begge dele.</p>
+
+<h2>Hvordan zonerne fordeles over tid</h2>
+<p>Vi starter med færrest mulige zoner: én under titlen og én i bunden. Bliver en side læst længe, kan der komme en zone inde i artiklen — men først når der er indhold nok til, at den ikke skubber til svaret.</p>
+<p>Rækkefølgen er bevidst. Mange zoner fra starten giver flere annoncer og færre læsere, og det er svært at fortryde, fordi indtrykkene allerede er registreret.</p>
+<p>Til gengæld gennemgår vi hver zone efter en måned: bliver der klikket, og bliver der læst længere eller kortere på siden? Zoner, der ikke kan forsvares, fjernes igen.</p>
+<p>Endelig skal forbindelsen dokumenteres: hvilken konto, hvilken dato og hvilke zoner der blev sat op. Det lyder som bureaukrati, men det er den eneste måde at svare på, hvorfor tallene ser ud, som de gør, når nogen spørger om et halvt år.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+
+<h3>Kan jeg forbinde AdSense før sitet er godkendt?</h3>
+<p>Du kan oprette forbindelsen, men der vises ingen annoncer og ingen indtægt, før kontoen er godkendt.</p>
+
+<h3>Hvorfor ser jeg kun et samlet tal?</h3>
+<p>Sandsynligvis mangler der ejerrettigheder på kontoen, eller forbindelsen er lavet med en konto uden adgang til rapporterne.</p>
+
+<h3>Skal annoncer have fast højde?</h3>
+<p>Ja. Ellers hopper indholdet, når annoncen indlæses, og det går ud over både læsning og måling.</p>
+
+<h3>Må der være annoncer på tillidssider?</h3>
+<p>Nej. Kontakt, privatliv og om-siden skal være fri for annoncer.</p>
+
+<h3>Hvor hurtigt ses indtægten?</h3>
+<p>Typisk inden for et døgn, men tallene kan være foreløbige i et par dage.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kan jeg forbinde AdSense før sitet er godkendt?","acceptedAnswer":{"@type":"Answer","text":"Du kan oprette forbindelsen, men der vises ingen annoncer før kontoen er godkendt."}},{"@type":"Question","name":"Hvorfor ser jeg kun et samlet tal?","acceptedAnswer":{"@type":"Answer","text":"Sandsynligvis mangler der ejerrettigheder på kontoen."}},{"@type":"Question","name":"Skal annoncer have fast højde?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ellers hopper indholdet, når annoncen indlæses."}},{"@type":"Question","name":"Må der være annoncer på tillidssider?","acceptedAnswer":{"@type":"Answer","text":"Nej. De skal være fri for annoncer."}},{"@type":"Question","name":"Hvor hurtigt ses indtægten?","acceptedAnswer":{"@type":"Answer","text":"Typisk inden for et døgn, men tallene kan være foreløbige i et par dage."}}]}
+</script>

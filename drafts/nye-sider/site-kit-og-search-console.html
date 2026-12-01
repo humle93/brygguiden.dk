@@ -1,0 +1,83 @@
+<!--
+Titel: Site Kit og Search Console: sådan bliver sitet indekseret
+Slug: site-kit-og-search-console
+Rank Math Title: Site Kit og Search Console — opsætning trin for trin | Brygguiden
+Rank Math Description: Sådan forbinder du Google Site Kit, bekræfter domænet i Search Console og indsender sitemap, så nye sider bliver indekseret uden at du skal gætte.
+Rank Math Focus Keyword: site kit search console
+Roadmap: 4.3 — Site Kit forbundet, Search Console bekræftet, sitemap indsendt
+-->
+
+<div class="bg-brew-box">
+  <p><strong>Det korte svar:</strong> Site Kit er Googles plugin, der forbinder WordPress med Search Console, Analytics og AdSense. Du forbinder det med den Google-konto, der skal eje data, bekræfter domænet, og indsender `sitemap_index.xml`. Derefter kan du se, hvilke sider der er indekseret, og hvilke søgeord de bliver fundet på — uden at gætte.</p>
+</div>
+
+<p>Uden Search Console skriver man indhold i blinde. Man kan se, at nogen besøger sitet, men ikke hvilke sider Google har valgt at vise, hvilke søgeord de blev fundet på, eller hvorfor en side aldrig dukker op. Det er den slags blindhed, der gør, at man skriver mere i stedet for at rette det, der ikke virker.</p>
+
+<h2>Rækkefølgen, der virker</h2>
+<figure class="wp-block-table">
+  <table>
+    <thead>
+      <tr><th>Trin</th><th>Handling</th><th>Tegn på at det virker</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Vælg den Google-konto, der skal eje data</td><td>Kontoen er personlig og kan overdrages</td></tr>
+      <tr><td>2</td><td>Forbind Site Kit i WordPress</td><td>Pluginnet viser »forbundet«</td></tr>
+      <tr><td>3</td><td>Bekræft domænet i Search Console</td><td>Ejerskab bekræftet, ikke kun »verificeret bruger«</td></tr>
+      <tr><td>4</td><td>Indsend `sitemap_index.xml`</td><td>Status »godkendt«</td></tr>
+      <tr><td>5</td><td>Kontrollér dækning efter et par uger</td><td>Sider står som indekseret</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Vælg kontoen først</h2>
+<p>Den Google-konto, der forbindes, bliver ejer af data. Vælger man en privat konto, mister man historikken, hvis kontoen en dag skal skiftes. Brug derfor en konto, der hører til sitet — og skriv ned, hvilken det er, så det ikke skal gættes senere.</p>
+<p>Det lyder som en detalje. Det er det ikke: Search Console-data kan ikke flyttes mellem konti, kun tilføjes.</p>
+
+<h2>Forbind Site Kit</h2>
+<p>Installer pluginnet, log ind med den valgte konto, og følg opsætningen. Site Kit opretter forbindelsen til Search Console og lægger de nødvendige rettigheder på plads. Afvis at slå Analytics og AdSense til på samme tid, hvis du ikke skal bruge dem endnu — hver forbindelse er endnu et sted, data kan gå hen.</p>
+<p>Når opsætningen er færdig, viser kontrolpanelet, om forbindelsen er sund. Er den ikke det, skyldes det oftest, at domænet ikke er bekræftet endnu, eller at et sikkerhedsplugin blokerer for Googles verifikation.</p>
+
+<div class="bg-brew-box">
+  <p><strong>Vigtigt:</strong> Bekræft domæne-ejerskab, ikke kun brugeradgang. Ellers kan du se data, men ikke styre hvem der ejer dem.</p>
+</div>
+
+<h2>Bekræft domænet</h2>
+<p>Search Console tilbyder flere metoder: DNS-record, HTML-fil, meta-tag eller Google Analytics. Vælger du DNS, får du en TXT-record, der lægges hos Simply.com. Den kan tage fra et par minutter til et døgn om at slå igennem, og det er normalt.</p>
+<p>Meta-tag-metoden er hurtigere, men kræver, at temaet udskriver taget i head. Skifter du tema en dag, forsvinder bekræftelsen. DNS holdes uden for temaet og er derfor det mere robuste valg.</p>
+
+<h2>Indsend sitemap</h2>
+<p>Rank Math opretter `sitemap_index.xml`, som peger på del-sitemaps for indlæg, sider og kategorier. Indsend hovedfilen — ikke del-filerne enkeltvis. Google læser selv resten.</p>
+<p>Er sitemap'et allerede nævnt i `robots.txt`, bliver det ofte fundet automatisk. Det er stadig værd at indsende det manuelt, så du kan se status og fejl med det samme.</p>
+
+<h2>Kontrollér dækningen</h2>
+<p>Efter et par uger kigger du på siden om dækning. Sider, der står som »indekseret«, er med. Sider, der står som »indsamlet, ikke indekseret«, er fundet, men valgt fra — ofte fordi indholdet ligner noget andet, eller fordi siden er tynd. Sider, der slet ikke er nævnt, er ikke fundet, og så skal sitemap eller interne links tjekkes.</p>
+<p>Det er her, tallene bliver brugbare. En side, der aldrig bliver indekseret, får ingen trafik, uanset hvor god den er.</p>
+
+<h2>Almindelige fejl</h2>
+<p>Den mest almindelige er at forveksle domæne-ejerskab med brugeradgang, så data hænger på en person i stedet for på sitet. Den næste er at indsende et sitemap, der indeholder kladder eller tomme kategorier. Den tredje er at tro, at indeksering sker med det samme — det gør den ikke.</p>
+<p>Endelig er der cache: ændrer du titler på ti sider, kan der gå dage, før Google viser de nye. Det er ikke en fejl, og det er ikke et tegn på, at ændringen ikke virkede.</p>
+
+<h2>Hvad du skal gøre, når en side ikke bliver indekseret</h2>
+<p>Begynd med at hente siden som Google ser den: uden cache, uden login, med samme URL som i sitemap. Er indholdet der, og svarer siden 200, er det næste skridt at se på interne links — en side, ingen linker til, bliver sjældent fundet.</p>
+<p>Hjælper det ikke, kan du bede om indeksering for én side ad gangen. Det er en anmodning, ikke en garanti, og den bør bruges på de sider, der betyder mest, ikke på alle.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+
+<h3>Skal jeg bruge både Site Kit og Search Console?</h3>
+<p>Site Kit er en bekvem indgang; Search Console er kilden. Du kan altid logge ind i Search Console direkte.</p>
+
+<h3>Hvor lang tid tager indeksering?</h3>
+<p>Typisk fra et par dage til et par uger for nye sider. Ældre sider kan tage længere tid.</p>
+
+<h3>Skal sitemap indeholde kladder?</h3>
+<p>Nej. Kun publiceret indhold. Kladder skal stå uden for sitemap'et.</p>
+
+<h3>Hvad betyder »indsamlet, ikke indekseret«?</h3>
+<p>At Google har fundet siden, men vurderet at den ikke skal vises endnu. Som regel fordi indholdet er tyndt eller ligner noget andet.</p>
+
+<h3>Kan jeg flytte data til en anden konto?</h3>
+<p>Nej, men du kan tilføje den nye konto som ejer, så historikken bevares.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Skal jeg bruge både Site Kit og Search Console?","acceptedAnswer":{"@type":"Answer","text":"Site Kit er en bekvem indgang; Search Console er kilden."}},{"@type":"Question","name":"Hvor lang tid tager indeksering?","acceptedAnswer":{"@type":"Answer","text":"Typisk fra et par dage til et par uger for nye sider."}},{"@type":"Question","name":"Skal sitemap indeholde kladder?","acceptedAnswer":{"@type":"Answer","text":"Nej. Kun publiceret indhold."}},{"@type":"Question","name":"Hvad betyder indsamlet, ikke indekseret?","acceptedAnswer":{"@type":"Answer","text":"At Google har fundet siden, men ikke valgt at vise den endnu."}},{"@type":"Question","name":"Kan jeg flytte data til en anden konto?","acceptedAnswer":{"@type":"Answer","text":"Nej, men du kan tilføje den nye konto som ejer."}}]}
+</script>
