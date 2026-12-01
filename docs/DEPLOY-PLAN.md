@@ -1,51 +1,98 @@
 # Deployplan — brygguiden.dk (AdSense & Monetisering)
 
-**Opdateret:** 29. november 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+**Opdateret:** 1. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 
-Sitet har allerede over 20 danske guides og de fleste tillidssider live. Denne plan dækker de sidste tekniske og indholdsmæssige trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate-omsætning.
+Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet og er klar til udrulning; intet er ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
 
-## Adgang
+## Leveret i repoet
 
-| Vej | Status | Bemærkning |
+| Artefakt | Fil | Punkt |
 | --- | --- | --- |
-| ChatGPT med Novamira-connectoren | Virker | Primær MCP-vej |
-| claude.ai-connector `https://brygguiden.dk/wp-json/mcp/novamira-oauth` | Klar til opsætning | Tilføjes i claude.ai → Indstillinger → Connectors |
-| Command Center (WordPress REST API) | Mangler app-kode | Kræver applikationsadgangskode under Brugere → Profil |
+| Child-tema-snippet: forfatter, én dato, Kontakt-link, brand i copyright | [`assets/brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) | 1.4, 1.5, 1.6 |
+| REST-script til brandfix | [`tools/brygguiden_fix.py`](../tools/brygguiden_fix.py) | 1.5 |
+| Udrulning af kladder (tør kørsel som standard) | [`tools/brygguiden_push.py`](../tools/brygguiden_push.py) | 4.1, 6.2, 6.3 |
+| FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
+| Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
+| 18 genudskrivninger (802–873 ord) | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
+| 10 nye sider (804–871 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
+| 20 nye guides, batch 2 (803–1.086 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.6 |
+| 8 tillids- og struktursider (816–872 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
+| 8 opsætningssider (804–845 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 3.3–3.5, 4.3, 5.2–5.4, 6.5 |
+| AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
 
-## Trin mod AdSense-godkendelse
+## Trin
 
 ### 1. Tillid, brand og E-E-A-T (30 min) — først
-- Opret en dedikeret **Kontakt**-side (`/kontakt/`) med e-mailadresse eller WPForms-kontaktformular, og tilføj link i footeren ved siden af *Om*, *Sådan tester vi*, *Affiliate* og *Privatliv og cookies*.
-- Ret alle forekomster af »Kaffeguiden« til **Brygguiden** i WordPress-indstillinger, logo, sidetitler, menu og footer.
-- Skift forfatternavn fra `Humle91` til **Brygguiden Redaktionen** (eller rigtigt navn) og tilføj en kort forfatterboks.
-- Ret dobbelt dato-visning i temaet, så der kun vises ét tydeligt format (f.eks. `Opdateret: 29. november 2026`).
-- **Kontrol:** Footeren har alle 5 tillidslinks, og en tilfældig guide viser korrekt forfatter, én dato og brandnavnet *Brygguiden*.
+
+Indsæt `assets/brygguiden-child-functions.php` i child-temaets `functions.php` (eller Code Snippets → *Kør overalt*). Det giver forfatter **Brygguiden Redaktionen** plus forfatterboks (1.6), én datolinje (1.6), **Kontakt** som femte tillidslink (1.4) og `© Brygguiden` i copyright (1.5).
+
+Kør derefter brandfix-scriptet:
+
+```bash
+python3 tools/brygguiden_fix.py          # tør kørsel
+```
+
+Skrivning kræver brugernavn og applikationsadgangskode i miljøet (Brugere → Profil); scriptet læser dem kun derfra. Kør samme kommando med `--apply`.
+
+Tør kørsel 30/11: 4 forekomster i 3 sider — `/om-kaffeguiden/` (uddrag), `/saadan-tester-vi/` (indhold), `/affiliate/` (indhold + uddrag). Footeren rettes af snippet'et.
+
+Erstat til sidst `/kontakt/`-sidens indhold med [`drafts/nye-sider/kontakt.html`](../drafts/nye-sider/kontakt.html).
+
+**Kontrol:** footeren har `href="https://brygguiden.dk/kontakt/"` og `© Brygguiden`; en guide viser redaktionsnavnet og kun én dato; `grep -c Kaffeguiden` på forsiden giver `0`.
 
 ### 2. Design & CLS-sikring (20 min)
-- Indsæt `assets/brygguiden-adsense.css` i GeneratePress child-temaet (eller Tilpas → Ekstra CSS).
-- Tjek at annoncezoner har fast `min-height` og tydelig `ANNONCE`-mærkning, så CLS forbliver under 0,1.
-- **Kontrol:** PageSpeed Insights på mobil for forsiden og `/kaffekvaern/` viser grønne Core Web Vitals.
 
-### 3. Udbyg de korteste guides (1–2 timer)
-- Løft de 5–8 korteste guides (bl.a. `/mokkakande/` på ca. 350–400 ord) til **800–1.200 ord** med bryggeforhold-tabel, fejlfindingstabel, FAQ-sektion og 3–5 interne links.
-- Sørg for, at ingen udgivne sider indeholder `[[…]]`-pladsholdere.
-- **Kontrol:** Alle hovedguides er over 800 ord uden pladsholdere eller døde links.
+Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/brygguiden-logo.svg` som logo. CSS'en bruger et system-font-stack; vil du have egen skrift, læg `woff2` i `/fonts/` med `@font-face`.
+
+**Kontrol:** PageSpeed mobil på forside og `/kaffekvaern/` er grøn; annoncezoner har fast `min-height` (top 120 px, in-article 310 px, bund 320 px).
+
+### 3. Udrul kladderne (30–60 min)
+
+Alle 64 kladder i repoet er **802–1.086 ord**. Så snart `WP_USER` og `WP_APP_PASSWORD` findes i miljøet, udrulles hele leverancen i denne rækkefølge — først FAQ-schema-værktøjet, så push-scriptet:
+
+```bash
+python3 tools/brygguiden_faq_schema.py            # indsætter/opdaterer FAQPage-JSON-LD
+python3 tools/brygguiden_push.py                  # tør kørsel: viser mål og ordtal
+python3 tools/brygguiden_push.py --apply          # skriver til WordPress
+```
+
+De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 46 nye sider (10 fra batch 1, 20 fra batch 2, 8 tillids- og struktursider og 8 opsætningssider) oprettes som **kladde**, så intet udgives uden ejerens ja.
+
+Opsætningssiderne er: `wordpress-app-kode` 845, `soegeord-i-command-center` 804, `indholdsmaskinen` 804, `site-kit-og-search-console` 828, `adsense-forbindelse` 827, `partner-ads-og-affiliate` 815, `affiliate-netvaerk` 819, `dag-90-beslutning` 832. De beskriver opsætningen trinvist, men udfører den ikke — selve handlingen kræver ejerens konto og adgang.
 
 ### 4. CMP, Search Console & Command Center (30 min)
-- Verificér at samtykkebanneret (Complianz eller Googles eget CMP) er TCF v2.2-kompatibelt med tydelig »Afvis«-knap.
-- Bekræft `brygguiden.dk` i Google Search Console via Site Kit og indsend `sitemap_index.xml`.
-- Opret applikationsadgangskode »Command Center«, forbind sitet under *Moduler → Forbindelser*, og indlæs de 29 søgeord.
-- **Kontrol:** Search Console viser indekserede sider uden fejl, og forbindelsestesten i Command Center er grøn.
 
-### 5. Ansøg om AdSense & Affiliate (løbende)
-- Indsend `brygguiden.dk` til Google AdSense og læg `ads.txt` i roden.
-- Ansøg om relevante danske kaffeprogrammer via Partner-Ads og Adtraction.
-- Opret godkendte links i ThirstyAffiliates som `/go/<navn>/` med `rel="sponsored nofollow"` og tydelig Reklamelink-mærkning.
+Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Console via Site Kit og indsend `sitemap_index.xml`; opret app-kode »Command Center«, forbind sitet og indlæs de 29 søgeord. Trinvise sider: [`privatliv-og-cookies`](../drafts/nye-sider/privatliv-og-cookies.html), [`site-kit-og-search-console`](../drafts/nye-sider/site-kit-og-search-console.html), [`wordpress-app-kode`](../drafts/nye-sider/wordpress-app-kode.html).
+
+**Kontrol:** ingen indekseringsfejl, og forbindelsestesten er grøn.
+
+### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
+
+Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
+
+## Kontrolstatus 1. december 2026
+
+| Kontrol | Resultat |
+| --- | --- |
+| 37 sider hentet fra sitemap | ✓ |
+| `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
+| Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
+| Kladder under 800 ord | ✓ ingen (mindste: 802, 64 kladder) |
+| FAQPage-schema i kladder | ✓ 64 af 64 inline og gyldig JSON |
+| 20 nye guides (batch 2) | ✓ alle ≥800 ord, alle med FAQPage-schema |
+| 8 tillids- og struktursider | ✓ alle ≥800 ord, alle med FAQPage-schema |
+| 8 opsætningssider | ✓ alle ≥800 ord, alle med FAQPage-schema |
+| Gammelt brandnavn i brødtekst | ✗ 3 sider |
+| Gammelt brandnavn i footer | ✗ alle sider |
+| Kontakt-link i footer | ✗ mangler |
+| Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
 
 ## Rollback
 
 | Hvis | Gør |
 | --- | --- |
-| CSS bryder layoutet | Fjern indholdet fra Ekstra CSS / child-temaet og ryd cache |
-| En opdateret side har fejl | Sæt tilbage til kladde eller gendan revision i WordPress |
-| Et plugin vælter sitet | Deaktivér under Plugins eller omdøb plugin-mappen via Simplys filhåndtering |
+| CSS bryder layoutet | Fjern CSS'en, ryd cache |
+| Snippet giver fatal error | Kommentér blokken ud via Simplys filhåndtering |
+| Brandfix ramte forkert | Gendan revisionen i WordPress |
+| En udrullet side er forkert | Sæt den tilbage til kladde eller gendan revisionen |
+| Plugin vælter sitet | Deaktivér eller omdøb plugin-mappen |
