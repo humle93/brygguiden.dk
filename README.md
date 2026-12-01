@@ -4,8 +4,8 @@
 
 - [Fælles 90-dages eksekveringsplan](docs/UNIFIED-90-DAY-EXECUTION-PLAN.md) — samler uge 1–12, succeskriterier, tekniske afhængigheder og kontrolbeviser
 - [Bro til WordPress](docs/BRIDGE-CONTRACT.md) — signeret job-API, håndhævet draft-first, `tools/job_runner.py` og `wp-plugin/brygguiden-bridge/`
-- [Kladdeindeks](drafts/INDEX.md) — 48 kladder, hver kortlagt til roadmap-punkt og live-slug
-- [Roadmap](docs/ROADMAP.md) — faser, status pr. punkt og næste skridt. Procenten står kun i den fil, så den ikke kan komme til at modsige sig selv her
+- [Kladdeindeks](drafts/INDEX.md) — 64 kladder, hver kortlagt til roadmap-punkt og live-slug
+- [Roadmap](docs/ROADMAP.md) — faser, aktuel status (67 % færdigt, 100 % kladde-dækning: alle 39 punkter har en side) og næste skridt
 - [Deployplan](docs/DEPLOY-PLAN.md) — AdSense-klargøring, kontroller, adgang og rollback
 - [AdSense CSS](assets/brygguiden-adsense.css) — CLS-sikret layout og annoncezoner til GeneratePress child-tema
 - [Child-tema-snippet](assets/brygguiden-child-functions.php) — forfatter, én dato, Kontakt-link i footer og korrekt brand i copyright
