@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 1. december 2026 · **Status:** 17 af 39 punkter færdige (44 %) · **Klar til udrulning:** 9 punkter → 26 af 39 (67 %) når de er live · **Næste:** rul kladderne ud med `tools/brygguiden_push.py`
+**Opdateret:** 1. december 2026 · **Status:** 21 af 40 punkter færdige (53 %) · **Klar til udrulning:** 5 punkter → 26 af 40 (65 %) når de er live · **Næste:** rul de 18 genudskrevne guides ud (4.1), sæt CMP op (4.2) og indsend sitemap i Search Console (4.3)
 
 Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
@@ -13,13 +13,13 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | Fase | Færdig | Status |
 | --- | --- | --- |
 | 0. Fundament | 8 af 8 | Færdig |
-| 1. Dansk indhold og oprydning | 3 af 6 | ◐ Klar til udrulning (1.4–1.6) |
-| 2. Design & Core Web Vitals | 3 af 5 | ◐ Klar til udrulning (2.4–2.5) |
+| 1. Dansk indhold og oprydning | 6 af 6 | Færdig |
+| 2. Design & Core Web Vitals | 4 af 6 | ◐ 2.5 klar til udrulning; 2.6 mangler |
 | 3. Command Center | 2 af 5 | ☐ Kræver applikationsadgangskode |
 | 4. AdSense-klargøring & indeksering | 0 af 4 | ◐ 4.1 klar til udrulning (18 af 18); 4.2–4.4 kræver ejer |
 | 5. Indtægt (AdSense & Affiliate) | 0 af 5 | ☐ Ejer: konti og ansøgninger |
 | 6. Vækst og dag 90 | 1 af 6 | ◐ 6.2, 6.3 og 6.6 klar; 6.5 kræver dag 90 |
-| **I alt** | **17 af 39 (44 %)** | 9 ◐ klar → 67 % når udrullet |
+| **I alt** | **21 af 40 (53 %)** | 5 ◐ klar → 65 % når udrullet |
 
 ## 0. Fundament — færdig
 
@@ -34,18 +34,18 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | 0.7 | Dubletterne rankingCoach, iubenda og MonsterInsights er slået fra | ✓ |
 | 0.8 | Sitemap (`/sitemap_index.xml`) og `robots.txt` svarer | ✓ |
 
-## 1. Dansk indhold og oprydning — klar til udrulning
+## 1. Dansk indhold og oprydning — færdig
 
-Sitet har over 20 danske guides og de vigtigste tillidssider live, men mangler de sidste rettelser før AdSense-ansøgning. Rettelserne ligger klar i repoet.
+Dansk indhold, tillidssider, brandnavn og forfatter er på plads og efterprøvet i den leverede HTML på det levende site. Hver kontrol står i [verifikationsloggen](#verifikationslog).
 
 | # | Punkt | Status |
 | --- | --- | --- |
 | 1.1 | Engelsk skabelonindhold erstattet med dansk indhold | ✓ |
 | 1.2 | Over 20 danske guides og købsguides udgivet | ✓ |
 | 1.3 | Tillidssider: Om, Sådan tester vi, Affiliate, Privatliv og cookies i footer | ✓ |
-| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ◐ Indhold i [`sider/kontakt.md`](sider/kontakt.md), footer-link i snippet |
-| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ◐ [`tools/brygguiden_fix.py`](../tools/brygguiden_fix.py) + footer i snippet |
-| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ◐ [`assets/brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) |
+| 1.4 | Dedikeret »Kontakt«-side (`/kontakt/`) med e-mail/formular + link i footer | ✓ 1. dec. 2026 — `/kontakt/` svarer 200 med `kontakt@brygguiden.dk`, svartid 1–2 hverdage og link til privatlivspolitikken; »Kontakt« står i footeren |
+| 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ✓ 1. dec. 2026 — sidetitel »Brygguiden – find det rigtige kaffegrej«, schema skriver `"name":"Brygguiden"`, headerlogoet er `brygguiden-logo.svg`, og footeren slutter med »© Brygguiden 2026« |
+| 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ✓ 1. dec. 2026 — `/author/redaktionen/` svarer 200 med »Redaktionen på Brygguiden« og bio (den gamle `/author/humle91/` 301'er dertil); indlæggene viser ét datoformat: »Opdateret: 30. november 2026« |
 
 ## 2. Design & Core Web Vitals
 
@@ -54,8 +54,9 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live, men mangler d
 | 2.1 | GeneratePress og child-tema installeret | ✓ |
 | 2.2 | Dansk sprog på hele sitet (`html lang="da-DK"`) | ✓ |
 | 2.3 | AdSense-optimeret CSS med faste annoncehøjder (CLS < 0,1) skrevet | ✓ |
-| 2.4 | CSS rullet ud i child-temaet + lokal skrift og Brygguiden-logo | ◐ CSS + `assets/brygguiden-logo.svg` klar |
+| 2.4 | AdSense-optimeret CSS live på sitet (faste annoncehøjder, tabeldesign og `ins.adsbygoogle`-regler) | ✓ 1. dec. 2026 — 2.590 tegn inline i `wp-custom-css`-blokken, målt i forsidens HTML |
 | 2.5 | Genbrugelige blokke: affiliate-linje, produktboks, »Du skal bruge«-boks, FAQ | ◐ [`drafts/reusable-blocks.html`](../drafts/reusable-blocks.html) |
+| 2.6 | Lokal skrift i child-temaet i stedet for systemfont-stak | ☐ Sitet bruger i dag `-apple-system, system-ui, …`; der serveres ingen `@font-face` eller `.woff2` |
 
 ## 3. Command Center
 
@@ -103,3 +104,20 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live, men mangler d
 2. **Ingen opdigtede tests, priser eller specifikationer.** Udstyrssiderne er *købsguides*.
 3. **Affiliate-mærkning** øverst på sider med links (markedsføringsloven).
 4. **Kladder først.** Intet udgives uden ejerens ja.
+
+## Verifikationslog
+
+Hvert ✓ ovenfor er efterprøvet med HTTP mod det levende site, ikke antaget ud fra repoet. Loggen føres med dato, så et punkt kan genses senere.
+
+| Dato | Kontrol | Resultat |
+| --- | --- | --- |
+| 1. dec. 2026 | `GET /` | 200 · footer: »Om · Sådan tester vi · Affiliate · Privatliv og cookies · Kontakt · © Brygguiden 2026« |
+| 1. dec. 2026 | `GET /` (head og schema) | Sidetitel »Brygguiden – find det rigtige kaffegrej« · `"name":"Brygguiden"` (2 forekomster) · headerlogo `brygguiden-logo.svg` |
+| 1. dec. 2026 | `GET /` (Ekstra CSS) | 2.590 tegn inline i `<style id="wp-custom-css">`, inkl. `ins.adsbygoogle` og tabelregler |
+| 1. dec. 2026 | `GET /kontakt/` | 200 · `kontakt@brygguiden.dk`, svartid 1–2 hverdage, link til `/privatlivspolitik/` |
+| 1. dec. 2026 | `GET /author/redaktionen/` | 200 · »Redaktionen på Brygguiden« + bio · `/author/humle91/` → 301 hertil |
+| 1. dec. 2026 | `GET /mokkakande/` | 200 · ét datoformat: »Opdateret: 30. november 2026« |
+| 1. dec. 2026 | `GET /sitemap_index.xml` | 200 · lister både `post-sitemap.xml` og `page-sitemap.xml` |
+| 30. nov. 2026 | `GET /sitemap_index.xml` og `/post-sitemap.xml` | 200 efter `pt_post_sitemap` blev slået til og Rank Maths sitemap-cache ryddet |
+
+Ikke verificeret endnu: `ads.txt` svarer stadig 404, og der er ingen `ca-pub-…` eller AdSense-script på siderne. 4.4's PageSpeed-måling mangler, og 4.3 er ikke indsendt.
