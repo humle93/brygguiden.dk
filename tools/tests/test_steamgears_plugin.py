@@ -44,7 +44,7 @@ def plugin_zip(version: str = VERSION) -> bytes:
         )
         archive.writestr(
             "steamgears-autopilot/CHANGELOG.md",
-            f"# Patch notes\n\n## ${VERSION} — 2026-12-01\n\n- Noget nyt\n",
+            f"# Patch notes\n\n## {version} — 2026-12-01\n\n- Noget nyt\n",
         )
     return buffer.getvalue()
 
