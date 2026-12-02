@@ -96,3 +96,6 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Brandfix ramte forkert | Gendan revisionen i WordPress |
 | En udrullet side er forkert | Sæt den tilbage til kladde eller gendan revisionen |
 | Plugin vælter sitet | Deaktivér eller omdøb plugin-mappen |
+
+## 02-12-2026
+- Autopilot post 294 "opbevaring-af-kaffeboenner" (was scheduled for 12-12-2026) is back in draft at the owner's request. It duplicates the published post 342 "kaffeboenner-opbevaring". 16 scheduled Autopilot posts remain.
