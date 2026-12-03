@@ -1,0 +1,17 @@
+name: Site readiness (read only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  public-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_site_readiness.py
+      - run: python tools/site_readiness.py

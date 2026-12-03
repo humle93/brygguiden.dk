@@ -1,5 +1,7 @@
 # Fælles eksekveringsplan — Brygguiden.dk
 
+> Historisk forretningsplan: AdSense alene har forrang efter beslutningen 29/11. Affiliate-mål og kommissionsbaseret kill-switch er sat på pause; nye økonomiske acceptkriterier afventer dokumenteret AdSense-baseline. Se [AUDIT-GOVERNANCE.md](AUDIT-GOVERNANCE.md).
+
 **Version:** 1.0  
 **Dato:** 29. november 2026  
 **Status:** Plan konsolideret; leverancer afventer udførelse og verifikation  
@@ -76,7 +78,7 @@ Status herunder er et øjebliksbillede. "Ikke verificeret" betyder, at der ikke 
 - GA4, Core Web Vitals og CRO-resultater.
 - Faktisk kommission og konverteringsrate.
 
-**Procentregel:** Den tekniske roadmap-procent findes ét sted: beregnet af `tools/roadmap_status.py` ud fra statusmarkeringerne i `docs/ROADMAP.md`. Den gentages og genberegnes ikke her. Opret ikke en samlet 90-dages procent, før hver uge-leverance har en entydig accepttest og dokumenteret status.
+**Procentregel:** Se `docs/ROADMAP.md` for teknisk status; driftsstatus kræver særskilt bevis.
 
 ## 4. Ugeplan og acceptkriterier
 
