@@ -18,4 +18,12 @@ Kladde-først. Ingen automatisk publicering. Kontrollér både Command Center og
 - [ ] Brygguiden: verificér tre værktøjer, artikel-URL'er og kladdeudrulning; affiliate-mål er historiske.
 - [ ] Synkronisér eventuelle åbne roadmap-branches før merge.
 
-Ingen live-kontrol er udført af denne dokumentationsændring.
+Offentlige HTTP-/indholdskontroller er udført 3. december 2026 og dokumenteret i [LIVE-READINESS.md](LIVE-READINESS.md). Autentificeret live-kontrol er fortsat ikke gennemført.
+
+## Implementeret på audit-branchen
+
+- Dokumentations- og roadmapkontrol med regresionstests under GitHub Actions.
+- Skrivebeskyttet, allowlist-baseret kontrol af offentlige websiteadresser, uden viderestilling og uden login.
+- De to manglende værktøjsadresser og `ads.txt` er registreret, ikke fejlagtigt lukket som færdige.
+
+**Afgrænsning:** Kun ændringer på den separate GitHub-branch. Ugeplanen starter først efter merge til default branch; faktisk driftsstatus ændres ikke automatisk.
