@@ -1,10 +1,12 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** rul kladderne ud med `tools/brygguiden_push.py` — kun udrulning og ejerhandlinger mangler
+> Gældende auditstandard: [AUDIT-GOVERNANCE.md](AUDIT-GOVERNANCE.md). Historiske statusmarkeringer er ikke bevis for live-drift. AdSense alene og kladde-først gælder for de tre eksisterende sites.
+
+**Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** verificér udrulning, ejerhandlinger og live-tests; ingen automatisk publicering
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
-Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Siden tjener på organisk trafik fra Google via en hybridmodel: Google AdSense som bund på informationsartikler og affiliate-provision fra danske kaffebutikker på købsguides. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
+Brygguiden.dk er en dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Gældende beslutning 29/11: AdSense alene. Affiliate-planer nedenfor er historiske og sat på pause; eksisterende links ændres ikke af denne dokumentationsrettelse. Udrulning og kontroller står i [`DEPLOY-PLAN.md`](DEPLOY-PLAN.md).
 
 Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor. **Kladde**-kolonnen viser, hvilken fil i [`drafts/`](../drafts/) der bærer punktet — alle 39 punkter har mindst én.
 
@@ -16,7 +18,7 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | --- | --- | --- |
 | 0. Fundament | 8 ✓ | Færdig |
 | 1. Dansk indhold og oprydning | 6 ✓ | Færdig (kladder i repoet) |
-| 2. Design & Core Web Vitals | 5 ✓ | Færdig (CSS, logo og blokke i repoet) |
+| 2. Design & Core Web Vitals | 5 ✓ | Implementeret (CSS, logo og blokke); live CWV afventer |
 | 3. Command Center | 2 ✓ · 3 ◐ | Sider klar; kræver app-kode, søgeordsimport og flow |
 | 4. AdSense-klargøring & indeksering | 1 ✓ · 3 ◐ | Sider klar; kræver Google-konto og live-adgang |
 | 5. Indtægt (AdSense & Affiliate) | 0 ✓ · 5 ◐ | Alle fem har sider; kræver konti og ansøgninger |
@@ -49,7 +51,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 1.5 | Ensret brandnavn fra »Kaffeguiden« til »Brygguiden« i logo, titler, menu og footer | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden_fix.py`](../tools/brygguiden_fix.py) |
 | 1.6 | Skift forfatter fra »Humle91« til »Brygguiden Redaktionen« + ret dobbelt datoformat | ✓ | [`om-brygguiden.html`](../drafts/nye-sider/om-brygguiden.html) + [`brygguiden-child-functions.php`](../assets/brygguiden-child-functions.php) |
 
-## 2. Design & Core Web Vitals — færdig
+## 2. Design — implementeret; live CWV afventer kontrol
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
