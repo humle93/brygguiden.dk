@@ -1,5 +1,7 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
+> Audit og faktisk drift: [AUDIT-GOVERNANCE.md](AUDIT-GOVERNANCE.md) · [LIVE-READINESS.md](LIVE-READINESS.md). Procenttal for repositoryopgaver er ikke bevis for live-funktion.
+
 > Gældende auditstandard: [AUDIT-GOVERNANCE.md](AUDIT-GOVERNANCE.md). Historiske statusmarkeringer er ikke bevis for live-drift. AdSense alene og kladde-først gælder for de tre eksisterende sites.
 
 **Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** verificér udrulning, ejerhandlinger og live-tests; ingen automatisk publicering
