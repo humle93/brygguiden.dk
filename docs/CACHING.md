@@ -1,1 +1,1 @@
-probe: w3tc-redis-bypass-<hash> og ?cb=<epoch>
+probe: localhost:6379
