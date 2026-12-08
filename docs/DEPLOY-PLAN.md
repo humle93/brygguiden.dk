@@ -88,9 +88,11 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
 | Kontakt-link i footer | ✓ findes |
 | Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
-| XML-sitemap med de nye sider | ✗ årsag indkredset, rettelsen ligger klar — se »Sitemap-diagnose« nedenfor |
-| `ads.txt` | ✗ 404 — kræver AdSense publisher-id |
-| 301 fra `/om-kaffeguiden/` til `/om-brygguiden/` | ✗ mangler — oprettes i Redirection (ingen evne tilgængelig) |
+| Illustrationer på alle sider | ✓ 19 SVG-figurer i `assets/img/`, alle 66 sider får en figur med dansk alt-tekst |
+| XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
+| XML-sitemap på WordPress | ✗ afventer godkendelse af cachekaldet — se »Sitemap-diagnose« nedenfor |
+| `ads.txt` | ✓ bygges med til `site/ads.txt`; kun publisher-id mangler (se nedenfor) |
+| 301 fra `/om-kaffeguiden/` | ✓ i repoet (omdirigeringsside + `wp-plugin/brygguiden-redirects.php`); live 301 afventer mu-plugin |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
 
 ### Sitemap-diagnose 8. december 2026
@@ -111,6 +113,37 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 **Rettelsen:** ét PHP-kald der kalder `\RankMath\Sitemap\Cache::invalidate_storage()`, sletter `_transient_*sitemap*`/`*rank_math*`, flusher objektcachen og W3TC, og derefter genopfriskes sitemappen. Kaldet ligger klar i Novamira-køen som `ee3470ac155f25816626be0e615fe6b5` og afventer **ejerens godkendelse** på <https://brygguiden.dk/wp-admin/admin.php?page=novamira-ai-activity&request=ee3470ac155f25816626be0e615fe6b5>; bagefter verificeres de 19 URL'er og `lastmod` fra den offentlige URL.
 
 **Sitet er sundt imens:** forside, `/kaffe-i-fryseren/`, `/om-brygguiden/`, `/kontakt/` og `/espressomaskine/` svarer 200, og ingen sides titel, indhold, slug eller status er ændret.
+
+## Illustrationer, sitemap, ads.txt og 301 (8. december 2026)
+
+**Illustrationer.** Alle sider får en figur øverst: 19 SVG-emner ligger i `assets/img/`
+(likestregs-illustrationer i sidens farver, 0,6–1,0 KB hver), og `drafts/figures.json`
+kobler hver slug til det emne, der passer til artiklen. `tools/sitegen/figures.py` har
+dansk alt-tekst og billedtekst pr. emne, og `tools/build_site.py` indsætter
+`<figure class="bg-figure">` med `loading="lazy"` og kopierer filerne med i `site/`.
+Bygget fejler, hvis en side mangler figur, hvis alt-teksten mangler, eller hvis
+figurfilen ikke blev kopieret.
+
+**Sitemap.** Repoets sitemap genereres af `tools/sitegen/render.py` og indeholder
+forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen er stadig
+den gamle snapshottede udgave; se »Sitemap-diagnose« ovenfor.
+
+**ads.txt.** `assets/ads.txt` kopieres uændret til `site/ads.txt` ved hvert byg.
+Filen er korrekt sat op på nær én værdi: erstat `pub-XXXXXXXXXXXXXXXX` med
+publisher-id'et fra Google AdSense (Konto → Kontooplysninger). Det er den eneste
+ændring, der mangler, og linjen skal se sådan ud:
+
+```
+google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
+```
+
+**301 fra `/om-kaffeguiden/`.** Det statiske site kan ikke udstede en rigtig 301, så
+`render.py` skriver en omdirigeringsside på `/om-kaffeguiden/` med `noindex` og
+`meta refresh` til `/om-brygguiden/`, og `build_site.py` kontrollerer, at den peger
+rigtigt. Den ægte 301 hører til på WordPress: `wp-plugin/brygguiden-redirects.php`
+er klar som mu-plugin og sender `/om-kaffeguiden/` videre med `wp_safe_redirect( …, 301 )`.
+Installationen kræver skriveadgang til `wp-content/mu-plugins/`, som går gennem
+Novamira-godkendelsen.
 
 ## Rollback
 
