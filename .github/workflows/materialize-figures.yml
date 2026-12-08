@@ -1,0 +1,67 @@
+name: Materialisér figurer i kladderne
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/materialize.trigger
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Entydig accentfarve pr. slug
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("tools/make_figures.py")
+          t = p.read_text(encoding="utf-8")
+          if "value = sum(ord(c) * (i + 7)" in t:
+              print("accent() er allerede opdateret")
+          else:
+              start = t.index("def accent(")
+              end = t.index("def glyph(")
+              lines = [
+                  "def accent(base: str, slug: str) -> tuple[str, str]:",
+                  '    """Flytter grundfarven en smule pr. slug, så to artikler ikke får samme tone.',
+                  "",
+                  "    Forskydningen læses som et trecifret tal fra slugens navn, så hver slug får sin",
+                  "    egen kombination af rød-, grøn- og blåforskydning — også når to artikler har",
+                  "    samme emne.",
+                  '    """',
+                  "    r, g, b = (int(base[i : i + 2], 16) for i in (1, 3, 5))",
+                  "    value = sum(ord(c) * (i + 7) for i, c in enumerate(slug))",
+                  "    dr, dg, db = value % 13 - 6, value // 13 % 11 - 5, value // 143 % 9 - 4",
+                  "    r = max(24, min(220, r + dr * 5))",
+                  "    g = max(24, min(200, g + dg * 5))",
+                  "    b = max(24, min(200, b + db * 5))",
+                  "    light = tuple(min(250, int(c + (250 - c) * 0.72)) for c in (r, g, b))",
+                  '    return f"#{r:02x}{g:02x}{b:02x}", f"#{light[0]:02x}{light[1]:02x}{light[2]:02x}"',
+              ]
+              p.write_text(t[:start] + "\n".join(lines) + "\n\n\n" + t[end:], encoding="utf-8")
+              print("accent() opdateret")
+          PY
+      - name: Generér figurer og indsæt markup i kladderne
+        run: |
+          python3 tools/make_figures.py
+          python3 tools/add_figures.py
+      - name: Kontrollér bygget
+        run: python3 tools/build_site.py --check
+      - name: Commit resultatet
+        run: |
+          git config user.name "Brygguiden bot"
+          git config user.email "bot@brygguiden.dk"
+          git add -A assets/img drafts tools/make_figures.py
+          if git diff --cached --quiet; then
+            echo "intet at committe"
+          else
+            git commit -m "chore: entydig accentfarve og gen-genererede figurer"
+            git push origin HEAD:main
+          fi
