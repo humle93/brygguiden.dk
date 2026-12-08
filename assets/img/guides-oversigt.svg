@@ -2,7 +2,7 @@
 <rect width="960" height="540" fill="#f6f0e8"/>
 <rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>
 <g stroke="#2b1d16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<rect x="316" y="146" width="146" height="104" rx="10" fill="#d2cfcb"/><rect x="496" y="146" width="146" height="104" rx="10" fill="#d2cfcb"/><rect x="316" y="286" width="146" height="104" rx="10" fill="#d2cfcb"/><rect x="496" y="286" width="146" height="104" rx="10" fill="#6e6254"/><path d="M690 190h120"/><path d="M690 258h96"/><path d="M690 326h120"/>
-<ellipse cx="812" cy="404" rx="38" ry="28" fill="#6e6254"/><path d="M776 404c18-12 54-12 72 0"/>
+<rect x="316" y="146" width="146" height="104" rx="10" fill="#d3d4c9"/><rect x="496" y="146" width="146" height="104" rx="10" fill="#d3d4c9"/><rect x="316" y="286" width="146" height="104" rx="10" fill="#d3d4c9"/><rect x="496" y="286" width="146" height="104" rx="10" fill="#70744b"/><path d="M690 190h120"/><path d="M690 258h96"/><path d="M690 326h120"/>
+<ellipse cx="812" cy="404" rx="38" ry="28" fill="#70744b"/><path d="M776 404c18-12 54-12 72 0"/>
 </g>
 </svg>

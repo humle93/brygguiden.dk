@@ -2,7 +2,7 @@
 <rect width="960" height="540" fill="#f6f0e8"/>
 <rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>
 <g stroke="#2b1d16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M400 110h160l-40 92h-80z" fill="#e5cfbb"/><rect x="420" y="202" width="120" height="180" rx="18" fill="#af611a"/><rect x="432" y="382" width="96" height="38" rx="8" fill="#e5cfbb"/><path d="M480 202v-52h70"/><circle cx="560" cy="150" r="16" fill="#af611a"/><circle cx="455" cy="140" r="7" fill="#2b1d16" stroke="none"/><circle cx="500" cy="130" r="7" fill="#2b1d16" stroke="none"/><circle cx="530" cy="152" r="7" fill="#2b1d16" stroke="none"/>
-<path d="M812 368l14 34 34 14-34 14-14 34-14-34-34-14 34-14z" fill="#af611a"/>
+<path d="M400 110h160l-40 92h-80z" fill="#efd7ba"/><rect x="420" y="202" width="120" height="180" rx="18" fill="#d37e18"/><rect x="432" y="382" width="96" height="38" rx="8" fill="#efd7ba"/><path d="M480 202v-52h70"/><circle cx="560" cy="150" r="16" fill="#d37e18"/><circle cx="455" cy="140" r="7" fill="#2b1d16" stroke="none"/><circle cx="500" cy="130" r="7" fill="#2b1d16" stroke="none"/><circle cx="530" cy="152" r="7" fill="#2b1d16" stroke="none"/>
+<path d="M812 368l14 34 34 14-34 14-14 34-14-34-34-14 34-14z" fill="#d37e18"/>
 </g>
 </svg>

@@ -2,7 +2,7 @@
 <rect width="960" height="540" fill="#f7f1ea"/>
 <rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>
 <g stroke="#2b1d16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<rect x="356" y="168" width="248" height="164" rx="16" fill="#ced0d8"/><path d="M440 332v42h80v-42"/><path d="M416 374h176"/><circle cx="480" cy="250" r="34" fill="#5f6784"/><path d="M480 216v-48"/><path d="M604 200l42-22"/>
-<ellipse cx="812" cy="404" rx="38" ry="28" fill="#5f6784"/><path d="M776 404c18-12 54-12 72 0"/>
+<rect x="356" y="168" width="248" height="164" rx="16" fill="#ccdad7"/><path d="M440 332v42h80v-42"/><path d="M416 374h176"/><circle cx="480" cy="250" r="34" fill="#578880"/><path d="M480 216v-48"/><path d="M604 200l42-22"/>
+<ellipse cx="812" cy="404" rx="38" ry="28" fill="#578880"/><path d="M776 404c18-12 54-12 72 0"/>
 </g>
 </svg>

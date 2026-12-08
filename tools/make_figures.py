@@ -81,12 +81,18 @@ KEYWORDS = (
 
 
 def accent(base: str, slug: str) -> tuple[str, str]:
-    """Flytter grundfarven en smule pr. slug, så to artikler ikke får samme tone."""
+    """Flytter grundfarven en smule pr. slug, så to artikler ikke får samme tone.
+
+    Forskydningen læses som et trecifret tal fra slugens navn, så hver slug får sin
+    egen kombination af rød-, grøn- og blåforskydning — også når to artikler har
+    samme emne.
+    """
     r, g, b = (int(base[i : i + 2], 16) for i in (1, 3, 5))
-    step = (sum(slug.encode()) % 7) - 3
-    r = max(24, min(220, r + step * 6))
-    g = max(24, min(200, g + step * 4))
-    b = max(24, min(200, b + step * 3))
+    value = sum(ord(c) * (i + 7) for i, c in enumerate(slug))
+    dr, dg, db = value % 13 - 6, value // 13 % 11 - 5, value // 143 % 9 - 4
+    r = max(24, min(220, r + dr * 5))
+    g = max(24, min(200, g + dg * 5))
+    b = max(24, min(200, b + db * 5))
     light = tuple(min(250, int(c + (250 - c) * 0.72)) for c in (r, g, b))
     return f"#{r:02x}{g:02x}{b:02x}", f"#{light[0]:02x}{light[1]:02x}{light[2]:02x}"
 

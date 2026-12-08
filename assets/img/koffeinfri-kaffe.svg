@@ -3,6 +3,6 @@
 <rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>
 <g stroke="#2b1d16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M470 300c-38-48-106-38-106 20 0 48 68 86 106 116 38-30 106-68 106-116 0-58-68-68-106-20z" fill="#c05a4a"/><path d="M300 410h96l18-40 26 78 20-38h180"/>
-<ellipse cx="812" cy="404" rx="38" ry="28" fill="#b3554a"/><path d="M776 404c18-12 54-12 72 0"/>
+<ellipse cx="812" cy="404" rx="38" ry="28" fill="#ae645e"/><path d="M776 404c18-12 54-12 72 0"/>
 </g>
 </svg>

@@ -2,7 +2,7 @@
 <rect width="960" height="540" fill="#f7f1ea"/>
 <rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>
 <g stroke="#2b1d16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M330 250h200l-20 172a20 20 0 0 1-20 18h-120a20 20 0 0 1-20-18z" fill="#d8ccbf"/><path d="M330 250l20-42h160l20 42"/><ellipse cx="620" cy="300" rx="42" ry="30" fill="#845628"/><path d="M578 300c20-14 62-14 84 0"/><ellipse cx="704" cy="382" rx="36" ry="26" fill="#845628"/><path d="M668 382c18-10 54-10 72 0"/>
-<ellipse cx="812" cy="404" rx="38" ry="28" fill="#845628"/><path d="M776 404c18-12 54-12 72 0"/>
+<path d="M330 250h200l-20 172a20 20 0 0 1-20 18h-120a20 20 0 0 1-20-18z" fill="#dacbbd"/><path d="M330 250l20-42h160l20 42"/><ellipse cx="620" cy="300" rx="42" ry="30" fill="#8a5521"/><path d="M578 300c20-14 62-14 84 0"/><ellipse cx="704" cy="382" rx="36" ry="26" fill="#8a5521"/><path d="M668 382c18-10 54-10 72 0"/>
+<ellipse cx="812" cy="404" rx="38" ry="28" fill="#8a5521"/><path d="M776 404c18-12 54-12 72 0"/>
 </g>
 </svg>
