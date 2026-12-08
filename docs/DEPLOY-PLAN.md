@@ -87,6 +87,8 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
 | Kontakt-link i footer | ✓ findes |
+| Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
+| XML-sitemap med de nye sider | ✗ endnu ikke — sitemap-snapshottet er fra før udrulningen (nyeste `lastmod` 08-12 07:00, og en side opdateret 16:35 viser stadig 20-11). Objekt-, sitemap- og W3TC-cache er tømt, indstillinger gemt og en side gemt igen uden effekt; fornyes ved næste generering |
 | `ads.txt` | ✗ 404 — kræver AdSense publisher-id |
 | 301 fra `/om-kaffeguiden/` til `/om-brygguiden/` | ✗ mangler — oprettes i Redirection (ingen evne tilgængelig) |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
