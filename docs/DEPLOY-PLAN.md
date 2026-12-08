@@ -19,6 +19,7 @@ Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). 
 | 7 tillids- og struktursider (816–872 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
 | 8 opsætningssider (804–845 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 3.3–3.5, 4.3, 5.2–5.4, 6.5 |
 | AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
+| 69 figurer, én pr. artikel + generatorer | [`assets/img/`](../assets/img/), [`tools/make_figures.py`](../tools/make_figures.py), [`tools/add_figures.py`](../tools/add_figures.py) | 2.3, 6.1 |
 
 ## Trin
 
@@ -88,7 +89,7 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
 | Kontakt-link i footer | ✓ findes |
 | Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
-| Illustrationer på alle sider | ✓ 19 SVG-figurer i `assets/img/`, alle 66 sider får en figur med dansk alt-tekst |
+| Illustrationer på alle sider | ✓ 69 figurer (`assets/img/<slug>.svg`, én pr. artikel), markup i alle 69 kladder, alle 66 sider har præcis én figur med dansk alt-tekst |
 | XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
 | XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
 | `ads.txt` | ✓ bygges med til `site/ads.txt`; kun publisher-id mangler (se nedenfor) |
@@ -128,14 +129,29 @@ uden Rank Math — Novamira afviser PHP-filskrivning uden for sin sandbox
 
 ## Illustrationer, sitemap, ads.txt og 301 (8. december 2026)
 
-**Illustrationer.** Alle sider får en figur øverst: 19 SVG-emner ligger i `assets/img/`
-(likestregs-illustrationer i sidens farver, 0,6–1,0 KB hver), og `drafts/figures.json`
-kobler hver slug til det emne, der passer til artiklen. `tools/sitegen/figures.py` har
-dansk alt-tekst og billedtekst pr. emne, og `tools/build_site.py` indsætter
-`<figure class="bg-figure">` med `loading="lazy"` og kopierer filerne med i `site/`.
-Bygget fejler, hvis en side mangler figur, hvis alt-teksten mangler, eller hvis
-figurfilen ikke blev kopieret. Figuren indsættes af bygget ud fra kortet — selve
-kladdefilerne er uændrede, så artiklernes tekst er urørt.
+**Illustrationer.** Hver artikel har sin egen figur, og markup'en står i selve
+kladdefilen: alle 69 kladder indeholder `<figure class="bg-figure">` med sti til sin
+egen fil, dansk alt-tekst, `width`/`height`, `loading="lazy"` og en billedtekst.
+`tools/make_figures.py` genererer de 69 filer `assets/img/<slug>.svg` ud fra emnet i
+`drafts/figures.json`; hver fil får artiklens egen nuance af emnets farve plus et
+detaljesymbol valgt ud fra slugens nøgleord (tid, varme, vægt, bønne, dråbe, blad,
+boble, gnist), så ingen to artikler deler billede. `tools/sitegen/figures.py` har
+dansk alt-tekst og billedtekst pr. emne.
+
+`tools/add_figures.py` indsætter figuren i en kladde der mangler den (idempotent), så
+en ny artikel kan få sin figur med én kommando. Bygget (`tools/sitegen/render.py`)
+indsætter kun en figur, hvis kladden ikke selv har en, omskriver `/assets/img/…` til
+relativ sti og kopierer filerne med i `site/`. Bygget fejler, hvis en side mangler
+figur, hvis alt-teksten mangler, eller hvis figurfilen ikke blev kopieret. De 19 gamle
+delte motiv-filer er fjernet fra `assets/img/` (`aeropress.svg` og `stempelkande.svg`
+er beholdt, fordi de også er slugs).
+
+**Ved udrulning til WordPress.** Kladden indeholder figurstien `/assets/img/<slug>.svg`,
+som er den sti `site/` serverer. WordPress skal derfor have de 69 filer lagt i
+`/wp-content/uploads/brygguiden/img/` og stien omskrevet til
+`/wp-content/uploads/brygguiden/img/<slug>.svg`, ellers svarer billederne 404 på det
+levende site. `tools/brygguiden_push.py` skal gøre den omskrivning, før kladderne
+gemmes.
 
 **Sitemap.** Repoets sitemap genereres af `tools/sitegen/render.py` og indeholder
 forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen blev rettet
