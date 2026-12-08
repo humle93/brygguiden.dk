@@ -162,7 +162,7 @@ def home(pages: list[Page]) -> str:
 
 
 def not_found() -> str:
-    return (
+    page = (
         head(
             title="Siden findes ikke | Brygguiden",
             description="Siden findes ikke. Gå til forsiden eller find din guide i oversigten.",
@@ -180,6 +180,11 @@ def not_found() -> str:
         + "</main>\n"
         + footer("")
         + "</body>\n</html>\n"
+    )
+    # En 404-side skal ikke pege på en canonical-adresse, der svarer 404.
+    return page.replace(
+        f'<link rel="canonical" href="{SITE_URL}/404.html">\n',
+        '<meta name="robots" content="noindex">\n',
     )
 
 
