@@ -1,0 +1,36 @@
+name: Materialisér figurer i kladderne
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/materialize.trigger
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generér figurer og indsæt markup i kladderne
+        run: |
+          python3 tools/make_figures.py
+          python3 tools/add_figures.py
+      - name: Kontrollér bygget
+        run: python3 tools/build_site.py --check
+      - name: Commit resultatet
+        run: |
+          git config user.name "Brygguiden bot"
+          git config user.email "bot@brygguiden.dk"
+          git add -A assets/img drafts
+          if git diff --cached --quiet; then
+            echo "intet at committe"
+          else
+            git commit -m "chore: skriv figur-markup i kladderne og tilføj figurer pr. artikel"
+            git push origin HEAD:main
+          fi

@@ -1,8 +1,8 @@
 """Illustrationsfigurer til siderne: emne → SVG-fil med dansk alt-tekst og billedtekst.
 
-Hver side i `drafts/` peger på et emne i `drafts/figures.json`; emnet slår op i
-`FIGURES` herunder, som kender filnavn, alt-tekst og billedtekst. SVG-filerne
-ligger i `assets/img/` og kopieres med i det byggede site.
+Hver side peger på et emne i `drafts/figures.json`; emnet slår op i `FIGURES`
+herunder, som kender alt-tekst og billedtekst. Selve billedet genereres pr. slug
+af `tools/make_figures.py` til `assets/img/<slug>.svg`.
 """
 
 from __future__ import annotations
@@ -108,14 +108,14 @@ def for_slug(slug: str) -> dict[str, str] | None:
     meta = FIGURES[motif]
     return {
         "motif": motif,
-        "file": f"assets/img/{motif}.svg",
+        "file": f"assets/img/{slug}.svg",
         "alt": meta["alt"],
         "caption": meta["caption"],
     }
 
 
 def missing_files() -> list[str]:
-    """Figurfiler der mangler i assets/img/ for de emner, der bruges."""
+    """Figurfiler der mangler i assets/img/ for de slugs, der bruges."""
     return sorted(
-        {f"assets/img/{m}.svg" for m in set(mapping().values()) if not (IMAGE_DIR / f"{m}.svg").exists()}
+        {f"assets/img/{slug}.svg" for slug in mapping() if not (IMAGE_DIR / f"{slug}.svg").exists()}
     )

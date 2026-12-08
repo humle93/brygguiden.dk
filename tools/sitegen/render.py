@@ -78,8 +78,8 @@ def footer(prefix: str) -> str:
 
 
 def figure(item: Page, prefix: str) -> str:
-    """Figurblok med dansk alt-tekst og billedtekst; tom streng hvis siden ingen figur har."""
-    if not item.figure:
+    """Figurblok med dansk alt-tekst og billedtekst; tom hvis kladden allerede har den."""
+    if not item.figure or '<figure class="bg-figure">' in item.body:
         return ""
     alt = html.escape(item.figure["alt"], quote=True)
     caption = html.escape(item.figure["caption"])

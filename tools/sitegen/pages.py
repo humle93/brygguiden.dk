@@ -20,6 +20,7 @@ AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
 AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
 AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
 HREF_RE = re.compile(r'href="(/[^"]*)"')
+IMG_RE = re.compile(r'src="(/assets/img/[^"]*)"')
 TAG_RE = re.compile(r"<[^>]+>")
 FALLBACK = str.maketrans({"æ": "ae", "ø": "oe", "å": "aa", "Æ": "AE", "Ø": "OE", "Å": "AA"})
 
@@ -107,7 +108,7 @@ def load_pages(verbose: bool = True) -> list[Page]:
 
 
 def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
-    """Interne links bliver relative; sider uden for repoet peger på live-sitet."""
+    """Interne links bliver relative; figurstier gøres relative; resten peger på live-sitet."""
 
     def replace(match: re.Match[str]) -> str:
         href = match.group(1)
@@ -116,4 +117,5 @@ def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
             return f'href="{prefix}{slug}/"'
         return f'href="{SITE_URL}{href}"'
 
-    return HREF_RE.sub(replace, body)
+    body = HREF_RE.sub(replace, body)
+    return IMG_RE.sub(lambda m: f'src="{prefix}{m.group(1).lstrip("/")}"', body)
