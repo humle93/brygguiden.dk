@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 1. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** rul kladderne ud med `tools/brygguiden_push.py` — kun udrulning og ejerhandlinger mangler
+**Opdateret:** 8. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 af 65 kladder findes nu i WordPress — kun ejerhandlinger mangler
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
@@ -97,7 +97,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter, afkalkning, vandtemperatur m.fl.) | ✓ | 4 i [`drafts/`](../drafts/) + 6 i [`nye-sider/`](../drafts/nye-sider/) |
 | 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ◐ | [`billedguide-ai.html`](../drafts/nye-sider/billedguide-ai.html) |
 | 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche | ◐ | [`dag-90-beslutning.html`](../drafts/nye-sider/dag-90-beslutning.html) |
-| 6.6 | 20 nye guides i batch 2: opbevaring, tampning, mælkekaffe, oprindelse, forarbejdning og kaffekultur | ✓ | 20 filer i [`nye-sider/`](../drafts/nye-sider/) |
+| 6.6 | 20 nye guides i batch 2: opbevaring, tampning, mælkekaffe, oprindelse, forarbejdning og kaffekultur | ✓ | 21 filer i [`nye-sider/`](../drafts/nye-sider/) |
 
 ## Kladde-dækning
 
@@ -105,12 +105,14 @@ Alle 39 punkter har mindst én kladde i [`drafts/`](../drafts/). De 13 punkter, 
 
 | Kontrol | Resultat |
 | --- | --- |
-| Kladder i repoet | 64 (18 genudskrivninger, 46 nye sider) |
+| Kladder i repoet | 65 (18 genudskrivninger, 47 nye sider) |
 | Kladder under 800 ord | 0 (mindste: 802) |
-| Kladder med FAQPage-schema | 64 af 64 |
+| Kladder med FAQPage-schema | 65 af 65 |
 | Punkter med kladde-reference | 39 af 39 |
 | Kladde-dækning | 100 % |
 | Punkter uden side | 0 |
+| Kladder udrullet til WordPress | 65 af 65 (8. december 2026) |
+| Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 50 af 50 kontrolleret |
 
 ## Regler for indholdet
 
