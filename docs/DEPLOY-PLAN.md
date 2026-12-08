@@ -1,8 +1,8 @@
 # Deployplan — brygguiden.dk (AdSense & Monetisering)
 
-**Opdateret:** 1. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+**Opdateret:** 8. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 
-Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet og er klar til udrulning; intet er ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
+Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet. Udrulningen blev gennemført 8. december 2026 efter ejerens godkendelse (se trin 3); indtil da var intet ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
 
 ## Leveret i repoet
 
@@ -14,11 +14,12 @@ Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). 
 | FAQPage-schema-generator | [`tools/brygguiden_faq_schema.py`](../tools/brygguiden_faq_schema.py) | 4.1, 6.2, 6.3 |
 | Kladdeindeks: fil → punkt → slug | [`drafts/INDEX.md`](../drafts/INDEX.md) | 4.1, 6.2, 6.3 |
 | 18 genudskrivninger (802–873 ord) | [`drafts/genudskrivning/`](../drafts/genudskrivning/) | 4.1 |
-| 10 nye sider (804–871 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
-| 20 nye guides, batch 2 (803–1.086 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.6 |
-| 8 tillids- og struktursider (816–872 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
+| 11 nye sider (804–871 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.2, 6.3 |
+| 21 nye guides, batch 2 (803–1.086 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 6.6 |
+| 7 tillids- og struktursider (816–872 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 1.3–1.6, 2.5, 4.2, 4.4, 5.1, 5.5, 6.4 |
 | 8 opsætningssider (804–845 ord) | [`drafts/nye-sider/`](../drafts/nye-sider/) | 3.3–3.5, 4.3, 5.2–5.4, 6.5 |
 | AdSense-CSS, logo, ads.txt | [`assets/`](../assets/) | 2.3, 2.4, 5.1 |
+| 69 figurer, én pr. artikel + generatorer | [`assets/img/`](../assets/img/), [`tools/make_figures.py`](../tools/make_figures.py), [`tools/add_figures.py`](../tools/add_figures.py) | 2.3, 6.1 |
 
 ## Trin
 
@@ -48,7 +49,11 @@ Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/b
 
 ### 3. Udrul kladderne (30–60 min)
 
-Alle 64 kladder i repoet er **802–1.086 ord**. Så snart `WP_USER` og `WP_APP_PASSWORD` findes i miljøet, udrulles hele leverancen i denne rækkefølge — først FAQ-schema-værktøjet, så push-scriptet:
+Alle 65 kladder i repoet er **802–1.086 ord**.
+
+**Udrullet 8. december 2026** gennem Novamira-forbindelsen (OAuth med `full_access`) i stedet for en applikationsadgangskode: 19 manglende sider blev oprettet som kladde og derefter publiceret på ejerens godkendelse, og tre publicerede sider under 800 ord blev opdateret med repoets tekst. Alle 65 kladder findes nu i WordPress; 50 er offentlige, 15 er planlagt af Autopilot.
+
+Den automatiske vej nedenfor kan stadig bruges, når `WP_USER` og `WP_APP_PASSWORD` findes i miljøet — først FAQ-schema-værktøjet, så push-scriptet:
 
 ```bash
 python3 tools/brygguiden_faq_schema.py            # indsætter/opdaterer FAQPage-JSON-LD
@@ -56,7 +61,7 @@ python3 tools/brygguiden_push.py                  # tør kørsel: viser mål og 
 python3 tools/brygguiden_push.py --apply          # skriver til WordPress
 ```
 
-De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 46 nye sider (10 fra batch 1, 20 fra batch 2, 8 tillids- og struktursider og 8 opsætningssider) oprettes som **kladde**, så intet udgives uden ejerens ja.
+De 18 genudskrivninger opdaterer de **eksisterende** sider in-place på deres nuværende slug (se [`drafts/INDEX.md`](../drafts/INDEX.md)); de 47 nye sider (11 fra batch 1, 21 fra batch 2, 7 tillids- og struktursider og 8 opsætningssider) oprettes som **kladde**, så intet udgives uden ejerens ja.
 
 Opsætningssiderne er: `wordpress-app-kode` 845, `soegeord-i-command-center` 804, `indholdsmaskinen` 804, `site-kit-og-search-console` 828, `adsense-forbindelse` 827, `partner-ads-og-affiliate` 815, `affiliate-netvaerk` 819, `dag-90-beslutning` 832. De beskriver opsætningen trinvist, men udfører den ikke — selve handlingen kræver ejerens konto og adgang.
 
@@ -70,22 +75,102 @@ Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Con
 
 Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
 
-## Kontrolstatus 1. december 2026
+## Kontrolstatus 8. december 2026
 
 | Kontrol | Resultat |
 | --- | --- |
-| 37 sider hentet fra sitemap | ✓ |
+| Kladder i repoet | ✓ 65 (18 genudskrivninger, 47 nye sider) |
+| Kladder under 800 ord | ✓ ingen (mindste: 802) |
+| FAQPage-schema i kladder | ✓ 65 af 65 inline og gyldig JSON |
+| Kladder udrullet til WordPress | ✓ 65 af 65 (50 publiceret, 15 planlagt) |
+| Offentlige kladder kontrolleret over HTTP | ✓ 50 af 50 svarer 200 med 800+ ord, FAQPage og kladdens indhold |
+| Publicerede sider under 800 ord | ✓ rettet: espressomaskine 667→826, kontakt 573→826, saadan-tester-vi 384→817 |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
-| Pladsholdere i kladder | ✓ ingen (kontrolleres af push-scriptet) |
-| Kladder under 800 ord | ✓ ingen (mindste: 802, 64 kladder) |
-| FAQPage-schema i kladder | ✓ 64 af 64 inline og gyldig JSON |
-| 20 nye guides (batch 2) | ✓ alle ≥800 ord, alle med FAQPage-schema |
-| 8 tillids- og struktursider | ✓ alle ≥800 ord, alle med FAQPage-schema |
-| 8 opsætningssider | ✓ alle ≥800 ord, alle med FAQPage-schema |
-| Gammelt brandnavn i brødtekst | ✗ 3 sider |
-| Gammelt brandnavn i footer | ✗ alle sider |
-| Kontakt-link i footer | ✗ mangler |
+| Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
+| Kontakt-link i footer | ✓ findes |
+| Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
+| Illustrationer på alle sider | ✓ 69 figurer (`assets/img/<slug>.svg`, én pr. artikel), markup i alle 69 kladder, alle 66 sider har præcis én figur med dansk alt-tekst |
+| XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
+| XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
+| `ads.txt` | ✓ bygges med til `site/ads.txt`; kun publisher-id mangler (se nedenfor) |
+| 301 fra `/om-kaffeguiden/` | ✓ live: `HTTP/2 301` → `https://brygguiden.dk/om-brygguiden/`, verificeret med curl |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
+
+### Sitemap: årsag og rettelse (8. december 2026)
+
+**Årsag.** Rank Math gemmer den færdige sitemap-XML som transients. Med objektcache
+slået til ligger de i Redis og ikke i `wp_options` — derfor var de usynlige i alle
+databaseopslag, og derfor hjalp hverken tømning af sidecache, Rank Maths filcache,
+gemte indstillinger eller en ny post-gemning: XML'en blev ganske vist bygget ved hver
+forespørgsel, men Rank Math serverede sin egen cachede kopi fra før udrulningen.
+
+**Rettelse (kørt 8/12).** `\RankMath\Sitemap\Cache::invalidate_storage()`, sletning af
+de tre `_transient_*sitemap*`/`*rank_math*`-nøgler, `wp_cache_flush()` og
+`w3tc_flush_all()`.
+
+**Resultat, målt fra den offentlige XML med cache-busting:** `post-sitemap.xml` 54
+URL'er, `page-sitemap.xml` 20 — 74 i alt, hvilket er præcis de offentlige sider.
+`/kaffe-i-fryseren/` er med, og de opdaterede sider viser dagens `lastmod`
+(2026-12-08T15:55Z og 15:35Z i stedet for 20-11). De 18 kladder der stadig er
+planlagt eller kladde, svarer 404 og holdes korrekt ude af sitemappen.
+
+**Udelukket undervejs:** sidecache (POST og cache-busting gav samme svar), filer i
+webroden og `uploads/rank-math/` (tom), sitemap-tabeller (`SHOW TABLES` tom),
+`rank-math-options-sitemap` og per-siden `rank_math_robots` (tomme på de nye sider).
+
+**301.** `/om-kaffeguiden/` omdirigeres nu af en Rank Math-regel (id 16) med
+`HTTP/2 301` til `https://brygguiden.dk/om-brygguiden/`; det er verificeret med curl.
+`wp-plugin/brygguiden-redirects.php` ligger stadig i repoet som reserve for et site
+uden Rank Math — Novamira afviser PHP-filskrivning uden for sin sandbox
+(`403 php_sandbox_required`), så den kan ikke installeres den vej.
+
+**Ingen side ændret:** forside, `/kaffe-i-fryseren/`, `/om-brygguiden/`, `/kontakt/`,
+`/espressomaskine/` og `/pour-over/` svarer 200 med uændrede titler.
+
+## Illustrationer, sitemap, ads.txt og 301 (8. december 2026)
+
+**Illustrationer.** Hver artikel har sin egen figur, og markup'en står i selve
+kladdefilen: alle 69 kladder indeholder `<figure class="bg-figure">` med sti til sin
+egen fil, dansk alt-tekst, `width`/`height`, `loading="lazy"` og en billedtekst.
+`tools/make_figures.py` genererer de 69 filer `assets/img/<slug>.svg` ud fra emnet i
+`drafts/figures.json`; hver fil får artiklens egen nuance af emnets farve plus et
+detaljesymbol valgt ud fra slugens nøgleord (tid, varme, vægt, bønne, dråbe, blad,
+boble, gnist), så ingen to artikler deler billede. `tools/sitegen/figures.py` har
+dansk alt-tekst og billedtekst pr. emne.
+
+`tools/add_figures.py` indsætter figuren i en kladde der mangler den (idempotent), så
+en ny artikel kan få sin figur med én kommando. Bygget (`tools/sitegen/render.py`)
+indsætter kun en figur, hvis kladden ikke selv har en, omskriver `/assets/img/…` til
+relativ sti og kopierer filerne med i `site/`. Bygget fejler, hvis en side mangler
+figur, hvis alt-teksten mangler, eller hvis figurfilen ikke blev kopieret. De 19 gamle
+delte motiv-filer er fjernet fra `assets/img/` (`aeropress.svg` og `stempelkande.svg`
+er beholdt, fordi de også er slugs).
+
+**Ved udrulning til WordPress.** Kladden indeholder figurstien `/assets/img/<slug>.svg`,
+som er den sti `site/` serverer. WordPress skal derfor have de 69 filer lagt i
+`/wp-content/uploads/brygguiden/img/` og stien omskrevet til
+`/wp-content/uploads/brygguiden/img/<slug>.svg`, ellers svarer billederne 404 på det
+levende site. `tools/brygguiden_push.py` skal gøre den omskrivning, før kladderne
+gemmes.
+
+**Sitemap.** Repoets sitemap genereres af `tools/sitegen/render.py` og indeholder
+forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen blev rettet
+samme dag og viser nu alle 74 offentlige URL'er; se »Sitemap: årsag og rettelse« ovenfor.
+
+**ads.txt.** `assets/ads.txt` kopieres uændret til `site/ads.txt` ved hvert byg.
+Filen er korrekt sat op på nær én værdi: erstat `pub-XXXXXXXXXXXXXXXX` med
+publisher-id'et fra Google AdSense (Konto → Kontooplysninger). Det er den eneste
+ændring, der mangler, og linjen skal se sådan ud:
+
+```
+google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
+```
+
+**301 fra `/om-kaffeguiden/`.** Det statiske site kan ikke udstede en rigtig 301, så
+`render.py` skriver en omdirigeringsside på `/om-kaffeguiden/` med `noindex` og
+`meta refresh` til `/om-brygguiden/`, og `build_site.py` kontrollerer, at den peger
+rigtigt. På WordPress er den ægte 301 oprettet som Rank Math-regel (id 16);
+`wp-plugin/brygguiden-redirects.php` er reserven, hvis Rank Math en dag ikke er der.
 
 ## Rollback
 

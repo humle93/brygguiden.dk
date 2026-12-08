@@ -6,6 +6,11 @@ Rank Math Description: En applikationsadgangskode lader Command Center læse og 
 Rank Math Focus Keyword: wordpress app-kode
 Roadmap: 3.3 — WordPress forbundet via applikationsadgangskode
 -->
+<figure class="bg-figure">
+  <img src="/assets/img/wordpress-app-kode.svg" alt="Illustration af et opsætningsvindue med kontakt og indstillingshjul" width="960" height="540" loading="lazy" decoding="async">
+  <figcaption>Figur: opsætningen af konto, værktøj og forbindelser, trin for trin.</figcaption>
+</figure>
+
 
 <div class="bg-brew-box">
   <p><strong>Det korte svar:</strong> En applikationsadgangskode er et engangsløsenord, du opretter under <em>Brugere → Profil</em> i WordPress. Den bruges i stedet for dit almindelige login, når et værktøj som Command Center skal hente og oprette indhold. Koden vises kun én gang, gemmes i miljøvariabler — aldrig i en fil i repoet — og kan trækkes tilbage når som helst uden at ændre din egen adgang.</p>
@@ -75,6 +80,8 @@ Roadmap: 3.3 — WordPress forbundet via applikationsadgangskode
 <h3>Kan koden bruges til at logge ind i WordPress?</h3>
 <p>Nej. Den virker kun mod REST-API'et, og kun inden for det, din brugerrolle tillader.</p>
 
+
+
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor finder jeg applikationsadgangskoder i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Under Brugere og Profil, nederst på siden. Feltet vises kun, når sitet kører https."}},{"@type":"Question","name":"Kan jeg se koden igen senere?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den vises kun ved oprettelsen. Har du mistet den, opretter du en ny og sletter den gamle."}},{"@type":"Question","name":"Hvad gør jeg, hvis scriptet får 401?","acceptedAnswer":{"@type":"Answer","text":"Kontrollér brugernavn, om koden er kopieret uden mellemrum, og om nøglen er tilbagekaldt."}},{"@type":"Question","name":"Skal koden fornyes?","acceptedAnswer":{"@type":"Answer","text":"Nej, den har ingen udløbsdato. Vi gennemgår alligevel listen regelmæssigt."}},{"@type":"Question","name":"Kan koden bruges til at logge ind i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den virker kun mod REST-API'et, inden for det din brugerrolle tillader."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor finder jeg applikationsadgangskoder i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Under Brugere → Profil, nederst på siden. Feltet vises kun, når sitet kører https."}},{"@type":"Question","name":"Kan jeg se koden igen senere?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den vises kun ved oprettelsen. Har du mistet den, opretter du en ny og sletter den gamle."}},{"@type":"Question","name":"Hvad gør jeg, hvis scriptet får 401?","acceptedAnswer":{"@type":"Answer","text":"Kontrollér, at brugernavnet er rigtigt, at koden er kopieret uden de viste mellemrum, og at nøglen ikke er tilbagekaldt."}},{"@type":"Question","name":"Skal koden fornyes?","acceptedAnswer":{"@type":"Answer","text":"Nej, den har ingen udløbsdato. Vi gennemgår alligevel listen regelmæssigt og fjerner det, vi ikke bruger."}},{"@type":"Question","name":"Kan koden bruges til at logge ind i WordPress?","acceptedAnswer":{"@type":"Answer","text":"Nej. Den virker kun mod REST-API'et, og kun inden for det, din brugerrolle tillader."}}]}
 </script>

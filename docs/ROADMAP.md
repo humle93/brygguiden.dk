@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 2. december 2026 · **Status:** 29 af 39 punkter færdige (74 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Næste:** ejerhandlingerne — OpenAI-nøgle i AI Engine (6.4 billeder), AdSense + `ads.txt` (5.1–5.2), samtykkebanner (4.2), app-kode til Command Center (3.3–3.5)
+**Opdateret:** 8. december 2026 · **Status:** 29 af 39 punkter færdige (74 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 af 65 kladder findes nu i WordPress · **Næste:** ejerhandlingerne — OpenAI-nøgle i AI Engine (6.4 billeder), AdSense + `ads.txt` (5.1–5.2), samtykkebanner (4.2), app-kode til Command Center (3.3–3.5)
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
@@ -105,12 +105,14 @@ Alle 39 punkter har mindst én kladde i [`drafts/`](../drafts/). De 13 punkter, 
 
 | Kontrol | Resultat |
 | --- | --- |
-| Kladder i repoet | 64 (18 genudskrivninger, 46 nye sider) |
+| Kladder i repoet | 65 (18 genudskrivninger, 47 nye sider) |
 | Kladder under 800 ord | 0 (mindste: 802) |
-| Kladder med FAQPage-schema | 64 af 64 |
+| Kladder med FAQPage-schema | 65 af 65 |
 | Punkter med kladde-reference | 39 af 39 |
 | Kladde-dækning | 100 % |
 | Punkter uden side | 0 |
+| Kladder udrullet til WordPress | 65 af 65 (8. december 2026) |
+| Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 50 af 50 kontrolleret |
 
 ## Regler for indholdet
 

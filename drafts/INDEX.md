@@ -65,6 +65,7 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/nye-sider/supermarkedskaffe-vs-friskristet.html` | 6.6 — ny guide (batch 2) | `/supermarkedskaffe-vs-friskristet/` | 836 | nej |
 | `drafts/nye-sider/tamping-og-distribution.html` | 6.6 — ny guide (batch 2) | `/tamping-og-distribution/` | 943 | nej |
 | `drafts/nye-sider/vandfilter-til-espressomaskine.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandfilter-til-espressomaskine/` | 809 | nej |
+| `drafts/nye-sider/vandkvalitet-til-kaffe.html` | 6.6 — ny guide (batch 2) | `/vandkvalitet-til-kaffe/` | 818 | nej |
 | `drafts/nye-sider/vandtemperatur-til-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandtemperatur-til-kaffe/` | 814 | nej |
 | `drafts/nye-sider/vasket-vs-naturlig-kaffe.html` | 6.6 — ny guide (batch 2) | `/vasket-vs-naturlig-kaffe/` | 825 | nej |
 | `drafts/nye-sider/wordpress-app-kode.html` | 3.3 — WordPress forbundet via applikationsadgangskode | `/wordpress-app-kode/` | 845 | nej |

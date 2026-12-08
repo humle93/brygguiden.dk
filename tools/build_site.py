@@ -30,8 +30,17 @@ import sitegen.render as render  # noqa: E402
 from sitegen.pages import MIN_WORDS, ROOT, Page, load_pages  # noqa: E402
 
 STYLE_SOURCE = ROOT / "tools" / "site" / "style.css"
+FIGURES_STYLE_SOURCE = ROOT / "tools" / "site" / "figures.css"
 ASSETS = ROOT / "assets"
-REQUIRED = ("index.html", "404.html", "sitemap.xml", "robots.txt", "assets/style.css")
+REQUIRED = (
+    "index.html",
+    "404.html",
+    "sitemap.xml",
+    "robots.txt",
+    "ads.txt",
+    "assets/style.css",
+    "assets/figures.css",
+)
 
 
 class PageParser(HTMLParser):
@@ -82,9 +91,22 @@ def build(out: Path) -> list[Page]:
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
     shutil.copy2(STYLE_SOURCE, out / "assets" / "style.css")
+    shutil.copy2(FIGURES_STYLE_SOURCE, out / "assets" / "figures.css")
     shutil.copy2(ASSETS / "brygguiden-logo.svg", out / "assets" / "brygguiden-logo.svg")
     if (ASSETS / "ads.txt").exists():
         shutil.copy2(ASSETS / "ads.txt", out / "ads.txt")
+
+    image_dir = out / "assets" / "img"
+    image_dir.mkdir()
+    for image in sorted((ASSETS / "img").glob("*.svg")):
+        shutil.copy2(image, image_dir / image.name)
+
+    for source_slug, target_slug in render.REDIRECTS.items():
+        redirect_dir = out / source_slug
+        redirect_dir.mkdir()
+        (redirect_dir / "index.html").write_text(
+            render.redirect(source_slug, target_slug), encoding="utf-8"
+        )
     return pages
 
 
@@ -114,8 +136,34 @@ def check(out: Path, pages: list[Page]) -> list[str]:
         if item.title in titles:
             problems.append(f"{item.slug}: samme titel som {titles[item.title]}")
         titles[item.title] = item.slug
-        if not (out / item.slug / "index.html").exists():
+        page_file = out / item.slug / "index.html"
+        if not page_file.exists():
             problems.append(f"{item.slug}: siden blev ikke skrevet")
+            continue
+        markup = page_file.read_text(encoding="utf-8")
+        if '<figure class="bg-figure">' not in markup:
+            problems.append(f"{item.slug}: mangler illustrationsfigur")
+        if not item.figure:
+            problems.append(f"{item.slug}: ingen figur i drafts/figures.json")
+            continue
+        if not (out / item.figure["file"]).exists():
+            problems.append(f"{item.slug}: figurfilen {item.figure['file']} blev ikke kopieret")
+        if f'alt="{item.figure["alt"]}"' not in markup:
+            problems.append(f"{item.slug}: figuren mangler sin alt-tekst")
+        if not item.figure["alt"].strip() or not item.figure["caption"].strip():
+            problems.append(f"{item.slug}: alt-tekst eller billedtekst er tom")
+
+    for source_slug, target_slug in render.REDIRECTS.items():
+        entry = out / source_slug / "index.html"
+        if not entry.exists():
+            problems.append(f"omdirigeringen {source_slug} blev ikke skrevet")
+        elif f"url=https://brygguiden.dk/{target_slug}/" not in entry.read_text(encoding="utf-8"):
+            problems.append(f"omdirigeringen {source_slug} peger ikke på {target_slug}")
+
+    ads = out / "ads.txt"
+    if ads.exists() and "pub-" not in ads.read_text(encoding="utf-8"):
+        problems.append("ads.txt mangler en pub- linje")
+
     for required in REQUIRED:
         if not (out / required).exists():
             problems.append(f"mangler {required}")

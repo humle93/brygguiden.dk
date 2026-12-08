@@ -7,6 +7,7 @@
 - [Kladdeindeks](drafts/INDEX.md) — 64 kladder, hver kortlagt til roadmap-punkt og live-slug
 - [Roadmap](docs/ROADMAP.md) — faser, status pr. punkt og næste skridt. Fremskridtet beregnes af `tools/roadmap_status.py` ud fra statusmarkeringerne i filen og skrives ikke i hånden her
 - [Deployplan](docs/DEPLOY-PLAN.md) — AdSense-klargøring, kontroller, adgang og rollback
+- [Caching](docs/CACHING.md) — page cache og objektcache på det levende site: målinger, Redis-bypass og kontroltrin
 - [Statisk site](tools/build_site.py) — `python3 tools/build_site.py` bygger hele sitet som rene HTML-sider i `site/`; [workflowen](.github/workflows/site.yml) publicerer mappen til GitHub Pages ved push til `main`
 - [AdSense CSS](assets/brygguiden-adsense.css) — CLS-sikret layout og annoncezoner til GeneratePress child-tema
 - [Child-tema-snippet](assets/brygguiden-child-functions.php) — forfatter, én dato, Kontakt-link i footer og korrekt brand i copyright

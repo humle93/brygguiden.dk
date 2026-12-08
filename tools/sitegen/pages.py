@@ -7,10 +7,13 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import figures
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 DRAFTS = ROOT / "drafts"
 SITE_URL = "https://brygguiden.dk"
 MIN_WORDS = 800
+UNPUBLISHED = DRAFTS / "UNPUBLISHED.md"
 
 HEADER_RE = re.compile(r"\A\s*<!--(.*?)-->", re.S)
 FIELD_RE = re.compile(r"^([A-Za-zÆØÅæøå][A-Za-z ÆØÅæøå]*):[ \t]*(.*)$", re.M)
@@ -18,6 +21,7 @@ AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
 AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
 AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
 HREF_RE = re.compile(r'href="(/[^"]*)"')
+IMG_RE = re.compile(r'src="(/assets/img/[^"]*)"')
 TAG_RE = re.compile(r"<[^>]+>")
 FALLBACK = str.maketrans({"æ": "ae", "ø": "oe", "å": "aa", "Æ": "AE", "Ø": "OE", "Å": "AA"})
 
@@ -29,6 +33,7 @@ class Page:
     description: str
     body: str
     source: str
+    figure: dict[str, str] | None = None
 
     @property
     def canonical(self) -> str:
@@ -45,6 +50,19 @@ def sources() -> list[Path]:
         + sorted((DRAFTS / "nye-sider").glob("*.html"))
         + sorted(DRAFTS.glob("0*.html"))
     )
+
+
+def unpublished_slugs() -> set[str]:
+    """Slugs der er dokumenteret som bevidst ikke-publiceret i drafts/UNPUBLISHED.md."""
+    if not UNPUBLISHED.exists():
+        return set()
+    slugs: set[str] = set()
+    for line in UNPUBLISHED.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        # Rækkerne er | fil | slug | ord | grund | — slug'en står i kolonne 2.
+        if len(cells) >= 3 and cells[1].startswith("`") and cells[1].endswith("`"):
+            slugs.add(cells[1].strip("`"))
+    return slugs
 
 
 def word_count(markup: str) -> int:
@@ -66,6 +84,8 @@ def sort_key(title: str) -> str:
 def load_pages(verbose: bool = True) -> list[Page]:
     pages: list[Page] = []
     seen: dict[str, str] = {}
+    documented = unpublished_slugs()
+    skipped: list[str] = []
     for path in sources():
         rel = path.relative_to(ROOT).as_posix()
         raw = path.read_text(encoding="utf-8")
@@ -83,19 +103,42 @@ def load_pages(verbose: bool = True) -> list[Page]:
         body = clean_body(raw[match.end():])
         words = word_count(body)
         if words < MIN_WORDS:
-            # Gamle stubbe under repoets egen 800-ords-standard publiceres ikke.
+            # Gamle stubbe under repoets egen 800-ords-standard publiceres ikke, men de
+            # skal være dokumenteret i drafts/UNPUBLISHED.md, så de ikke bare forsvinder.
+            if slug not in documented:
+                raise SystemExit(
+                    f"{rel}: {words} ord (under {MIN_WORDS}) og ikke nævnt i "
+                    "drafts/UNPUBLISHED.md — skriv kladden op over grænsen, slet den, "
+                    "eller dokumentér hvorfor den ikke publiceres"
+                )
+            skipped.append(slug)
             if verbose:
-                print(f"  springer over {rel}: {words} ord (under {MIN_WORDS})")
+                print(f"  springer over {rel}: {words} ord (under {MIN_WORDS}, dokumenteret)")
             continue
         seen[slug] = rel
-        pages.append(Page(slug=slug, title=title, description=description, body=body, source=rel))
+        pages.append(
+            Page(
+                slug=slug,
+                title=title,
+                description=description,
+                body=body,
+                source=rel,
+                figure=figures.for_slug(slug),
+            )
+        )
+    stale = documented - set(skipped)
+    if stale:
+        raise SystemExit(
+            "drafts/UNPUBLISHED.md nævner kladder der bliver publiceret eller ikke findes: "
+            + ", ".join(sorted(stale))
+        )
     if not pages:
         raise SystemExit("ingen kladder fundet i drafts/")
     return pages
 
 
 def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
-    """Interne links bliver relative; sider uden for repoet peger på live-sitet."""
+    """Interne links bliver relative; figurstier gøres relative; resten peger på live-sitet."""
 
     def replace(match: re.Match[str]) -> str:
         href = match.group(1)
@@ -104,4 +147,5 @@ def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
             return f'href="{prefix}{slug}/"'
         return f'href="{SITE_URL}{href}"'
 
-    return HREF_RE.sub(replace, body)
+    body = HREF_RE.sub(replace, body)
+    return IMG_RE.sub(lambda m: f'src="{prefix}{m.group(1).lstrip("/")}"', body)
