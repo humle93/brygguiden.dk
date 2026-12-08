@@ -1,1 +1,1 @@
-size-probe-2
+content-probe: objectcache.redis.password is empty
