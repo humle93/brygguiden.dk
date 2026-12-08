@@ -6,8 +6,13 @@ import html
 
 from .pages import SITE_URL, Page, rewrite_links, sort_key
 
-LASTMOD = "2026-12-01"
-UPDATED = "1. december 2026"
+LASTMOD = "2026-12-08"
+UPDATED = "8. december 2026"
+
+# Permanente omdirigeringer, som det statiske site selv kan udstede (meta refresh).
+REDIRECTS = {
+    "om-kaffeguiden": "om-brygguiden",
+}
 
 NAV = (
     ("Forside", "", "forside"),
@@ -36,6 +41,7 @@ def head(*, title: str, description: str, canonical: str, prefix: str) -> str:
         f'<link rel="canonical" href="{canonical}">\n'
         f'<link rel="icon" href="{prefix}assets/brygguiden-logo.svg" type="image/svg+xml">\n'
         f'<link rel="stylesheet" href="{prefix}assets/style.css">\n'
+        f'<link rel="stylesheet" href="{prefix}assets/figures.css">\n'
         '<meta name="theme-color" content="#b5651d">\n'
         "</head>\n"
     )
@@ -71,6 +77,21 @@ def footer(prefix: str) -> str:
     )
 
 
+def figure(item: Page, prefix: str) -> str:
+    """Figurblok med dansk alt-tekst og billedtekst; tom streng hvis siden ingen figur har."""
+    if not item.figure:
+        return ""
+    alt = html.escape(item.figure["alt"], quote=True)
+    caption = html.escape(item.figure["caption"])
+    return (
+        '<figure class="bg-figure">\n'
+        f'  <img src="{prefix}{item.figure["file"]}" alt="{alt}"'
+        ' width="960" height="540" loading="lazy" decoding="async">\n'
+        f"  <figcaption>{caption}</figcaption>\n"
+        "</figure>\n"
+    )
+
+
 def page(item: Page, slugs: set[str]) -> str:
     prefix = "../"
     breadcrumbs = (
@@ -87,6 +108,7 @@ def page(item: Page, slugs: set[str]) -> str:
         + "\n<article>\n"
         + f"<h1>{html.escape(item.title)}</h1>\n"
         + f'<p class="byline">Brygguiden Redaktionen · Opdateret: {UPDATED}</p>\n'
+        + figure(item, prefix)
         + rewrite_links(item.body, slugs, prefix)
         + "\n</article>\n"
         + f'<p class="backlink"><a href="{prefix}guides-oversigt/">Se alle guides</a></p>\n'
@@ -157,6 +179,34 @@ def not_found() -> str:
         + "  </article>\n"
         + "</main>\n"
         + footer("")
+        + "</body>\n</html>\n"
+    )
+
+
+def redirect(source: str, target: str) -> str:
+    """Lille statisk omdirigeringsside: rigtig 301 kræver serveren (WordPress)."""
+    url = f"{SITE_URL}/{target}/"
+    return (
+        head(
+            title="Siden er flyttet | Brygguiden",
+            description=f"Siden /{source}/ er flyttet til /{target}/.",
+            canonical=url,
+            prefix="../",
+        )
+        .replace(
+            "<head>\n",
+            '<head>\n<meta name="robots" content="noindex, follow">\n'
+            f'<meta http-equiv="refresh" content="0; url={url}">\n',
+        )
+        + "<body>\n"
+        + header("../")
+        + '<main id="indhold">\n'
+        + "  <article>\n"
+        + "    <h1>Siden er flyttet</h1>\n"
+        + f'    <p>Indholdet ligger nu på <a href="../{target}/">{url}</a>. Du bliver sendt videre automatisk.</p>\n'
+        + "  </article>\n"
+        + "</main>\n"
+        + footer("../")
         + "</body>\n</html>\n"
     )
 
