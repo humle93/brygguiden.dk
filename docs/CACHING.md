@@ -1,1 +1,1 @@
-content-probe: objectcache.redis.password is empty
+probe: 7f4a1a20079ef6f43b72b547716f8e33
