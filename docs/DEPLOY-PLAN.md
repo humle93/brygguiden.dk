@@ -90,29 +90,41 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
 | Illustrationer på alle sider | ✓ 19 SVG-figurer i `assets/img/`, alle 66 sider får en figur med dansk alt-tekst |
 | XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
-| XML-sitemap på WordPress | ✗ afventer godkendelse af cachekaldet — se »Sitemap-diagnose« nedenfor |
+| XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
 | `ads.txt` | ✓ bygges med til `site/ads.txt`; kun publisher-id mangler (se nedenfor) |
-| 301 fra `/om-kaffeguiden/` | ✓ i repoet (omdirigeringsside + `wp-plugin/brygguiden-redirects.php`); live 301 afventer mu-plugin |
+| 301 fra `/om-kaffeguiden/` | ✓ live: `HTTP/2 301` → `https://brygguiden.dk/om-brygguiden/`, verificeret med curl |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
 
-### Sitemap-diagnose 8. december 2026
+### Sitemap: årsag og rettelse (8. december 2026)
 
-**Symptom:** `post-sitemap.xml` indeholder 48 URL'er og `page-sitemap.xml` 7, selv om Rank Math selv opgør 54 indlæg + 20 sider = 74 publicerede. De 19 nye URL'er mangler, og `/espressomaskine/` viser `lastmod` 2026-11-20T09:33Z, selv om siden blev opdateret 2026-12-08T15:35Z.
+**Årsag.** Rank Math gemmer den færdige sitemap-XML som transients. Med objektcache
+slået til ligger de i Redis og ikke i `wp_options` — derfor var de usynlige i alle
+databaseopslag, og derfor hjalp hverken tømning af sidecache, Rank Maths filcache,
+gemte indstillinger eller en ny post-gemning: XML'en blev ganske vist bygget ved hver
+forespørgsel, men Rank Math serverede sin egen cachede kopi fra før udrulningen.
 
-**Udelukket med bevis:**
+**Rettelse (kørt 8/12).** `\RankMath\Sitemap\Cache::invalidate_storage()`, sletning af
+de tre `_transient_*sitemap*`/`*rank_math*`-nøgler, `wp_cache_flush()` og
+`w3tc_flush_all()`.
 
-- **Ikke side-cache.** `POST /post-sitemap.xml` og GET med cache-busting giver præcis samme 48 URL'er, og W3TC-footeren viser forespørgslens eget tidsstempel.
-- **Ikke en fil.** `wp-content/uploads/rank-math/` er tom, der ligger ingen `*sitemap*`-filer i webroden eller i W3TC's side-cache, og databasen har ingen sitemap-tabeller (`SHOW TABLES LIKE '%sitemap%'` er tom).
-- **Ikke en option.** `SELECT option_name … LIKE '%sitemap%'` giver kun `rank-math-options-sitemap`; `get_option('rank_math_sitemap_cache')` er `false`.
-- **Ikke per-siden-metadata.** Nye sider har tom `rank_math_robots` og `rank_math_advanced_robots` som de sider der er med, og `exclude_posts` er tom; indlæg og sider er slået til i sitemap-indstillingerne.
-- **Ikke `lastmod`-reglen.** `lastmod` følger `post_modified_gmt` (id 341 viser 02-12 14:09Z; id 226's `post_modified_gmt` er 08-12 15:35:57Z, men XML'en viser 20-11 09:33Z). Generatoren læser altså et ældre snapshot end databasen.
-- **Ikke Redis-fejlen længere.** Objektcachen svarer korrekt ved roundtrip, efter ejeren ryddede Novamira-køen.
+**Resultat, målt fra den offentlige XML med cache-busting:** `post-sitemap.xml` 54
+URL'er, `page-sitemap.xml` 20 — 74 i alt, hvilket er præcis de offentlige sider.
+`/kaffe-i-fryseren/` er med, og de opdaterede sider viser dagens `lastmod`
+(2026-12-08T15:55Z og 15:35Z i stedet for 20-11). De 18 kladder der stadig er
+planlagt eller kladde, svarer 404 og holdes korrekt ude af sitemappen.
 
-**Tilbage:** fordi objektcachen er slået til, gemmer WordPress transients i Redis og ikke i `wp_options` — så Rank Maths egen sitemap-cache er usynlig i databasen og er den eneste tilbageværende kilde til det gamle snapshot.
+**Udelukket undervejs:** sidecache (POST og cache-busting gav samme svar), filer i
+webroden og `uploads/rank-math/` (tom), sitemap-tabeller (`SHOW TABLES` tom),
+`rank-math-options-sitemap` og per-siden `rank_math_robots` (tomme på de nye sider).
 
-**Rettelsen:** ét PHP-kald der kalder `\RankMath\Sitemap\Cache::invalidate_storage()`, sletter `_transient_*sitemap*`/`*rank_math*`, flusher objektcachen og W3TC, og derefter genopfriskes sitemappen. Kaldet ligger klar i Novamira-køen som `ee3470ac155f25816626be0e615fe6b5` og afventer **ejerens godkendelse** på <https://brygguiden.dk/wp-admin/admin.php?page=novamira-ai-activity&request=ee3470ac155f25816626be0e615fe6b5>; bagefter verificeres de 19 URL'er og `lastmod` fra den offentlige URL.
+**301.** `/om-kaffeguiden/` omdirigeres nu af en Rank Math-regel (id 16) med
+`HTTP/2 301` til `https://brygguiden.dk/om-brygguiden/`; det er verificeret med curl.
+`wp-plugin/brygguiden-redirects.php` ligger stadig i repoet som reserve for et site
+uden Rank Math — Novamira afviser PHP-filskrivning uden for sin sandbox
+(`403 php_sandbox_required`), så den kan ikke installeres den vej.
 
-**Sitet er sundt imens:** forside, `/kaffe-i-fryseren/`, `/om-brygguiden/`, `/kontakt/` og `/espressomaskine/` svarer 200, og ingen sides titel, indhold, slug eller status er ændret.
+**Ingen side ændret:** forside, `/kaffe-i-fryseren/`, `/om-brygguiden/`, `/kontakt/`,
+`/espressomaskine/` og `/pour-over/` svarer 200 med uændrede titler.
 
 ## Illustrationer, sitemap, ads.txt og 301 (8. december 2026)
 
@@ -122,11 +134,12 @@ kobler hver slug til det emne, der passer til artiklen. `tools/sitegen/figures.p
 dansk alt-tekst og billedtekst pr. emne, og `tools/build_site.py` indsætter
 `<figure class="bg-figure">` med `loading="lazy"` og kopierer filerne med i `site/`.
 Bygget fejler, hvis en side mangler figur, hvis alt-teksten mangler, eller hvis
-figurfilen ikke blev kopieret.
+figurfilen ikke blev kopieret. Figuren indsættes af bygget ud fra kortet — selve
+kladdefilerne er uændrede, så artiklernes tekst er urørt.
 
 **Sitemap.** Repoets sitemap genereres af `tools/sitegen/render.py` og indeholder
-forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen er stadig
-den gamle snapshottede udgave; se »Sitemap-diagnose« ovenfor.
+forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen blev rettet
+samme dag og viser nu alle 74 offentlige URL'er; se »Sitemap: årsag og rettelse« ovenfor.
 
 **ads.txt.** `assets/ads.txt` kopieres uændret til `site/ads.txt` ved hvert byg.
 Filen er korrekt sat op på nær én værdi: erstat `pub-XXXXXXXXXXXXXXXX` med
@@ -140,10 +153,8 @@ google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
 **301 fra `/om-kaffeguiden/`.** Det statiske site kan ikke udstede en rigtig 301, så
 `render.py` skriver en omdirigeringsside på `/om-kaffeguiden/` med `noindex` og
 `meta refresh` til `/om-brygguiden/`, og `build_site.py` kontrollerer, at den peger
-rigtigt. Den ægte 301 hører til på WordPress: `wp-plugin/brygguiden-redirects.php`
-er klar som mu-plugin og sender `/om-kaffeguiden/` videre med `wp_safe_redirect( …, 301 )`.
-Installationen kræver skriveadgang til `wp-content/mu-plugins/`, som går gennem
-Novamira-godkendelsen.
+rigtigt. På WordPress er den ægte 301 oprettet som Rank Math-regel (id 16);
+`wp-plugin/brygguiden-redirects.php` er reserven, hvis Rank Math en dag ikke er der.
 
 ## Rollback
 
