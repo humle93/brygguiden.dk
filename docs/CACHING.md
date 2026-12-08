@@ -1,1 +1,1 @@
-probe: localhost:6379
+probe: Novamira → AI Activity
