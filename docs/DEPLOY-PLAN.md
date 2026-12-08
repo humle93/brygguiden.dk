@@ -88,7 +88,7 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
 | Kontakt-link i footer | ✓ findes |
 | Nye siders robots-meta | ✓ `index, follow` + korrekt canonical |
-| XML-sitemap med de nye sider | ✗ årsag fundet, se »Sitemap-diagnose« nedenfor |
+| XML-sitemap med de nye sider | ✗ årsag indkredset, rettelsen ligger klar — se »Sitemap-diagnose« nedenfor |
 | `ads.txt` | ✗ 404 — kræver AdSense publisher-id |
 | 301 fra `/om-kaffeguiden/` til `/om-brygguiden/` | ✗ mangler — oprettes i Redirection (ingen evne tilgængelig) |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
@@ -97,16 +97,18 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 
 **Symptom:** `post-sitemap.xml` indeholder 48 URL'er og `page-sitemap.xml` 7, selv om Rank Math selv opgør 54 indlæg + 20 sider = 74 publicerede. De 19 nye URL'er mangler, og `/espressomaskine/` viser `lastmod` 2026-11-20T09:33Z, selv om siden blev opdateret 2026-12-08T15:35Z.
 
-**Hvad der er udelukket:**
+**Udelukket med bevis:**
 
-- **Ikke side-cache.** `POST /post-sitemap.xml` og GET med cache-busting giver præcis samme 48 URL'er, og W3TC-footeren viser forespørgslens eget tidsstempel. XML'en bygges altså ved hver forespørgsel.
-- **Ikke en fil eller option.** `wp-content/uploads/rank-math/` er tom (`cached_files()` = 0), der ligger ingen `*sitemap*`-filer i webroden eller i W3TC's side-cache, og `SELECT option_name … LIKE '%sitemap%'` giver kun `rank-math-options-sitemap`.
-- **Ikke per-siden-metadata.** De nye sider har tom `rank_math_robots` og `rank_math_advanced_robots` — præcis som de sider der er med — og `exclude_posts` er tom.
-- **Ikke `lastmod`-reglen.** `lastmod` følger `post_modified` (id 341 viser 02-12 14:09Z for en side ændret 02-12 15:09 lokal tid). At espressomaskine viser 20-11 09:33Z betyder derfor, at generatoren læser et ældre snapshot af indlægget, ikke at den bruger en anden dato.
+- **Ikke side-cache.** `POST /post-sitemap.xml` og GET med cache-busting giver præcis samme 48 URL'er, og W3TC-footeren viser forespørgslens eget tidsstempel.
+- **Ikke en fil.** `wp-content/uploads/rank-math/` er tom, der ligger ingen `*sitemap*`-filer i webroden eller i W3TC's side-cache, og databasen har ingen sitemap-tabeller (`SHOW TABLES LIKE '%sitemap%'` er tom).
+- **Ikke en option.** `SELECT option_name … LIKE '%sitemap%'` giver kun `rank-math-options-sitemap`; `get_option('rank_math_sitemap_cache')` er `false`.
+- **Ikke per-siden-metadata.** Nye sider har tom `rank_math_robots` og `rank_math_advanced_robots` som de sider der er med, og `exclude_posts` er tom; indlæg og sider er slået til i sitemap-indstillingerne.
+- **Ikke `lastmod`-reglen.** `lastmod` følger `post_modified_gmt` (id 341 viser 02-12 14:09Z; id 226's `post_modified_gmt` er 08-12 15:35:57Z, men XML'en viser 20-11 09:33Z). Generatoren læser altså et ældre snapshot end databasen.
+- **Ikke Redis-fejlen længere.** Objektcachen svarer korrekt ved roundtrip, efter ejeren ryddede Novamira-køen.
 
-**Hvad der blokerer rettelsen:** objektcachen er ude af drift. W3TC skriver `wp-content/cache/w3tc-redis-bypass-…` og en 318 KB `w3tc-redis-pending-…` (8. december), og footeren rapporterer »Object Caching 0/117 objects using Redis«. Siden 16:01 UTC svarer **hver** skrive-evne 500 — PHP, WP-CLI, cache-purge, selv en no-op option-gemning og en filskrivning — mens læse-evnerne virker. Novamira har 11 åbne godkendelser (`cutoff 8`, `online:false`), herunder en ældre forespørgsel fra 15:23 der netop vil skifte W3TC's objektcache væk fra Redis, fordi serveren »not answering«.
+**Tilbage:** fordi objektcachen er slået til, gemmer WordPress transients i Redis og ikke i `wp_options` — så Rank Maths egen sitemap-cache er usynlig i databasen og er den eneste tilbageværende kilde til det gamle snapshot.
 
-**Eneste ejerhandling:** åbn <https://brygguiden.dk/wp-admin/admin.php?page=novamira-ai-activity> og afgør de ventende forespørgsler — især den fra 15:23 om Redis-objektcachen. Når skrivning virker igen, tømmes Rank Maths sitemap-cache og sitemappen genopbygges, hvorefter resultatet verificeres fra den offentlige URL.
+**Rettelsen:** ét PHP-kald der kalder `\RankMath\Sitemap\Cache::invalidate_storage()`, sletter `_transient_*sitemap*`/`*rank_math*`, flusher objektcachen og W3TC, og derefter genopfriskes sitemappen. Kaldet ligger klar i Novamira-køen som `ee3470ac155f25816626be0e615fe6b5` og afventer **ejerens godkendelse** på <https://brygguiden.dk/wp-admin/admin.php?page=novamira-ai-activity&request=ee3470ac155f25816626be0e615fe6b5>; bagefter verificeres de 19 URL'er og `lastmod` fra den offentlige URL.
 
 **Sitet er sundt imens:** forside, `/kaffe-i-fryseren/`, `/om-brygguiden/`, `/kontakt/` og `/espressomaskine/` svarer 200, og ingen sides titel, indhold, slug eller status er ændret.
 
