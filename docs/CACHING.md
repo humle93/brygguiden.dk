@@ -1,1 +1,1 @@
-probe: 7f4a1a20079ef6f43b72b547716f8e33
+probe: w3tc-redis-bypass-<hash> og ?cb=<epoch>
