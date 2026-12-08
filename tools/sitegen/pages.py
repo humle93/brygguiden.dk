@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import figures
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 DRAFTS = ROOT / "drafts"
 SITE_URL = "https://brygguiden.dk"
@@ -29,6 +31,7 @@ class Page:
     description: str
     body: str
     source: str
+    figure: dict[str, str] | None = None
 
     @property
     def canonical(self) -> str:
@@ -88,7 +91,16 @@ def load_pages(verbose: bool = True) -> list[Page]:
                 print(f"  springer over {rel}: {words} ord (under {MIN_WORDS})")
             continue
         seen[slug] = rel
-        pages.append(Page(slug=slug, title=title, description=description, body=body, source=rel))
+        pages.append(
+            Page(
+                slug=slug,
+                title=title,
+                description=description,
+                body=body,
+                source=rel,
+                figure=figures.for_slug(slug),
+            )
+        )
     if not pages:
         raise SystemExit("ingen kladder fundet i drafts/")
     return pages
