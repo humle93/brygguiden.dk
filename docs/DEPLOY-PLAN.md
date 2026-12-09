@@ -190,9 +190,9 @@ rigtigt. På WordPress er den ægte 301 oprettet som Rank Math-regel (id 16);
 ## 02-12-2026
 - Autopilot post 294 "opbevaring-af-kaffeboenner" (was scheduled for 12-12-2026) is back in draft at the owner's request. It duplicates the published post 342 "kaffeboenner-opbevaring". 16 scheduled Autopilot posts remain.
 
-## Værktøjer som kladder (9. december 2026)
+## Værktøjer (publiceret 9. december 2026)
 
-De tre værktøjer fra 90-dagesplanen ligger i WordPress som **kladder** og er ikke publiceret:
+De tre værktøjer fra 90-dagesplanen blev publiceret 9. december 2026 kl. 07.30 efter ejerens ja. De ligger i hovedmenuen under »Værktøjer« og linkes fra guiderne 252 (kaffeabonnement), 344 (kapsel vs. bønner), 280 (begynder-setup) og 100 (Guides):
 
 | Værktøj | Side-id | Slug |
 | --- | --- | --- |
@@ -200,4 +200,4 @@ De tre værktøjer fra 90-dagesplanen ligger i WordPress som **kladder** og er i
 | Kaffe-økonomiberegner | 537 | `/kaffe-beregner/` |
 | Kaffeabonnement-sammenligner | 539 | `/abonnement-sammenligner/` |
 
-Kilde og byg: [`vaerktoejer/`](../vaerktoejer/README.md) og [`data/products.json`](../data/products.json). Indholdet i WordPress er kontrolleret byte for byte mod `vaerktoejer/build/` (md5), og scriptet ændres ikke af WordPress' indholdsfiltre. Mangler før publicering: ejerens gennemsyn af forhåndsvisningen, test på live-URL efter W3 Total Cache, og menulinks. E-mail capture (uge 8) er ikke bygget.
+Kilde og byg: [`vaerktoejer/`](../vaerktoejer/README.md) og [`data/products.json`](../data/products.json). Indholdet i WordPress er kontrolleret byte for byte mod `vaerktoejer/build/` (md5), og scriptet ændres ikke af WordPress' indholdsfiltre. Efter publicering er det kontrolleret, at md5 er uændret, og at de renderede scripts er identiske med kilden (ingen `&#038;`). Rank Math-titler er sat (≤60 tegn). E-mail capture (uge 8) er ikke bygget.
