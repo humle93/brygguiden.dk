@@ -1,8 +1,8 @@
 # Deployplan — brygguiden.dk (AdSense & Monetisering)
 
-**Opdateret:** 8. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+**Opdateret:** 9. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
 
-Sitet har 37 guides i sitemap og tillidssiderne live (hentet 1. december 2026). Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet. Udrulningen blev gennemført 8. december 2026 efter ejerens godkendelse (se trin 3); indtil da var intet ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
+Sitet har 74 offentlige URL'er i WordPress-sitemappen: 54 indlæg og 20 sider (målt 9. december 2026). Repoet har 66 sider og 3 dokumenterede stubbe, som bevidst ikke publiceres. Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet. Udrulningen blev gennemført 8. december 2026 efter ejerens godkendelse (se trin 3); indtil da var intet ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
 
 ## Leveret i repoet
 
@@ -49,9 +49,9 @@ Indsæt `assets/brygguiden-adsense.css` (ingen eksterne kald), og sæt `assets/b
 
 ### 3. Udrul kladderne (30–60 min)
 
-Alle 65 kladder i repoet er **802–1.086 ord**.
+Repoet har 69 kladder: 66 sider på **907–1.311 ord** (målt af bygget) og 3 stubbe på 279–510 ord, som bevidst ikke publiceres (se [`drafts/UNPUBLISHED.md`](../drafts/UNPUBLISHED.md)).
 
-**Udrullet 8. december 2026** gennem Novamira-forbindelsen (OAuth med `full_access`) i stedet for en applikationsadgangskode: 19 manglende sider blev oprettet som kladde og derefter publiceret på ejerens godkendelse, og tre publicerede sider under 800 ord blev opdateret med repoets tekst. Alle 65 kladder findes nu i WordPress; 50 er offentlige, 15 er planlagt af Autopilot.
+**Udrullet 8. december 2026** gennem Novamira-forbindelsen (OAuth med `full_access`) i stedet for en applikationsadgangskode: 19 manglende sider blev oprettet som kladde og derefter publiceret på ejerens godkendelse, og tre publicerede sider under 800 ord blev opdateret med repoets tekst. 65 kladder blev lagt i WordPress. Målt 9. december 2026 svarer 51 af de 66 sider 200; de sidste 15 er planlagt af Autopilot og svarer 404.
 
 Den automatiske vej nedenfor kan stadig bruges, når `WP_USER` og `WP_APP_PASSWORD` findes i miljøet — først FAQ-schema-værktøjet, så push-scriptet:
 
@@ -73,17 +73,19 @@ Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Con
 
 ### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
-Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden med det rigtige publisher-id; ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
+Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden, men repoets [`assets/ads.txt`](../assets/ads.txt) mangler det stadig. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
 
-## Kontrolstatus 8. december 2026
+## Kontrolstatus (opdateret 9. december 2026)
 
 | Kontrol | Resultat |
 | --- | --- |
-| Kladder i repoet | ✓ 65 (18 genudskrivninger, 47 nye sider) |
-| Kladder under 800 ord | ✓ ingen (mindste: 802) |
-| FAQPage-schema i kladder | ✓ 65 af 65 inline og gyldig JSON |
-| Kladder udrullet til WordPress | ✓ 65 af 65 (50 publiceret, 15 planlagt) |
-| Offentlige kladder kontrolleret over HTTP | ✓ 50 af 50 svarer 200 med 800+ ord, FAQPage og kladdens indhold |
+| Kladder i repoet | ✓ 69 (18 genudskrivninger, 47 nye sider, 1 fra 01-serien, 3 dokumenterede stubbe) |
+| Kladder under 800 ord | ✓ 3, alle dokumenteret i [`drafts/UNPUBLISHED.md`](../drafts/UNPUBLISHED.md) (279–510 ord); de 66 sider er 907–1.311 ord |
+| FAQPage-schema i kladder | ✓ 69 af 69 inline og gyldig JSON |
+| Kladder lagt i WordPress | ✓ 65 (8. december 2026) |
+| Sider der svarer 200 på brygguiden.dk | ✓ 51 af 66 (9. december 2026); 15 er planlagt af Autopilot og svarer 404 |
+| Offentlige kladder kontrolleret over HTTP | ✓ 51 af 51 svarer 200 med 800+ ord, FAQPage og kladdens indhold |
+| Statisk byg og verifikation | ✓ 66 sider, 0 problemer; `verify.py` 7 af 7 kontroller |
 | Publicerede sider under 800 ord | ✓ rettet: espressomaskine 667→826, kontakt 573→826, saadan-tester-vi 384→817 |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen |
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
@@ -92,9 +94,19 @@ Indsend sitet til AdSense og læg [`assets/ads.txt`](../assets/ads.txt) i roden 
 | Illustrationer på alle sider | ✓ 69 figurer (`assets/img/<slug>.svg`, én pr. artikel), markup i alle 69 kladder, alle 66 sider har præcis én figur med dansk alt-tekst |
 | XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
 | XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
-| `ads.txt` | ✓ bygges med til `site/ads.txt`; kun publisher-id mangler (se nedenfor) |
+| `ads.txt` | ✓ live 9/12: svarer 200 med ejerens publisher-id; repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX` |
 | 301 fra `/om-kaffeguiden/` | ✓ live: `HTTP/2 301` → `https://brygguiden.dk/om-brygguiden/`, verificeret med curl |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
+
+### Målt status 9. december 2026
+
+- **Repo:** 69 kladder — 66 sider og 3 dokumenterede stubbe. Alle 69 har FAQPage-schema og præcis én figur.
+- **Statisk byg:** `python3 tools/build_site.py --check` skriver 66 sider og melder 0 problemer. `python3 tools/verify.py` består 7 af 7 kontroller.
+- **Live på brygguiden.dk:** 51 af de 66 sider svarer 200. 15 svarer 404, fordi Autopilot stadig har dem planlagt: `americano-vs-filterkaffe`, `arabica-vs-robusta`, `cupping-derhjemme`, `dansk-kaffekultur`, `espresso-forhold-og-dosis`, `kaffegrums-i-haven`, `kaffens-vej-fra-boenne-til-kop`, `koffeinfri-kaffe`, `pre-infusion-og-blooming`, `ristretto-espresso-lungo`, `single-origin-vs-blend`, `smagshjulet-for-kaffe`, `supermarkedskaffe-vs-friskristet`, `tamping-og-distribution`, `vasket-vs-naturlig-kaffe`.
+- **Canonical:** de 15 sider peger på deres egen brygguiden.dk-URL, som endnu ikke findes. Fejlen forsvinder, når siderne publiceres i WordPress; det kræver ejerens godkendelse.
+- **Stubbe:** `kaffens-formaling` (510 ord), `hvorfor-smager-kaffe-sur-eller-bitter` (302) og `afkalkning-af-kaffemaskine` (279) svarer 404 både på brygguiden.dk og på GitHub Pages. De står i [`drafts/UNPUBLISHED.md`](../drafts/UNPUBLISHED.md), og bygget stopper, hvis en kladde under 800 ord ikke er dokumenteret der.
+- **`ads.txt`:** det levende site svarer 200 med ejerens publisher-id. Repoet og GitHub Pages har stadig pladsholderen.
+- **301:** `/om-kaffeguiden/` svarer `301` til `/om-brygguiden/` (verificeret med curl 9. december 2026).
 
 ### Sitemap: årsag og rettelse (8. december 2026)
 
@@ -111,8 +123,8 @@ de tre `_transient_*sitemap*`/`*rank_math*`-nøgler, `wp_cache_flush()` og
 **Resultat, målt fra den offentlige XML med cache-busting:** `post-sitemap.xml` 54
 URL'er, `page-sitemap.xml` 20 — 74 i alt, hvilket er præcis de offentlige sider.
 `/kaffe-i-fryseren/` er med, og de opdaterede sider viser dagens `lastmod`
-(2026-12-08T15:55Z og 15:35Z i stedet for 20-11). De 18 kladder der stadig er
-planlagt eller kladde, svarer 404 og holdes korrekt ude af sitemappen.
+(2026-12-08T15:55Z og 15:35Z i stedet for 20-11). De 15 kladder der stadig er planlagt, svarer 404 og holdes korrekt ude af
+sitemappen; det tal var 18 den 8. december.
 
 **Udelukket undervejs:** sidecache (POST og cache-busting gav samme svar), filer i
 webroden og `uploads/rank-math/` (tom), sitemap-tabeller (`SHOW TABLES` tom),
@@ -157,10 +169,7 @@ gemmes.
 forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen blev rettet
 samme dag og viser nu alle 74 offentlige URL'er; se »Sitemap: årsag og rettelse« ovenfor.
 
-**ads.txt.** `assets/ads.txt` kopieres uændret til `site/ads.txt` ved hvert byg.
-Filen er korrekt sat op på nær én værdi: erstat `pub-XXXXXXXXXXXXXXXX` med
-publisher-id'et fra Google AdSense (Konto → Kontooplysninger). Det er den eneste
-ændring, der mangler, og linjen skal se sådan ud:
+**ads.txt.** Det levende site svarer 200 på https://brygguiden.dk/ads.txt med ejerens publisher-id (målt 9. december 2026). Repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX`, og bygget kopierer den uændret til `site/ads.txt`; derfor viser GitHub Pages stadig pladsholderen. Ret repoets fil, så de to kopier stemmer:
 
 ```
 google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
