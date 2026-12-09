@@ -5,3 +5,4 @@ __pycache__/
 # Genereret statisk site: bygges af tools/build_site.py og publiceres af
 # .github/workflows/site.yml — outputtet ligger ikke i git.
 site/
+vaerktoejer/build/
