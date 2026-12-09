@@ -78,6 +78,8 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ◐ | [`site-kit-og-search-console.html`](../drafts/nye-sider/site-kit-og-search-console.html) |
 | 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
 
+**Status 4.4 (9. december 2026):** SEO-audit af 50 sider fandt ingen kritiske fejl, men 37 for lange titler og 25 for lange metabeskrivelser; Core Web Vitals er stadig ikke målt. Se [`SEO-AUDIT-2026-12-09.md`](SEO-AUDIT-2026-12-09.md).
+
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |
