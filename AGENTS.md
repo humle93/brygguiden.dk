@@ -7,6 +7,8 @@ Dette repo er **plan-, dokumentations- og designrepoet** for **Brygguiden** (`br
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — faser, status og hvad der er næste.
 - [`docs/DEPLOY-PLAN.md`](docs/DEPLOY-PLAN.md) — udrulningstrin mod AdSense og affiliate, kontroller, adgang og rollback.
 - [`assets/brygguiden-adsense.css`](assets/brygguiden-adsense.css) — CSS med faste annoncehøjder (0 CLS) og nordisk kaffe-æstetik.
+- [`drafts/UNPUBLISHED.md`](drafts/UNPUBLISHED.md) — kladder der bevidst ikke publiceres (under 800 ord) og filer i `drafts/`, der ikke er sider.
+- [`assets/img/`](assets/img/) — 69 figurer, én pr. kladde, genereret af [`tools/make_figures.py`](tools/make_figures.py); markup'en står i kladden.
 - Grundteksterne til de første 14 sider ligger i [`humle93/steamgears-site`](https://github.com/humle93/steamgears-site/tree/main/docs/library) under `kaffeguiden-*`.
 
 ## Regler
