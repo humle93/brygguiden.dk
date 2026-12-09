@@ -80,6 +80,8 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 
 **Status 4.4 (9. december 2026):** SEO-audit af 50 sider fandt ingen kritiske fejl, men 37 for lange titler og 25 for lange metabeskrivelser; Core Web Vitals er stadig ikke målt. Se [`SEO-AUDIT-2026-12-09.md`](SEO-AUDIT-2026-12-09.md). Forslag til nye titler og beskrivelser for alle 75 berørte sider og indlæg (inkl. planlagte) er lagt ind live 9/12 efter ejerens ja, se [`SEO-FORSLAG-2026-12-09.md`](SEO-FORSLAG-2026-12-09.md). Skilletegnet er nu »|«, og 7 interne vejledningssider er sat til noindex. Tilbage på 4.4: CWV-måling.
 
+**Live-tjek 9. december 2026 (aften):** Site Kit er forbundet med Search Console (`https://brygguiden.dk/`) og GA4 (`G-YE2YJW72QZ`); om sitemap er indsendt, kan kun ses i Search Console (4.3). Administratoren har 5 applikationsadgangskoder, så 3.3 er sandsynligvis udført; mangler bekræftelse i Command Center. AdSense-modulet i Site Kit er ikke sat op (5.1/5.2 afventer godkendelse). Complianz kører uden TCF; TCF kræver Complianz Premium, alternativet er Googles gratis certificerede samtykkebesked i AdSense under Privatliv og beskeder (4.2).
+
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |
