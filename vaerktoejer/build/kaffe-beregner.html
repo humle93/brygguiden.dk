@@ -1,0 +1,145 @@
+<!-- wp:html -->
+<style>.bgv { background: var(--kg-flade-let, #FAF6F0); border: 1px solid var(--kg-flade, #F3ECE2); border-radius: 12px; padding: 1.25rem 1.35rem; margin: 1.75rem 0; }
+.bgv fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
+.bgv legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+.bgv .bgv-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bgv .bgv-valg label { display: inline-flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid #E2D6C6; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 44px; }
+.bgv .bgv-valg input { accent-color: var(--kg-accent, #8B5A2B); }
+.bgv .bgv-valg label:has(input:checked) { border-color: var(--kg-accent, #8B5A2B); background: #F6EDE2; }
+.bgv .bgv-felter { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem 1.1rem; }
+.bgv .bgv-felter label { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; }
+.bgv input[type=number], .bgv select { min-height: 44px; padding: .45rem .6rem; border: 1px solid #D8CAB8; border-radius: 8px; background: #fff; font-size: 1rem; width: 100%; box-sizing: border-box; }
+.bgv button { min-height: 44px; padding: .6rem 1.2rem; border: 0; border-radius: 8px; background: var(--kg-accent, #8B5A2B); color: #fff; font-weight: 700; cursor: pointer; font-size: 1rem; }
+.bgv button:focus-visible, .bgv input:focus-visible, .bgv select:focus-visible { outline: 3px solid #C9A27A; outline-offset: 2px; }
+.bgv-resultat { margin-top: 1.25rem; }
+.bgv-resultat:empty { display: none; }
+.bgv-kort { background: #fff; border: 1px solid #E2D6C6; border-left: 4px solid var(--kg-accent, #8B5A2B); border-radius: 10px; padding: 1rem 1.1rem; margin: 0 0 .9rem; }
+.bgv-kort h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.bgv-kort p { margin: 0 0 .5rem; }
+.bgv-kort .bgv-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.bgv-fejl { color: #9B2C2C; font-weight: 600; }
+.bgv-tabel { width: 100%; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.bgv-tabel th, .bgv-tabel td { border-bottom: 1px solid #EDE3D6; padding: .55rem .5rem; text-align: left; vertical-align: top; }
+.bgv-tabel td.tal, .bgv-tabel th.tal { text-align: right; white-space: nowrap; }
+.bgv-rul { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bgv-lille { font-size: .85rem; color: var(--kg-tekst-3, #6B5F53); }
+@media (max-width: 600px) {
+  .bgv-tabel.bgv-stak thead { position: absolute; left: -9999px; }
+  .bgv-tabel.bgv-stak tr { display: block; border: 1px solid #E2D6C6; border-radius: 10px; margin: 0 0 .8rem; padding: .4rem .6rem; }
+  .bgv-tabel.bgv-stak th, .bgv-tabel.bgv-stak td { display: block; border: 0; padding: .25rem 0; text-align: left; white-space: normal; }
+  .bgv-tabel.bgv-stak th[scope=row] { font-size: 1.05rem; }
+  .bgv-tabel.bgv-stak td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
+}</style>
+<div class="bg-brew-box">
+<p><strong>Kort fortalt:</strong> Skriv dine egne priser og dit forbrug, så regner beregneren ud, hvad en kop koster med hele bønner, supermarkedskaffe, kapsler og på café. Den viser også, hvor hurtigt en ny maskine tjener sig hjem.</p>
+</div>
+<p>Tallene i felterne er eksempler. Ret dem til de priser, du selv betaler, så bliver resultatet præcist for dig. Beregneren kører i din browser og gemmer ingenting.</p>
+<form class="bgv" id="bgv-beregner" novalidate>
+<fieldset>
+<legend>Dit forbrug</legend>
+<div class="bgv-felter">
+<label>Kopper om dagen <input type="number" name="kopper_pr_dag" min="0" max="50" step="1" inputmode="numeric"></label>
+<label>Gram kaffe pr. kop <input type="number" name="gram_pr_kop" min="1" max="40" step="0.5" inputmode="decimal"></label>
+<label>Hvor mange kopper er mælkedrikke? (%) <input type="number" name="maelk_andel" min="0" max="100" step="5" value="0" inputmode="numeric"></label>
+<label>Mælk pr. mælkedrik (kr.) <input type="number" name="maelk_kr_pr_kop" min="0" max="20" step="0.25" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Dine priser</legend>
+<div class="bgv-felter">
+<label>Friskristede bønner (kr. pr. kg) <input type="number" name="boenner_kr_pr_kg" min="0" max="2000" step="1" inputmode="decimal"></label>
+<label>Supermarkedskaffe (kr. pr. kg) <input type="number" name="supermarked_kr_pr_kg" min="0" max="2000" step="1" inputmode="decimal"></label>
+<label>Kapsel (kr. pr. stk.) <input type="number" name="kapsel_kr_pr_stk" min="0" max="50" step="0.1" inputmode="decimal"></label>
+<label>Kop på café (kr.) <input type="number" name="cafe_kr_pr_kop" min="0" max="200" step="1" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Tjener en ny maskine sig hjem? (valgfrit)</legend>
+<div class="bgv-felter">
+<label>Pris på maskine og kværn (kr.) <input type="number" name="maskine_kr" min="0" max="100000" step="100" value="0" inputmode="numeric"></label>
+<label>Hvad drikker du i dag?
+<select name="i_dag">
+<option value="cafe">Café-kaffe</option>
+<option value="kapsel">Kapsler</option>
+<option value="supermarked">Supermarkedskaffe</option>
+</select></label>
+</div>
+</fieldset>
+<button type="submit">Beregn</button>
+<div class="bgv-resultat" id="bgv-beregner-resultat" aria-live="polite"></div>
+</form>
+<h2>Sådan regner vi</h2>
+<p>Prisen pr. kop med bønner er kilopris gange gram pr. kop delt med 1.000. Med 230 kr. pr. kg og 12 g pr. kop koster en kop kaffe 2,76 kr. En kapsel koster det, den koster, og en cafékop koster det, der står på tavlen. Mælk lægges til den andel af kopperne, der er mælkedrikke. På café er mælken allerede med i prisen.</p>
+<p>Tilbagebetalingstiden er maskinens pris delt med det, du sparer om dagen ved at skifte fra det, du drikker i dag, til friskkværnede bønner. Beregneren medregner ikke strøm, vand, afkalkning og filtre. Det er typisk få øre pr. kop, men det betyder noget over mange år. Se <a href="/hvor-meget-kaffe-pr-kop/">hvor meget kaffe pr. kop</a>, hvis du er i tvivl om dosen, og <a href="/kapselkaffe-vs-hele-boenner/">kapselkaffe vs. hele bønner</a> for smagsforskellen.</p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Hvor mange gram kaffe skal jeg regne med pr. kop?</h3>
+<p>Til en kop filterkaffe på 2 dl bruger de fleste 12–15 g. En dobbelt espresso bruger 16–20 g.</p>
+<h3>Er hele bønner altid billigst?</h3>
+<p>Pr. kop er hele bønner næsten altid billigere end kapsler og café. Supermarkedskaffe kan være billigere end friskristede bønner, men smager sjældent lige så godt.</p>
+<script>
+(function () {
+  var DATA = {"beregner_standard":{"note":"Eksempelpriser. Brugeren retter dem selv i beregneren; de er ikke målte markedspriser.","gram_pr_kop":12,"kopper_pr_dag":2,"boenner_kr_pr_kg":230,"supermarked_kr_pr_kg":120,"kapsel_kr_pr_stk":4,"cafe_kr_pr_kop":40,"maelk_kr_pr_kop":1.5}};
+  var STD = DATA.beregner_standard;
+  var form = document.getElementById('bgv-beregner');
+  var ud = document.getElementById('bgv-beregner-resultat');
+  if (!form || !ud) { return; }
+  Object.keys(STD).forEach(function (k) {
+    var f = form.elements[k];
+    if (f && f.value === '') { f.value = STD[k]; }
+  });
+  function beregn(v) {
+    var maelk = v.kopper_pr_dag * (v.maelk_andel / 100) * v.maelk_kr_pr_kop;
+    var pr_dag = {
+      boenner: v.kopper_pr_dag * v.gram_pr_kop * v.boenner_kr_pr_kg / 1000 + maelk,
+      supermarked: v.kopper_pr_dag * v.gram_pr_kop * v.supermarked_kr_pr_kg / 1000 + maelk,
+      kapsel: v.kopper_pr_dag * v.kapsel_kr_pr_stk + maelk,
+      cafe: v.kopper_pr_dag * v.cafe_kr_pr_kop
+    };
+    var besparelse = pr_dag[v.i_dag] - pr_dag.boenner;
+    var dage = null;
+    if (v.maskine_kr > 0 && besparelse > 0) { dage = Math.ceil(v.maskine_kr / besparelse); }
+    return { pr_dag: pr_dag, besparelse_pr_dag: besparelse, tilbage_dage: dage };
+  }
+  var KR = new Intl.NumberFormat('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var KR0 = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 0 });
+  var NAVN = { boenner: 'Friskristede bønner', supermarked: 'Supermarkedskaffe', kapsel: 'Kapsler', cafe: 'Café' };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var felter = ['kopper_pr_dag', 'gram_pr_kop', 'maelk_andel', 'maelk_kr_pr_kop', 'boenner_kr_pr_kg', 'supermarked_kr_pr_kg', 'kapsel_kr_pr_stk', 'cafe_kr_pr_kop', 'maskine_kr'];
+    var v = { i_dag: form.elements.i_dag.value }, fejl = [];
+    felter.forEach(function (k) {
+      var f = form.elements[k];
+      var tal = parseFloat(String(f.value).replace(',', '.'));
+      if (!isFinite(tal) || 0 > tal) { fejl.push(f.parentNode.firstChild.textContent.trim()); }
+      v[k] = tal;
+    });
+    if (fejl.length) {
+      ud.innerHTML = '\x3cp class="bgv-fejl">Skriv et tal på 0 eller derover i: ' + fejl.join(', ') + '.\x3c/p>';
+      return;
+    }
+    if (v.kopper_pr_dag === 0) {
+      ud.innerHTML = '\x3cp class="bgv-fejl">Skriv, hvor mange kopper du drikker om dagen.\x3c/p>';
+      return;
+    }
+    var r = beregn(v);
+    var raekker = Object.keys(r.pr_dag).map(function (k) {
+      var d = r.pr_dag[k];
+      return '\x3ctr>\x3cth scope="row">' + NAVN[k] + '\x3c/th>\x3ctd class="tal">' + KR.format(d / v.kopper_pr_dag) + ' kr.\x3c/td>\x3ctd class="tal">' + KR0.format(d * 30) + ' kr.\x3c/td>\x3ctd class="tal">' + KR0.format(d * 365) + ' kr.\x3c/td>\x3c/tr>';
+    }).join('');
+    var html = '\x3ch2>Dit resultat\x3c/h2>\x3cdiv class="bgv-rul">\x3ctable class="bgv-tabel">\x3cthead>\x3ctr>\x3cth>Sådan laver du kaffen\x3c/th>\x3cth class="tal">Pr. kop\x3c/th>\x3cth class="tal">Pr. måned\x3c/th>\x3cth class="tal">Pr. år\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>' + raekker + '\x3c/tbody>\x3c/table>\x3c/div>';
+    if (r.besparelse_pr_dag > 0) {
+      html += '\x3cp>Skifter du fra ' + NAVN[v.i_dag].toLowerCase() + ' til friskristede bønner, sparer du ca. \x3cstrong>' + KR0.format(r.besparelse_pr_dag * 365) + ' kr. om året\x3c/strong>.';
+      if (r.tilbage_dage !== null) {
+        html += ' En maskine til ' + KR0.format(v.maskine_kr) + ' kr. har tjent sig hjem efter ca. \x3cstrong>' + KR0.format(r.tilbage_dage) + ' dage\x3c/strong> (' + KR.format(r.tilbage_dage / 30.4) + ' måneder).';
+      }
+      html += '\x3c/p>';
+    } else if (v.maskine_kr > 0) {
+      html += '\x3cp>Med dine tal er friskristede bønner ikke billigere end det, du drikker i dag, så maskinen tjener sig ikke hjem på prisen alene.\x3c/p>';
+    }
+    html += '\x3cp class="bgv-lille">Usikker på, hvad du skal købe? Brug \x3ca href="/udstyrs-finder/">udstyrs-finderen\x3c/a>, eller sammenlign \x3ca href="/abonnement-sammenligner/">kaffeabonnementer\x3c/a> på pris pr. kg.\x3c/p>';
+    ud.innerHTML = html;
+  });
+  window.BGV_BEREGNER = { beregn: beregn };
+})();
+</script>
+<!-- /wp:html -->

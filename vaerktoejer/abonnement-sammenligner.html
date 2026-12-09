@@ -1,0 +1,118 @@
+<!-- slug: abonnement-sammenligner · titel: Kaffeabonnement-sammenligner: find det abonnement, der passer dig -->
+<style>/*BGV_CSS*/</style>
+<div class="bg-brew-box">
+<p><strong>Kort fortalt:</strong> Filtrér danske og nordiske kaffeabonnementer efter ristningsgrad, pris pr. kg og leveringsinterval. Vi viser pris pr. kg, så du sammenligner æbler med æbler.</p>
+</div>
+<p>Siden indeholder affiliate-links. Links mærket »Reklamelink« giver os en lille provision, hvis du køber, og det koster ikke dig noget. Abonnementer uden aftale med os er med på lige fod. Læs mere på <a href="/affiliate/">siden om, hvordan vi tjener penge</a>.</p>
+
+<form class="bgv" id="bgv-abo" novalidate>
+<div class="bgv-felter">
+<label>Ristningsgrad
+<select name="ristning">
+<option value="">Alle</option>
+<option value="lys">Lys</option>
+<option value="mellem">Mellem</option>
+<option value="moerk">Mørk</option>
+</select></label>
+<label>Højst pris pr. kg (kr.)
+<input type="number" name="maks" min="0" step="10" placeholder="Ingen grænse" inputmode="numeric"></label>
+<label>Leveringsinterval
+<select name="interval">
+<option value="">Alle</option>
+<option value="2">Hver 2. uge</option>
+<option value="4">Hver 4. uge</option>
+<option value="8">Hver 8. uge</option>
+</select></label>
+<label>Form
+<select name="form">
+<option value="">Alle</option>
+<option value="hele boenner">Hele bønner</option>
+<option value="formalet">Formalet</option>
+</select></label>
+</div>
+<div class="bgv-resultat" id="bgv-abo-resultat" aria-live="polite"></div>
+</form>
+
+<h2>Sådan sammenligner vi</h2>
+<p>Pris pr. kg er abonnementsprisen omregnet til et kilo, før fragt. Har en udbyder flere kaffer, viser vi spændet fra den billigste til den dyreste. Står der »ikke oplyst«, viste udbyderen ikke prisen offentligt, da vi tjekkede. Så må du se prisen hos udbyderen selv. Abonnementer uden oplyst pris vises altid, også når du sætter en maksimal pris.</p>
+<p>Datoen under tabellen viser, hvornår vi sidst tjekkede udbydernes egne sider. Priser og vilkår ændrer sig, så tjek altid hos udbyderen, før du tilmelder dig. Vores tjekliste til at vælge abonnement står i guiden <a href="/kaffeabonnement/">kaffeabonnement: sådan vælger du</a>, og <a href="/kaffeboenner-opbevaring/">opbevaring af kaffebønner</a> hjælper dig med at vælge et interval, der passer til dit forbrug.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Hvorfor er Freehand øverst?</h3>
+<p>Listen sorteres efter laveste pris pr. kg. Abonnementer uden oplyst pris står nederst. Vi har en affiliate-aftale med Freehand Coffee Club, men det påvirker ikke sorteringen.</p>
+<h3>Mangler der et abonnement?</h3>
+<p>Skriv til os via <a href="/kontakt/">kontaktsiden</a>, så tjekker vi det og tager det med.</p>
+
+<script>
+(function () {
+  var DATA = /*BGV_DATA*/;
+  var ABO = DATA.abonnementer;
+  var form = document.getElementById('bgv-abo');
+  var ud = document.getElementById('bgv-abo-resultat');
+  if (!form || !ud) { return; }
+  var RIST = { lys: 'Lys', mellem: 'Mellem', moerk: 'Mørk' };
+
+  function esc(t) {
+    return String(t).replace(/[&\x3c>"]/g, function (c) {
+      return { '&': '&amp;', '\x3c': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function filtrer(liste, f) {
+    return liste.filter(function (a) {
+      if (f.ristning && a.ristning.indexOf(f.ristning) === -1) { return false; }
+      if (f.interval && a.interval_uger.indexOf(f.interval) === -1) { return false; }
+      if (f.form && a.form.indexOf(f.form) === -1) { return false; }
+      if (f.maks && a.pris_pr_kg_fra !== null && a.pris_pr_kg_fra > f.maks) { return false; }
+      return true;
+    }).sort(function (a, b) {
+      var pa = a.pris_pr_kg_fra === null ? Infinity : a.pris_pr_kg_fra;
+      var pb = b.pris_pr_kg_fra === null ? Infinity : b.pris_pr_kg_fra;
+      return pa - pb;
+    });
+  }
+
+  function pris(a) {
+    if (a.pris_pr_kg_fra === null) { return 'ikke oplyst'; }
+    if (a.pris_pr_kg_fra === a.pris_pr_kg_til) { return a.pris_pr_kg_fra + ' kr.'; }
+    return a.pris_pr_kg_fra + '–' + a.pris_pr_kg_til + ' kr.';
+  }
+
+  function vis() {
+    var maks = parseFloat(form.elements.maks.value);
+    var f = {
+      ristning: form.elements.ristning.value,
+      interval: form.elements.interval.value ? parseInt(form.elements.interval.value, 10) : 0,
+      form: form.elements.form.value,
+      maks: isFinite(maks) && maks > 0 ? maks : 0
+    };
+    var liste = filtrer(ABO, f);
+    if (!liste.length) {
+      ud.innerHTML = '<p class="bgv-fejl">Ingen abonnementer passer til dine valg. Prøv at fjerne et filter.</p>';
+      return;
+    }
+    var raekker = liste.map(function (a) {
+      var link = a.affiliate
+        ? '<a class="bg-cta" href="' + esc(a.url) + '" rel="sponsored nofollow" target="_blank">Se abonnement (Reklamelink)</a>'
+        : '<a href="' + esc(a.url) + '" rel="nofollow noopener" target="_blank">Se abonnement</a>';
+      return '<tr><th scope="row">' + esc(a.navn) + '</th>' +
+        '<td class="tal" data-label="Pris pr. kg">' + pris(a) + '</td>' +
+        '<td data-label="Ristning">' + a.ristning.map(function (r) { return RIST[r]; }).join(', ') + '</td>' +
+        '<td data-label="Levering">' + esc(a.interval_tekst) + '</td>' +
+        '<td data-label="Binding">' + esc(a.binding) + '</td>' +
+        '<td data-label="Fragt">' + esc(a.fragt) + '</td>' +
+        '<td>' + link + '</td></tr>';
+    }).join('');
+    var dato = liste.map(function (a) { return a.kontrolleret; }).sort()[0];
+    ud.innerHTML = '<div class="bgv-rul"><table class="bgv-tabel bgv-stak"><thead><tr><th>Abonnement</th><th class="tal">Pris pr. kg</th><th>Ristning</th><th>Levering</th><th>Binding</th><th>Fragt</th><th></th></tr></thead><tbody>' + raekker + '</tbody></table></div>' +
+      '<p class="bgv-lille">' + liste.length + ' af ' + ABO.length + ' abonnementer. Priser og vilkår tjekket hos udbyderne ' + dato.split('-').reverse().join('.') + '.</p>';
+  }
+
+  form.addEventListener('change', vis);
+  form.addEventListener('input', vis);
+  form.addEventListener('submit', function (e) { e.preventDefault(); vis(); });
+  vis();
+
+  window.BGV_ABO = { filtrer: filtrer };
+})();
+</script>

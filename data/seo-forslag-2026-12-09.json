@@ -1,0 +1,752 @@
+[
+ {
+  "id": 393,
+  "type": "post",
+  "status": "future",
+  "slug": "kaffegrums-i-haven",
+  "old_title": "Kaffegrums i haven — gødning, kompost og myldretid | Brygguiden",
+  "old_desc": "Kaffegrums er ikke affald. Se hvordan du bruger det som gødning, i komposten, mod snegle og i potteplanter — og hvad du skal passe på med surheden.",
+  "new_title": "Kaffegrums i haven: gødning og kompost | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 392,
+  "type": "post",
+  "status": "future",
+  "slug": "dansk-kaffekultur",
+  "old_title": "Dansk kaffekultur — historien og vanerne i dag | Brygguiden",
+  "old_desc": "Kaffe kom til Danmark i 1600-tallet som en dyr luksusvare. Se hvordan kaffen blev danskernes hverdagsdrik, hvad kaffeslabberas betyder, og hvordan specialkaffen ændrede vanerne.",
+  "new_title": "Dansk kaffekultur: historien og vanerne i dag | Brygguiden",
+  "new_desc": "Kaffe kom til Danmark i 1600-tallet som luksusvare. Se hvordan den blev hverdagsdrik, hvad kaffeslabberas er, og hvad specialkaffen ændrede."
+ },
+ {
+  "id": 391,
+  "type": "post",
+  "status": "future",
+  "slug": "pre-infusion-og-blooming",
+  "old_title": "Pre-infusion og blooming — den bløde start på brygget | Brygguiden",
+  "old_desc": "Pre-infusion i espressomaskinen og blooming i pour over gør det samme: fugter kaffen, før den fulde ekstraktion starter. Se hvorfor det virker, og hvordan du bruger det.",
+  "new_title": "Pre-infusion og blooming forklaret | Brygguiden",
+  "new_desc": "Pre-infusion og blooming fugter kaffen, før ekstraktionen starter. Se hvorfor det giver en bedre kop, og hvordan du bruger det."
+ },
+ {
+  "id": 390,
+  "type": "post",
+  "status": "future",
+  "slug": "supermarkedskaffe-vs-friskristet",
+  "old_title": "Supermarkedskaffe vs. friskristet — hvad du faktisk betaler for | Brygguiden",
+  "old_desc": "Supermarkedskaffe er billigere, men ofte ældre og mørkere ristet. Se hvad forskellen betyder for smagen, hvordan du læser datoen på posen, og hvornår supermarkedet er godt nok.",
+  "new_title": "Supermarkedskaffe vs. friskristet kaffe | Brygguiden",
+  "new_desc": "Supermarkedskaffe er billigere, men ofte ældre og mørkere ristet. Se forskellen i smag, hvordan du læser datoen, og hvornår den er god nok."
+ },
+ {
+  "id": 389,
+  "type": "post",
+  "status": "future",
+  "slug": "single-origin-vs-blend",
+  "old_title": "Single origin vs. blend — smag, pris og stabilitet | Brygguiden",
+  "old_desc": "Single origin viser én kaffes oprindelse, en blend blander flere for en mere stabil smag. Se forskellen på smag, pris og hvornår du bør vælge hvad.",
+  "new_title": "Single origin vs. blend: smag og pris | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 387,
+  "type": "post",
+  "status": "future",
+  "slug": "americano-vs-filterkaffe",
+  "old_title": "Americano vs. filterkaffe — forskellen på smag og koffein | Brygguiden",
+  "old_desc": "Americano og filterkaffe er begge sort kaffe, men laves vidt forskelligt. Se forskellen på smag, krop, koffein, tid og udstyr — og hvilken du bør vælge.",
+  "new_title": "Americano vs. filterkaffe: smag og koffein | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 386,
+  "type": "post",
+  "status": "future",
+  "slug": "tamping-og-distribution",
+  "old_title": "Tampning og distribution — et jævnt puck i espressoen | Brygguiden",
+  "old_desc": "Et skævt puck giver kanaler, sprøjt og bitter espresso. Se hvordan du fordeler kaffen jævnt, tamper lige og opdager fejlen, før koppen smager af det.",
+  "new_title": "Tampning og distribution i espresso | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 385,
+  "type": "post",
+  "status": "future",
+  "slug": "kaffens-vej-fra-boenne-til-kop",
+  "old_title": "Fra bær til kop — kaffens vej gennem syv trin | Brygguiden",
+  "old_desc": "Kaffebønnen er et frø i en frugt og har været gennem plukning, forarbejdning, sortering, transport og ristning, før den når din kværn. Se hvad der sker i hvert trin.",
+  "new_title": null,
+  "new_desc": "Kaffebønnen er et frø i en frugt. Følg den gennem plukning, forarbejdning, sortering, transport og ristning, før den når din kværn."
+ },
+ {
+  "id": 384,
+  "type": "post",
+  "status": "future",
+  "slug": "cupping-derhjemme",
+  "old_title": "Cupping derhjemme — sådan smager du kaffe systematisk | Brygguiden",
+  "old_desc": "Cupping er den professionelle smagsmetode, men den er nem at bruge derhjemme. Se hvordan du sætter en cupping op, hvilket udstyr du behøver, og hvordan du undgår at snyde dig selv.",
+  "new_title": "Cupping derhjemme: smag kaffe systematisk | Brygguiden",
+  "new_desc": "Cupping er baristaernes smagsmetode, og den er nem derhjemme. Se opsætning, udstyr, og hvordan du undgår at snyde dig selv."
+ },
+ {
+  "id": 383,
+  "type": "post",
+  "status": "future",
+  "slug": "vasket-vs-naturlig-kaffe",
+  "old_title": "Vasket vs. naturlig kaffe — proces og smag forklaret | Brygguiden",
+  "old_desc": "Vasket, naturlig og honey er tre måder at forarbejde kaffebær på. Se hvad processen gør ved smagen, hvorfor naturlig kaffe er frugtig, og hvad du bør prøve først.",
+  "new_title": "Vasket vs. naturlig kaffe: proces og smag | Brygguiden",
+  "new_desc": "Vasket, naturlig og honey er tre måder at forarbejde kaffe på. Se hvad processen gør ved smagen, og hvad du bør prøve først."
+ },
+ {
+  "id": 382,
+  "type": "post",
+  "status": "future",
+  "slug": "espresso-forhold-og-dosis",
+  "old_title": "Espresso-forhold — dosis, yield og brygforhold forklaret | Brygguiden",
+  "old_desc": "Espresso handler om forholdet mellem kaffe og vand. Se hvordan du vejer dosis og yield, hvorfor 1:2 er et godt udgangspunkt, og hvordan du justerer smagen systematisk.",
+  "new_title": "Espresso-forhold: dosis og yield forklaret | Brygguiden",
+  "new_desc": "Espresso handler om forholdet mellem kaffe og vand. Se hvordan du vejer dosis og yield, hvorfor 1:2 er et godt udgangspunkt, og hvordan du justerer."
+ },
+ {
+  "id": 381,
+  "type": "post",
+  "status": "future",
+  "slug": "ristretto-espresso-lungo",
+  "old_title": "Ristretto, espresso og lungo — forskellen forklaret | Brygguiden",
+  "old_desc": "Ristretto, espresso og lungo laves af samme dosis kaffe men med forskelligt vandudbytte. Se hvorfor smagen ændrer sig, hvornår du bruger hvilket skud, og hvordan du justerer.",
+  "new_title": "Ristretto, espresso og lungo: forskellen | Brygguiden",
+  "new_desc": "Ristretto, espresso og lungo bruger samme dosis, men forskellig mængde vand. Se hvordan smagen ændrer sig, og hvornår du vælger hvilken."
+ },
+ {
+  "id": 380,
+  "type": "post",
+  "status": "future",
+  "slug": "smagshjulet-for-kaffe",
+  "old_title": "Smagshjulet for kaffe — sådan bruger du det | Brygguiden",
+  "old_desc": "Kaffens smagshjul hjælper dig med at sætte ord på koppen. Se hvordan hjulet er bygget op, hvad de ni hovedgrupper betyder, og hvordan du bruger det til at købe bedre kaffe.",
+  "new_title": null,
+  "new_desc": "Smagshjulet hjælper dig med at sætte ord på koppen. Se hvordan det er bygget op, hvad de ni hovedgrupper betyder, og hvordan du køber bedre kaffe."
+ },
+ {
+  "id": 299,
+  "type": "post",
+  "status": "future",
+  "slug": "cortado-flat-white-cappuccino",
+  "old_title": "Cortado, flat white eller cappuccino: hvad er forskellen? - Brygguiden",
+  "old_desc": "Hvad er forskellen på cortado, flat white, cappuccino og latte? Forholdet mellem espresso og mælk, skummet og koppens størrelse – og hvordan du laver dem hjemme.",
+  "new_title": "Cortado, flat white eller cappuccino? | Brygguiden",
+  "new_desc": "Forskellen på cortado, flat white, cappuccino og latte: forholdet mellem espresso og mælk, skummet, kopstørrelsen, og hvordan du laver dem."
+ },
+ {
+  "id": 297,
+  "type": "post",
+  "status": "future",
+  "slug": "espresso-tonic",
+  "old_title": "Espresso tonic: den perfekte sommerdrik med kaffe - Brygguiden",
+  "old_desc": "Espresso tonic er en frisk, boblende kaffedrik med tonic og is. Sådan laver du den, hvilken kaffe der passer bedst, og hvordan du undgår at den skummer over.",
+  "new_title": "Espresso tonic: sommerdrik med kaffe | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 296,
+  "type": "post",
+  "status": "future",
+  "slug": "iskaffe-opskrift",
+  "old_title": "Iskaffe uden fløde og sukker: opfriskende opskrifter - Brygguiden",
+  "old_desc": "Lav en frisk iskaffe uden fløde og sukker: tre enkle opskrifter med filterkaffe, espresso og cold brew – og tricket, så isen ikke vander kaffen ud.",
+  "new_title": "Iskaffe uden fløde og sukker: opskrifter | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 295,
+  "type": "post",
+  "status": "future",
+  "slug": "kaffe-paa-tur",
+  "old_title": "Kaffe på tur: god kaffe i telt, sommerhus og på farten - Brygguiden",
+  "old_desc": "Sådan laver du god kaffe på tur uden strøm: de bedste metoder til telt, sommerhus og vandretur, hvad du skal pakke, og hvordan du får friskmalet kaffe med.",
+  "new_title": "Kaffe på tur: i telt, sommerhus og på farten | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 293,
+  "type": "post",
+  "status": "future",
+  "slug": "hario-switch",
+  "old_title": "Hario Switch: hvornår giver immersion bedre smag end pour over? - Brygguiden",
+  "old_desc": "Hario Switch kan både bruges som pour over og som immersion med en ventil. Sådan virker den, hvornår immersion giver bedre kaffe, og en enkel opskrift.",
+  "new_title": "Hario Switch: immersion eller pour over? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 292,
+  "type": "post",
+  "status": "future",
+  "slug": "chemex-guide",
+  "old_title": "Chemex: sådan laver du krystalklar kaffe til flere kopper - Brygguiden",
+  "old_desc": "Chemex giver en ren, klar kaffe til flere personer. Opskriften trin for trin: forhold, formaling, filter, vandtemperatur og de typiske fejl.",
+  "new_title": "Chemex til flere kopper: klar kaffe | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 291,
+  "type": "post",
+  "status": "future",
+  "slug": "vand-til-kaffe",
+  "old_title": "Vand til kaffe: hvorfor hårdhed og temperatur ændrer smagen - Brygguiden",
+  "old_desc": "Kaffe er næsten kun vand. Sådan påvirker vandets hårdhed og temperatur smagen, hvad du gør med hårdt dansk vand, og hvilken temperatur du skal brygge ved.",
+  "new_title": "Vand til kaffe: hårdhed og temperatur | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 513,
+  "type": "page",
+  "status": "publish",
+  "slug": "wordpress-app-kode",
+  "old_title": "WordPress app-kode til Command Center: trin for trin - Brygguiden",
+  "old_desc": "Det korte svar: En applikationsadgangskode er et engangsløsenord, du opretter under Brugere → Profil i WordPress. Den bruges i stedet for dit almindelige login,",
+  "new_title": "WordPress app-kode til Command Center | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 512,
+  "type": "post",
+  "status": "publish",
+  "slug": "vandkvalitet-til-kaffe",
+  "old_title": "Vandkvalitet til kaffe: hvorfor hårdt vand ødelægger smagen - Brygguiden",
+  "old_desc": "Det korte svar: Kaffe er over 98 % vand, så vandets kvalitet påvirker smagen mere end de fleste tror. Det ideelle vand har et mineralindhold omkring 75–150 mg/l",
+  "new_title": "Vandkvalitet til kaffe: hårdt vand og smag | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 511,
+  "type": "page",
+  "status": "publish",
+  "slug": "soegeord-i-command-center",
+  "old_title": "De 29 søgeord i Command Center: sådan lægges de ind og måles - Brygguiden",
+  "old_desc": "Det korte svar: De 29 søgeord er den liste, der binder hver side til det spørgsmål, den skal svare på. De lægges ind som en tabel med søgeord, side, intention o",
+  "new_title": "De 29 søgeord i Command Center | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 510,
+  "type": "page",
+  "status": "publish",
+  "slug": "site-kit-og-search-console",
+  "old_title": "Site Kit og Search Console: sådan bliver sitet indekseret - Brygguiden",
+  "old_desc": "Det korte svar: Site Kit er Googles plugin, der forbinder WordPress med Search Console, Analytics og AdSense. Du forbinder det med den Google-konto, der skal ej",
+  "new_title": "Site Kit og Search Console: indeksering | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 509,
+  "type": "page",
+  "status": "publish",
+  "slug": "privatliv-og-cookies",
+  "old_title": "Privatliv og cookies: hvad vi gemmer, og hvad du kan afvise - Brygguiden",
+  "old_desc": "Det korte svar: Vi bruger nødvendige cookies for at siden virker, og — kun hvis du siger ja — statistik- og annoncecookies. Du kan afvise alt undtagen det nødve",
+  "new_title": "Privatliv og cookies: hvad vi gemmer | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 508,
+  "type": "page",
+  "status": "publish",
+  "slug": "partner-ads-og-affiliate",
+  "old_title": "Partner-Ads og kaffebutikkernes affiliate-programmer - Brygguiden",
+  "old_desc": "Det korte svar: Partner-Ads er et dansk affiliate-netværk, hvor du kan søge om at blive tilknyttet annoncører — blandt andet kaffebutikker. Ansøgningen kræver e",
+  "new_title": "Partner-Ads og affiliate-programmer | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 507,
+  "type": "page",
+  "status": "publish",
+  "slug": "om-brygguiden",
+  "old_title": "Om Brygguiden: hvem skriver, og hvorfor navnet er Brygguiden - Brygguiden",
+  "old_desc": "Det korte svar: Brygguiden er en uafhængig dansk guideside om kaffeudstyr og kaffebrygning derhjemme. Den skrives af Brygguiden Redaktionen, og brandet hedder B",
+  "new_title": "Om Brygguiden: hvem skriver og hvorfor | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 506,
+  "type": "post",
+  "status": "publish",
+  "slug": "maelk-til-kaffe",
+  "old_title": "Mælk til kaffe: hvilken type skummer bedst, og hvorfor? - Brygguiden",
+  "old_desc": "Det korte svar: Sødmælk er det sikreste valg til mælkekaffe. Fedtet giver fylde, og proteinet giver et stabilt mikroskum. Letmælk fungerer fint, men bliver tynd",
+  "new_title": "Mælk til kaffe: hvilken skummer bedst? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 504,
+  "type": "page",
+  "status": "publish",
+  "slug": "guides-oversigt",
+  "old_title": "Alle guides: find den rigtige kaffeguide på to minutter - Brygguiden",
+  "old_desc": "Det korte svar: Start med brygmetoden, hvis du vil have en bedre kop i morgen. Start med udstyret, hvis du skal købe noget. Start med fejlfinding, hvis kaffen a",
+  "new_title": "Alle guides: find den rigtige kaffeguide | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 503,
+  "type": "post",
+  "status": "publish",
+  "slug": "flat-white-latte-cappuccino",
+  "old_title": "Flat white, latte og cappuccino: forskellen på de tre mælkekaffe - Brygguiden",
+  "old_desc": "Det korte svar: Alle tre er espresso med varm mælk. Cappuccinoen har mest skum og mindst mælk, latte har mest mælk og et tyndt lag mikroskum, og flat white ligg",
+  "new_title": "Flat white, latte og cappuccino: forskellen | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 501,
+  "type": "post",
+  "status": "publish",
+  "slug": "cortado-og-macchiato",
+  "old_title": "Cortado og macchiato: de små mælkekaffe til dig, der vil smage kaffen - Brygguiden",
+  "old_desc": "Det korte svar: En cortado er espresso med et lille, lige stort skud varm mælk — typisk 1:1. En macchiato er espresso »plettet« med kun en skefuld mælk eller sk",
+  "new_title": "Cortado og macchiato: små mælkekaffer | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 500,
+  "type": "post",
+  "status": "publish",
+  "slug": "chemex-brygning",
+  "old_title": "Chemex: opskrift, teknik og hvad du skal passe på - Brygguiden",
+  "old_desc": "Det korte svar: Chemex er en håndbrygger med et meget tykt papirsfilter, der giver en meget ren kop med høj klarhed og mindre krop. Opskriften er enkel: ca. 60 ",
+  "new_title": "Chemex: opskrift, teknik og faldgruber | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 499,
+  "type": "page",
+  "status": "publish",
+  "slug": "billedguide-ai",
+  "old_title": "Billedguide: sådan bruger vi illustrationer på Brygguiden - Brygguiden",
+  "old_desc": "Det korte svar: Hver guide skal have mindst ét billede, og billedet skal være mærket »Illustration (AI)«, hvis det er genereret. Vi bruger billeder til at vise ",
+  "new_title": "Billedguide: sådan bruger vi illustrationer | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 498,
+  "type": "page",
+  "status": "publish",
+  "slug": "affiliate-og-reklame",
+  "old_title": "Affiliate og reklame: sådan tjener Brygguiden, og hvad det betyder for dig - Brygguiden",
+  "old_desc": "Det korte svar: Nogle af vores guides indeholder affiliate-links og annoncer. Klikker du på et affiliate-link og køber noget, kan vi få en provision fra butikke",
+  "new_title": "Affiliate og reklame: sådan tjener vi penge | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 497,
+  "type": "page",
+  "status": "publish",
+  "slug": "affiliate-netvaerk",
+  "old_title": "Adtraction og de øvrige netværk: hvad du skal vælge - Brygguiden",
+  "old_desc": "Det korte svar: Adtraction er et nordisk affiliate-netværk, Awin er internationalt med mange butikker, og Daisycon er især stærkt i Holland. Vælg ud fra hvilke ",
+  "new_title": "Adtraction og andre affiliate-netværk | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 496,
+  "type": "page",
+  "status": "publish",
+  "slug": "adsense-forbindelse",
+  "old_title": "AdSense i Command Center: forbindelse, zoner og kontrol - Brygguiden",
+  "old_desc": "Det korte svar: AdSense forbindes i Command Center med den Google-konto, der ejer annoncekontoen, og først når sitet er godkendt, `ads.txt` ligger i roden, og s",
+  "new_title": "AdSense i Command Center: opsætning | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 495,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffe-i-fryseren",
+  "old_title": "Kaffe i fryseren: sådan holder bønnerne smagen i månedsvis - Brygguiden",
+  "old_desc": "Det korte svar: Hele kaffebønner kan sagtens fryses. Kulden bremser de processer, der gør kaffen stær og harsk, så en pose kan holde sig i flere måneder i stede",
+  "new_title": "Kaffe i fryseren: hold bønnerne friske | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 290,
+  "type": "post",
+  "status": "publish",
+  "slug": "papsmag-kaffe-papirfilter",
+  "old_title": "Kaffe med pap- eller træsmag: sådan undgår du det med papirfiltre - Brygguiden",
+  "old_desc": "Smager din filterkaffe af pap? Det kommer ofte fra filteret. Sådan skyller du papirfilteret rigtigt, og hvad du ellers kan gøre ved den flade, papagtige smag.",
+  "new_title": "Pap- eller træsmag i kaffen fra papirfiltre | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 289,
+  "type": "post",
+  "status": "publish",
+  "slug": "fuldautomat-skimmel-bryggeenhed",
+  "old_title": "Fuldautomatisk espressomaskine: sådan undgår du skimmel i bryggeenheden - Brygguiden",
+  "old_desc": "Fuldautomatiske espressomaskiner kan få skimmel og bakterier i bryggeenheden og drypbakken. Sådan holder du maskinen ren – dagligt, ugentligt og månedligt.",
+  "new_title": "Fuldautomatisk espressomaskine: undgå skimmel | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 288,
+  "type": "post",
+  "status": "publish",
+  "slug": "hvornaar-skifte-kvaernvaerk",
+  "old_title": "Hvornår skal kværnværket skiftes? Tegn på slitage - Brygguiden",
+  "old_desc": "Kværnværket i din kaffekværn bliver sløvt med tiden. Sådan kender du tegnene på slitage, hvornår det typisk sker, og hvad du skal tjekke, før du skifter.",
+  "new_title": "Hvornår skal kværnværket skiftes? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 287,
+  "type": "post",
+  "status": "publish",
+  "slug": "espressomaskine-brygger-langsomt",
+  "old_title": "Espressomaskinen brygger langsomt: fejlfinding og løsninger - Brygguiden",
+  "old_desc": "Løber espressoen kun dråbevis igennem? Her er de mulige årsager – fra for fint malet kaffe til kalk og en tilstoppet si – og hvordan du finder ud af, hvad det er.",
+  "new_title": "Espressomaskinen brygger langsomt: løsninger | Brygguiden",
+  "new_desc": "Løber espressoen kun dråbevis? Se de mulige årsager, fra for fin formaling til kalk og en tilstoppet si, og hvordan du finder fejlen."
+ },
+ {
+  "id": 286,
+  "type": "post",
+  "status": "publish",
+  "slug": "mikroskum-maelk-espressomaskine",
+  "old_title": "Tynd mælkeskum fra espressomaskinen: sådan får du mikroskum - Brygguiden",
+  "old_desc": "Bliver mælkeskummet tyndt, stort-boblet eller falder sammen? Sådan får du blank mikroskum med damplansen – mælk, temperatur, placering og de typiske fejl.",
+  "new_title": "Tynd mælkeskum? Sådan får du mikroskum | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 285,
+  "type": "post",
+  "status": "publish",
+  "slug": "backflush-og-rens-af-gruppehovedet",
+  "old_title": "Backflush og rens af gruppehovedet: hvor tit og hvordan - Brygguiden",
+  "old_desc": "Sådan renser du gruppehovedet på en espressomaskine med backflush: hvornår din maskine kan tåle det, hvor tit du skal gøre det, og hvad du gør med pakningen og sien.",
+  "new_title": "Backflush: rens gruppehovedet rigtigt | Brygguiden",
+  "new_desc": "Sådan renser du gruppehovedet med backflush: om din maskine kan tåle det, hvor tit du skal gøre det, og hvad du gør med pakning og si."
+ },
+ {
+  "id": 284,
+  "type": "post",
+  "status": "publish",
+  "slug": "billige-opgraderinger-kaffe",
+  "old_title": "De billige opgraderinger, der giver den største smagsforbedring - Brygguiden",
+  "old_desc": "Du behøver ikke en ny maskine for at få bedre kaffe. Her er de billige opgraderinger, der gør størst forskel – fra friske bønner og vægt til bedre vand og rene filtre.",
+  "new_title": "Billige opgraderinger til bedre kaffe | Brygguiden",
+  "new_desc": "Du behøver ikke en ny maskine. Her er de billige opgraderinger, der gør størst forskel: friske bønner, vægt, bedre vand og rene filtre."
+ },
+ {
+  "id": 283,
+  "type": "post",
+  "status": "publish",
+  "slug": "elkedel-med-temperaturstyring",
+  "old_title": "Elkedel med temperaturstyring: er den pengene værd til pour over? - Brygguiden",
+  "old_desc": "Har du brug for en elkedel med temperaturstyring og svanehals til pour over? Hvad den gør bedre, hvornår det betyder noget, og hvad du skal se efter.",
+  "new_title": "Elkedel med temperatur: værd til pour over? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 351,
+  "type": "post",
+  "status": "publish",
+  "slug": "hvor-meget-kaffe-pr-kop",
+  "old_title": "Hvor meget kaffe pr. kop? Komplet doseringsguide (Tabel + FAQ) | Brygguiden",
+  "old_desc": "Hvor meget kaffe skal der til 1 kop eller 1 liter vand? Få det præcise svar i gram og spiseskefulde til filter, stempelkande, pour over, espresso og cold brew.",
+  "new_title": "Hvor meget kaffe pr. kop? Doseringsguide | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 350,
+  "type": "post",
+  "status": "publish",
+  "slug": "vandtemperatur-til-kaffe",
+  "old_title": "Vandtemperatur til kaffe — den rigtige temperatur pr. metode | Brygguiden",
+  "old_desc": "Hvilken temperatur skal vandet have, når du brygger kaffe? Se den anbefalede temperatur for filter, stempelkande, pour over og AeroPress — og hvad der sker, hvis vandet er for varmt eller for koldt.",
+  "new_title": "Vandtemperatur til kaffe pr. metode | Brygguiden",
+  "new_desc": "Den rigtige vandtemperatur til filter, stempelkande, pour over og AeroPress, og hvad der sker, hvis vandet er for varmt eller for koldt."
+ },
+ {
+  "id": 349,
+  "type": "post",
+  "status": "publish",
+  "slug": "vandfilter-til-espressomaskine",
+  "old_title": "Vandfilter til espressomaskine — kalk, smag og vedligeholdelse | Brygguiden",
+  "old_desc": "Hårdt vand ødelægger espressomaskinen indefra og ændrer smagen. Se hvornår et vandfilter er nødvendigt, forskellen på kande-, inline- og blødgøringsfiltre, og hvad du skal tjekke i din vandhårdhed.",
+  "new_title": "Vandfilter til espressomaskine: kalk og smag | Brygguiden",
+  "new_desc": "Hårdt vand ødelægger espressomaskinen og smagen. Se hvornår et vandfilter er nødvendigt, og forskellen på kande-, inline- og blødgøringsfiltre."
+ },
+ {
+  "id": 348,
+  "type": "post",
+  "status": "publish",
+  "slug": "stempelkande-vs-pour-over",
+  "old_title": "Stempelkande vs. pour over — smag, tid og udstyr | Brygguiden",
+  "old_desc": "Stempelkande og pour over giver vidt forskellige kopper af samme bønne. Se forskellen på fylde, rensmag, tid, udstyr og hvilken metode du bør starte med.",
+  "new_title": "Stempelkande vs. pour over: smag og tid | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 347,
+  "type": "post",
+  "status": "publish",
+  "slug": "sage-barista-express-vs-delonghi-dedica",
+  "old_title": "Sage Barista Express vs. De'Longhi Dedica — forskellen forklaret | Brygguiden",
+  "old_desc": "Sage Barista Express og De'Longhi Dedica er to populære indstigningsmaskiner, men de løser ikke samme opgave. Se forskellen på kværn, damp, plads og hvem de passer til.",
+  "new_title": "Sage Barista Express vs. De'Longhi Dedica | Brygguiden",
+  "new_desc": "Sage Barista Express og De'Longhi Dedica er populære begyndermaskiner. Se forskellen på kværn, damp og plads, og hvem de passer til."
+ },
+ {
+  "id": 346,
+  "type": "post",
+  "status": "publish",
+  "slug": "lys-eller-moerk-ristning",
+  "old_title": "Lys eller mørk ristning — smag, koffein og brygmetode | Brygguiden",
+  "old_desc": "Lys ristning er syrlig og frugtig, mørk er sød og chokoladeagtig. Se hvad ristningsgraden gør ved smagen, hvilken metode den passer til, og hvorfor mørk ristning ikke har mere koffein.",
+  "new_title": "Lys eller mørk ristning: smag og koffein | Brygguiden",
+  "new_desc": "Lys ristning er syrlig og frugtig, mørk er sød og chokoladeagtig. Se hvad ristningen gør ved smagen, og hvorfor mørk ikke har mere koffein."
+ },
+ {
+  "id": 345,
+  "type": "post",
+  "status": "publish",
+  "slug": "koffein-i-kaffe",
+  "old_title": "Koffein i kaffe — mængde pr. kop, metode og ristning | Brygguiden",
+  "old_desc": "Hvor meget koffein er der i en kop kaffe? Se mængden for espresso, filter, stempelkande, cold brew og instant — og hvorfor ristningsgraden betyder mindre, end de fleste tror.",
+  "new_title": "Koffein i kaffe: mængde pr. kop | Brygguiden",
+  "new_desc": "Hvor meget koffein er der i en kop? Se mængden i espresso, filter, stempelkande, cold brew og instant, og hvor lidt ristningen betyder."
+ },
+ {
+  "id": 344,
+  "type": "post",
+  "status": "publish",
+  "slug": "kapselkaffe-vs-hele-boenner",
+  "old_title": "Kapselkaffe vs. hele bønner: prisen pr. kop og om året | Brygguiden",
+  "old_desc": "Kapsel eller hele bønner? Se regneeksempel på pris pr. kop og pr. år, forskellen i friskhed, tid og affald — og hvornår kapslerne faktisk giver mening.",
+  "new_title": "Kapselkaffe vs. hele bønner: pris pr. kop | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 343,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffemaskine-med-kvaern",
+  "old_title": "Kaffemaskine med kværn — sådan vælger du rigtigt | Brygguiden",
+  "old_desc": "En kaffemaskine med indbygget kværn giver friskmalet kaffe uden ekstra apparater. Se hvad du skal se efter i kværnen, hvorfor bønnebeholderen betyder noget, og hvornår to maskiner er bedre.",
+  "new_title": "Kaffemaskine med kværn: sådan vælger du | Brygguiden",
+  "new_desc": "En kaffemaskine med kværn giver friskmalet kaffe i ét apparat. Se hvad du skal se efter i kværnen, og hvornår to maskiner er bedre."
+ },
+ {
+  "id": 342,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffeboenner-opbevaring",
+  "old_title": "Opbevaring af kaffebønner — temperatur, luft og holdbarhed | Brygguiden",
+  "old_desc": "Kaffebønner mister aroma hurtigt efter åbning. Se hvor længe de holder, hvorfor køleskabet er en dårlig idé, og hvordan du opbevarer dem, så koppen smager frisk en hel pose igennem.",
+  "new_title": "Opbevaring af kaffebønner: luft og lys | Brygguiden",
+  "new_desc": "Kaffebønner mister aroma hurtigt efter åbning. Se hvor længe de holder, hvorfor køleskabet er en dårlig idé, og hvordan du opbevarer dem."
+ },
+ {
+  "id": 341,
+  "type": "post",
+  "status": "publish",
+  "slug": "bryggetid-og-ekstraktion",
+  "old_title": "Bryggetid pr. metode — så lang tid skal kaffen trække | Brygguiden",
+  "old_desc": "Hvor lang tid skal kaffen trække i stempelkande, pour over, AeroPress og espressomaskine? Se tiderne, og hvordan du bruger tiden til at rette sur eller bitter kaffe.",
+  "new_title": "Bryggetid pr. metode: så længe skal den trække | Brygguiden",
+  "new_desc": "Hvor længe skal kaffen trække i stempelkande, pour over, AeroPress og espresso? Se tiderne, og hvordan du retter sur eller bitter kaffe."
+ },
+ {
+  "id": 282,
+  "type": "post",
+  "status": "publish",
+  "slug": "bitter-kaffe",
+  "old_title": "Bitter kaffe: de hyppigste årsager og hvordan du justerer kværn og bryggetid - Brygguiden",
+  "old_desc": "Smager din kaffe bitter og tør? Her er de hyppigste årsager – for fin formaling, for lang bryggetid, for varmt vand og mørk ristning – og hvad du gør ved dem.",
+  "new_title": "Bitter kaffe: årsager og løsninger | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 281,
+  "type": "post",
+  "status": "publish",
+  "slug": "espresso-smager-surt",
+  "old_title": "Espresso smager surt — årsager og løsninger | Brygguiden",
+  "old_desc": "Sur espresso er underekstraheret. Se de fem typiske årsager — formaling, dosis, temperatur, bønner og kurv — og hvad du skal ændre først for at få en sødere kop.",
+  "new_title": null,
+  "new_desc": "Sur espresso er underekstraheret. Se de fem typiske årsager: formaling, dosis, temperatur, bønner og kurv, og hvad du skal ændre først."
+ },
+ {
+  "id": 253,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffekvaern-til-filterkaffe",
+  "old_title": "Kaffekværn til filterkaffe — sådan vælger du den rigtige | Brygguiden",
+  "old_desc": "En god kværn betyder mere for filterkaffen end en dyr maskine. Se hvad jævnhed betyder, hvad du skal se efter, og hvilken formaling der passer til filter, stempel og pour over.",
+  "new_title": "Kaffekværn til filterkaffe: sådan vælger du | Brygguiden",
+  "new_desc": "En god kværn betyder mere for filterkaffen end en dyr maskine. Se hvad jævnhed betyder, og hvilken formaling der passer til din metode."
+ },
+ {
+  "id": 252,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffeabonnement",
+  "old_title": "Kaffeabonnement i Danmark — sådan vælger du det rigtige | Brygguiden",
+  "old_desc": "Kaffeabonnement giver frisk kaffe med fast interval. Se hvad du skal sammenligne — pris pr. kg, ristning, bindingsperiode og levering — og hvor meget kaffe du reelt skal bestille.",
+  "new_title": "Kaffeabonnement i Danmark: sådan vælger du | Brygguiden",
+  "new_desc": "Kaffeabonnement giver frisk kaffe fast. Se hvad du skal sammenligne: pris pr. kg, ristning, binding og levering, og hvor meget du skal bestille."
+ },
+ {
+  "id": 251,
+  "type": "post",
+  "status": "publish",
+  "slug": "gave-til-kaffeelsker",
+  "old_title": "Gave til kaffeelskeren — idéer efter budget og niveau | Brygguiden",
+  "old_desc": "Kaffeelskeren har ikke brug for endnu en krus. Se gaveidéer efter budget og niveau — fra bønner og filtre til kværn og vægt — og hvad du bør undgå.",
+  "new_title": "Gave til kaffeelskeren efter budget | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 247,
+  "type": "post",
+  "status": "publish",
+  "slug": "manuel-eller-fuldautomatisk-espressomaskine",
+  "old_title": "Manuel eller fuldautomatisk espressomaskine — vælg rigtigt | Brygguiden",
+  "old_desc": "Manuel og fuldautomatisk espressomaskine løser forskellige behov. Se forskellen på kontrol, tid, rengøring og pris, og hvilken type der passer til din hverdag.",
+  "new_title": "Manuel eller fuldautomatisk espressomaskine? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 246,
+  "type": "post",
+  "status": "publish",
+  "slug": "espressokvaern",
+  "old_title": "Kaffekværn til espresso — finjustering, skiver og dosering | Brygguiden",
+  "old_desc": "Espresso kræver en kværn, der kan justeres i små trin. Se hvorfor finjustering er vigtigst, forskellen på koniske og flade skiver, og hvad retention betyder for din kop.",
+  "new_title": "Kaffekværn til espresso: sådan vælger du | Brygguiden",
+  "new_desc": "Espresso kræver en kværn, der kan justeres i små trin. Se hvorfor finjustering er vigtigst, koniske mod flade skiver, og hvad retention er."
+ },
+ {
+  "id": 245,
+  "type": "post",
+  "status": "publish",
+  "slug": "filterkaffemaskine",
+  "old_title": "Filterkaffemaskine — sådan vælger du rigtigt | Brygguiden",
+  "old_desc": "En filterkaffemaskine kan brygge godt eller ødelægge kaffen. Se hvad temperatur, spredning og kande betyder, hvad du skal undgå, og hvordan du får mere smag ud af maskinen.",
+  "new_title": null,
+  "new_desc": "En filterkaffemaskine kan brygge godt eller ødelægge kaffen. Se hvad temperatur, spredning og kande betyder, og hvordan du får mere smag ud."
+ },
+ {
+  "id": 229,
+  "type": "post",
+  "status": "publish",
+  "slug": "manuel-kaffekvaern",
+  "old_title": "Manuel kaffekværn — valg, indstilling og vedligehold | Brygguiden",
+  "old_desc": "En manuel kaffekværn giver jævn formaling for få penge. Se hvad der adskiller en god fra en dårlig, hvor lang tid det tager at male, og hvordan du justerer og rengør den.",
+  "new_title": "Manuel kaffekværn: valg og indstilling | Brygguiden",
+  "new_desc": "En manuel kaffekværn giver jævn formaling for få penge. Se hvad der skiller god fra dårlig, hvor længe det tager, og hvordan du justerer den."
+ },
+ {
+  "id": 228,
+  "type": "post",
+  "status": "publish",
+  "slug": "maelkeskummer",
+  "old_title": "Mælkeskummer — metoder, mikrofoam og fejlfinding | Brygguiden",
+  "old_desc": "Cremet mælkeskum kræver den rigtige metode og den rigtige mælk. Se forskellen på dampstav, elektrisk skummer og fransk presse, og hvad du gør, når skummet bliver grynet.",
+  "new_title": "Mælkeskummer: metoder og mikroskum | Brygguiden",
+  "new_desc": "Cremet mælkeskum kræver rigtig metode og mælk. Se forskellen på dampstav, elektrisk skummer og fransk presse, og hvad du gør ved grynet skum."
+ },
+ {
+  "id": 227,
+  "type": "post",
+  "status": "publish",
+  "slug": "kaffevaegt",
+  "old_title": "Kaffevægt — hvorfor og hvordan du vejer kaffen | Brygguiden",
+  "old_desc": "En kaffevægt gør kaffen mere ensartet end næsten alt andet udstyr. Se hvor meget kaffe der går på en ske, hvad en vægt koster, og hvordan du bruger den til filter og espresso.",
+  "new_title": null,
+  "new_desc": "En kaffevægt gør kaffen mere ensartet end næsten alt andet udstyr. Se hvor meget kaffe der er på en ske, og hvordan du bruger vægten."
+ },
+ {
+  "id": 108,
+  "type": "post",
+  "status": "publish",
+  "slug": "aeropress",
+  "old_title": "AeroPress — opskrift, inverteret metode og justering | Brygguiden",
+  "old_desc": "AeroPress er hurtig, tilgivende og nem at rejse med. Se standardmetoden trin for trin, den inverterede metode, hvordan du justerer smagen og hvad du skal passe på.",
+  "new_title": "AeroPress: opskrift og inverteret metode | Brygguiden",
+  "new_desc": "AeroPress er hurtig, tilgivende og nem at rejse med. Se standardmetoden, den inverterede metode, og hvordan du justerer smagen."
+ },
+ {
+  "id": 114,
+  "type": "post",
+  "status": "publish",
+  "slug": "mokkakande",
+  "old_title": "Mokkakande — opskrift, fejl og rengøring | Brygguiden",
+  "old_desc": "Mokkakande giver stærk, fyldig kaffe på få minutter. Se hvad du skal bruge, hvordan du brygger uden bitterhed, de typiske fejl og hvordan du rengør kanden rigtigt.",
+  "new_title": null,
+  "new_desc": "Mokkakande giver stærk, fyldig kaffe på få minutter. Se hvordan du brygger uden bitterhed, de typiske fejl, og hvordan du rengør kanden."
+ },
+ {
+  "id": 113,
+  "type": "post",
+  "status": "publish",
+  "slug": "rens-kaffekvaern",
+  "old_title": "Rens din kaffekværn — metode, interval og hvad du ikke må gøre | Brygguiden",
+  "old_desc": "Rengør kværnen fast, så kaffen ikke smager harsk. Se hvor tit, hvad du skal bruge, fremgangsmåden trin for trin, og hvad du aldrig må putte i kværnen.",
+  "new_title": "Rens din kaffekværn: metode og interval | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 112,
+  "type": "post",
+  "status": "publish",
+  "slug": "afkalkning-espressomaskine",
+  "old_title": "Afkalkning af espressomaskine — hvor tit og hvordan | Brygguiden",
+  "old_desc": "Kalk ødelægger espressomaskinen indefra. Se hvor tit du skal afkalke, hvilke midler der virker, fremgangsmåden trin for trin og de fejl der koster maskinen.",
+  "new_title": "Afkalkning af espressomaskine: hvor tit? | Brygguiden",
+  "new_desc": null
+ },
+ {
+  "id": 111,
+  "type": "post",
+  "status": "publish",
+  "slug": "latte-art",
+  "old_title": "Latte art for begyndere — hjerte og roset trin for trin | Brygguiden",
+  "old_desc": "Latte art kræver rigtigt mikrofoam og en rolig hånd. Se hvordan du laver et hjerte og en roset, hvilken mælk der virker, og hvad du gør, når mønstret ikke kommer.",
+  "new_title": "Latte art for begyndere: hjerte og roset | Brygguiden",
+  "new_desc": "Latte art kræver mikroskum og en rolig hånd. Se hvordan du laver et hjerte og en roset, hvilken mælk der virker, og hvad du gør ved fejl."
+ },
+ {
+  "id": 109,
+  "type": "post",
+  "status": "publish",
+  "slug": "stempelkande",
+  "old_title": "Stempelkande — opskrift, fejl og justering | Brygguiden",
+  "old_desc": "Stempelkande er nem at bruge, men let at gøre bitter. Se opskriften trin for trin, hvorfor grus og olier giver fylde, de typiske fejl og hvordan du justerer smagen.",
+  "new_title": null,
+  "new_desc": "Stempelkande er nem, men let at gøre bitter. Se opskriften trin for trin, hvorfor olierne giver fylde, de typiske fejl, og hvordan du justerer."
+ },
+ {
+  "id": 107,
+  "type": "post",
+  "status": "publish",
+  "slug": "cold-brew",
+  "old_title": "Cold brew — opskrift, forhold og holdbarhed | Brygguiden",
+  "old_desc": "Cold brew brygges koldt over 12–18 timer og bliver blød og sød. Se forholdet mellem kaffe og vand, hvordan du filtrerer, hvor længe den holder, og hvordan du serverer den.",
+  "new_title": null,
+  "new_desc": "Cold brew trækker koldt i 12–18 timer og bliver blød og sød. Se forholdet mellem kaffe og vand, filtrering, holdbarhed og servering."
+ },
+ {
+  "id": 105,
+  "type": "post",
+  "status": "publish",
+  "slug": "pour-over",
+  "old_title": "Pour over — opskrift, teknik og fejl | Brygguiden",
+  "old_desc": "Pour over giver en ren og præcis kop, men kræver hældeteknik. Se opskriften trin for trin, hvorfor blomstringen betyder noget, og hvad du gør, når gennemløbet går galt.",
+  "new_title": null,
+  "new_desc": "Pour over giver en ren og præcis kop, men kræver hældeteknik. Se opskriften trin for trin, hvorfor blooming betyder noget, og hvad du gør ved fejl."
+ }
+]

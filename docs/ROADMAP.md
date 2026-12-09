@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 9. december 2026 · **Status:** 26 af 39 punkter færdige (67 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 kladder lagt i WordPress (8. december 2026) · **Live:** 51 af 66 sider svarer 200 (9. december 2026), 15 afventer Autopilot
+**Opdateret:** 9. december 2026 · **Status:** 28 af 39 punkter færdige (72 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 kladder lagt i WordPress (8. december 2026) · **Live:** 51 af 66 sider svarer 200 (9. december 2026), 15 afventer Autopilot
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
@@ -19,9 +19,9 @@ Procenten er antal færdige punkter delt med alle punkter i tabellerne nedenfor.
 | 2. Design & Core Web Vitals | 5 ✓ | Færdig (CSS, logo og blokke i repoet) |
 | 3. Command Center | 2 ✓ · 3 ◐ | Sider klar; kræver app-kode, søgeordsimport og flow |
 | 4. AdSense-klargøring & indeksering | 1 ✓ · 3 ◐ | Sider klar; kræver Google-konto og live-adgang |
-| 5. Indtægt (AdSense & Affiliate) | 0 ✓ · 5 ◐ | Alle fem har sider; kræver konti og ansøgninger |
+| 5. Indtægt (AdSense & Affiliate) | 2 ✓ · 3 ◐ | Partner-Ads og /go/-links live; AdSense og Adtraction mangler |
 | 6. Vækst og dag 90 | 4 ✓ · 2 ◐ | 6.4 og 6.5 har sider; kræver udrulning og data |
-| **I alt** | **26 ✓ · 13 ◐ · 0 ☐** | 67 % færdigt · 100 % kladde-dækning |
+| **I alt** | **28 ✓ · 11 ◐ · 0 ☐** | 72 % færdigt · 100 % kladde-dækning |
 
 ## 0. Fundament — færdig
 
@@ -78,15 +78,21 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ◐ | [`site-kit-og-search-console.html`](../drafts/nye-sider/site-kit-og-search-console.html) |
 | 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
 
+**Status 4.4 (9. december 2026):** SEO-audit af 50 sider fandt ingen kritiske fejl, men 37 for lange titler og 25 for lange metabeskrivelser; Core Web Vitals er stadig ikke målt. Se [`SEO-AUDIT-2026-12-09.md`](SEO-AUDIT-2026-12-09.md). Forslag til nye titler og beskrivelser for alle 75 berørte sider og indlæg (inkl. planlagte) er lagt ind live 9/12 efter ejerens ja, se [`SEO-FORSLAG-2026-12-09.md`](SEO-FORSLAG-2026-12-09.md). Skilletegnet er nu »|«, og 7 interne vejledningssider er sat til noindex. Tilbage på 4.4: CWV-måling.
+
+**Live-tjek 9. december 2026 (aften):** Site Kit er forbundet med Search Console (`https://brygguiden.dk/`) og GA4 (`G-YE2YJW72QZ`); om sitemap er indsendt, kan kun ses i Search Console (4.3). Administratoren har 5 applikationsadgangskoder, så 3.3 er sandsynligvis udført; mangler bekræftelse i Command Center. AdSense-modulet i Site Kit er ikke sat op (5.1/5.2 afventer godkendelse). Complianz kører uden TCF; TCF kræver Complianz Premium, alternativet er Googles gratis certificerede samtykkebesked i AdSense under Privatliv og beskeder (4.2).
+
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |
 | --- | --- | --- | --- |
 | 5.1 | Ansøg om Google AdSense + `ads.txt` i roden | ◐ | [`affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) + [`ads.txt`](../assets/ads.txt) |
 | 5.2 | AdSense forbundet i Command Center (Sites & AdSense) | ◐ | [`adsense-forbindelse.html`](../drafts/nye-sider/adsense-forbindelse.html) |
-| 5.3 | Konto hos Partner-Ads og ansøgning til kaffebutikkernes programmer | ◐ | [`partner-ads-og-affiliate.html`](../drafts/nye-sider/partner-ads-og-affiliate.html) |
+| 5.3 | Konto hos Partner-Ads og ansøgning til kaffebutikkernes programmer | ✓ | [`partner-ads-og-affiliate.html`](../drafts/nye-sider/partner-ads-og-affiliate.html) |
 | 5.4 | Konto hos Adtraction (evt. Awin og Daisycon) | ◐ | [`affiliate-netvaerk.html`](../drafts/nye-sider/affiliate-netvaerk.html) |
-| 5.5 | Godkendte links i ThirstyAffiliates som `/go/<navn>/` | ◐ | [`affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) |
+| 5.5 | Godkendte links i ThirstyAffiliates som `/go/<navn>/` | ✓ | [`affiliate-og-reklame.html`](../drafts/nye-sider/affiliate-og-reklame.html) |
+
+**Bevis 5.3 og 5.5 (målt 9. december 2026 via WordPress REST):** ThirstyAffiliates har 30 publicerede links under `/go/` med Partner-Ads-partner-id 58095 til tre godkendte programmer: Freehand Coffee Club (9 links), KitchenOne (17) og Kaffekoncept (4). Alle har `rel="sponsored"`, `nofollow` og 302-omdirigering.
 
 ## 6. Vækst og dag 90
 

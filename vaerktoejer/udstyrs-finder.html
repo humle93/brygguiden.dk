@@ -1,0 +1,148 @@
+<!-- slug: udstyrs-finder · titel: Udstyrs-finder: find det rigtige kaffeudstyr på 1 minut -->
+<style>/*BGV_CSS*/</style>
+<div class="bg-brew-box">
+<p><strong>Kort fortalt:</strong> Svar på fire spørgsmål om, hvad du drikker, hvor mange kopper det bliver, hvor meget tid du har om morgenen og hvad du vil bruge. Så foreslår vi det udstyr, der passer til dig, med links til vores guides.</p>
+</div>
+<p>Siden indeholder affiliate-links. Køber du via dem, får vi en lille provision, og det koster ikke dig noget. Læs mere på <a href="/affiliate/">siden om, hvordan vi tjener penge</a>.</p>
+
+<form class="bgv" id="bgv-finder" novalidate>
+<fieldset>
+<legend>1. Hvad drikker du mest?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="drik" value="sort" required> Sort kaffe</label>
+<label><input type="radio" name="drik" value="maelk"> Espresso og mælkedrikke</label>
+<label><input type="radio" name="drik" value="begge"> Lidt af begge dele</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Hvor mange kopper om dagen i husstanden?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="kopper" value="faa" required> 1–2</label>
+<label><input type="radio" name="kopper" value="mellem"> 3–5</label>
+<label><input type="radio" name="kopper" value="mange"> 6 eller flere</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. Hvor meget tid har du om morgenen?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="tid" value="kort" required> Det skal gå hurtigt</label>
+<label><input type="radio" name="tid" value="hygge"> Brygningen er en del af hyggen</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>4. Hvad vil du højst bruge?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="budget" value="lav" required> Under 1.000 kr.</label>
+<label><input type="radio" name="budget" value="mellem"> 1.000–4.000 kr.</label>
+<label><input type="radio" name="budget" value="hoej"> Over 4.000 kr.</label>
+</div>
+</fieldset>
+<button type="submit">Vis mit udstyr</button>
+<div class="bgv-resultat" id="bgv-finder-resultat" aria-live="polite"></div>
+</form>
+
+<h2>Sådan finder vi dit udstyr</h2>
+<p>Finderen følger de samme tommelfingerregler, som vi bruger i vores guides. Drikker du mest sort kaffe, er det sjældent pengene værd at købe en espressomaskine. Her giver en <a href="/kaffekvaern-til-filterkaffe/">god kværn</a> og en simpel brygger den største forskel. Vil du have mælkedrikke uden at stå og arbejde, er en <a href="/kaffemaskine-med-kvaern/">kaffemaskine med kværn</a> det nemmeste valg. Har du tid og lyst til at lære håndværket, giver en <a href="/espressomaskine/">manuel espressomaskine</a> med en rigtig espressokværn den bedste kop for pengene.</p>
+<p>Budgettet styrer, hvor langt op ad stigen vi går. Under 1.000 kr. foreslår vi bryggere uden strøm og en manuel kværn. Over 4.000 kr. er der plads til en manuel espressomaskine med separat kværn. Uanset svar foreslår vi friske bønner, for de betyder mere for smagen end det meste udstyr.</p>
+
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Er forslagene reklame?</h3>
+<p>Nogle af linkene går til butikker, vi samarbejder med, og de er mærket »Reklamelink«. Forslaget kommer fra dine svar og ikke fra, hvem der betaler provision.</p>
+<h3>Gemmer I mine svar?</h3>
+<p>Nej. Finderen kører i din egen browser, og svarene sendes ikke nogen steder hen.</p>
+<h3>Hvad hvis jeg allerede har en maskine?</h3>
+<p>Så start med bønnerne og kværnen. Se <a href="/billige-opgraderinger-kaffe/">billige opgraderinger, der løfter din kaffe</a>.</p>
+
+<script>
+(function () {
+  var DATA = /*BGV_DATA*/;
+  var U = DATA.udstyr;
+  var form = document.getElementById('bgv-finder');
+  var ud = document.getElementById('bgv-finder-resultat');
+  if (!form || !ud) { return; }
+
+  function anbefal(s) {
+    var hoved = [], ekstra = [];
+    if (s.drik === 'sort') {
+      if (s.kopper === 'mange' || (s.kopper === 'mellem' && s.tid === 'kort')) {
+        hoved.push('filterkaffemaskine');
+      } else if (s.tid === 'hygge') {
+        hoved.push('pour-over');
+        ekstra.push('elkedel');
+      } else {
+        hoved.push(s.kopper === 'faa' ? 'aeropress' : 'stempelkande');
+      }
+      ekstra.push(s.budget === 'lav' ? 'manuel-kaffekvaern' : 'kaffekvaern');
+      if (s.tid === 'hygge' || s.budget !== 'lav') { ekstra.push('kaffevaegt'); }
+      ekstra.push('kaffeboenner');
+    } else if (s.drik === 'maelk') {
+      if (s.budget === 'lav') {
+        hoved.push('mokkakande');
+        ekstra.push('maelkeskummer', 'manuel-kaffekvaern');
+      } else if (s.tid === 'kort' || s.budget === 'mellem') {
+        hoved.push('kaffemaskine-med-kvaern');
+      } else {
+        hoved.push('espressomaskine', 'espressokvaern');
+        ekstra.push('kaffevaegt');
+      }
+      ekstra.push('espressoboenner');
+    } else {
+      if (s.budget === 'lav') {
+        hoved.push('aeropress');
+        ekstra.push('maelkeskummer', 'manuel-kaffekvaern');
+      } else if (s.budget === 'hoej' && s.tid === 'hygge') {
+        hoved.push('espressomaskine', 'espressokvaern');
+        ekstra.push('pour-over');
+      } else {
+        hoved.push('kaffemaskine-med-kvaern');
+        if (s.kopper !== 'faa') { ekstra.push('filterkaffemaskine'); }
+      }
+      ekstra.push('kaffeboenner');
+    }
+    return { hoved: hoved, ekstra: ekstra };
+  }
+
+  function esc(t) {
+    return String(t).replace(/[&\x3c>"]/g, function (c) {
+      return { '&': '&amp;', '\x3c': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function kort(id, overskrift) {
+    var p = U[id];
+    if (!p) { return ''; }
+    return '<div class="bgv-kort"><h3>' + esc(overskrift ? overskrift + ': ' + p.navn : p.navn) + '</h3>' +
+      '<p>' + esc(p.hvorfor) + '</p><div class="bgv-links">' +
+      '<a href="' + esc(p.guide) + '">Læs vores guide</a>' +
+      '<a class="bg-cta" href="' + esc(p.go) + '" rel="sponsored nofollow" target="_blank">Se udvalget hos ' + esc(p.butik) + ' (Reklamelink) &rarr;</a>' +
+      '</div></div>';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = {}, mangler = [];
+    ['drik', 'kopper', 'tid', 'budget'].forEach(function (n, i) {
+      var v = form.querySelector('input[name="' + n + '"]:checked');
+      if (v) { s[n] = v.value; } else { mangler.push(i + 1); }
+    });
+    if (mangler.length) {
+      ud.innerHTML = '<p class="bgv-fejl">Svar også på spørgsmål ' + mangler.join(', ') + '.</p>';
+      return;
+    }
+    var r = anbefal(s);
+    var html = '<h2>Vores forslag til dig</h2>';
+    r.hoved.forEach(function (id) { html += kort(id, 'Start her'); });
+    if (r.ekstra.length) {
+      html += '<h3>Det giver også en bedre kop</h3>';
+      r.ekstra.forEach(function (id) { html += kort(id); });
+    }
+    html += '<p class="bgv-lille">Vil du regne på, hvad det koster pr. kop? Prøv <a href="/kaffe-beregner/">kaffe-økonomiberegneren</a>.</p>';
+    ud.innerHTML = html;
+    ud.setAttribute('tabindex', '-1');
+    ud.focus({ preventScroll: true });
+    ud.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  window.BGV_FINDER = { anbefal: anbefal };
+})();
+</script>

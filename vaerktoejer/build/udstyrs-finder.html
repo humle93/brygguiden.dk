@@ -1,0 +1,170 @@
+<!-- wp:html -->
+<style>.bgv { background: var(--kg-flade-let, #FAF6F0); border: 1px solid var(--kg-flade, #F3ECE2); border-radius: 12px; padding: 1.25rem 1.35rem; margin: 1.75rem 0; }
+.bgv fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
+.bgv legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+.bgv .bgv-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bgv .bgv-valg label { display: inline-flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid #E2D6C6; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 44px; }
+.bgv .bgv-valg input { accent-color: var(--kg-accent, #8B5A2B); }
+.bgv .bgv-valg label:has(input:checked) { border-color: var(--kg-accent, #8B5A2B); background: #F6EDE2; }
+.bgv .bgv-felter { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem 1.1rem; }
+.bgv .bgv-felter label { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; }
+.bgv input[type=number], .bgv select { min-height: 44px; padding: .45rem .6rem; border: 1px solid #D8CAB8; border-radius: 8px; background: #fff; font-size: 1rem; width: 100%; box-sizing: border-box; }
+.bgv button { min-height: 44px; padding: .6rem 1.2rem; border: 0; border-radius: 8px; background: var(--kg-accent, #8B5A2B); color: #fff; font-weight: 700; cursor: pointer; font-size: 1rem; }
+.bgv button:focus-visible, .bgv input:focus-visible, .bgv select:focus-visible { outline: 3px solid #C9A27A; outline-offset: 2px; }
+.bgv-resultat { margin-top: 1.25rem; }
+.bgv-resultat:empty { display: none; }
+.bgv-kort { background: #fff; border: 1px solid #E2D6C6; border-left: 4px solid var(--kg-accent, #8B5A2B); border-radius: 10px; padding: 1rem 1.1rem; margin: 0 0 .9rem; }
+.bgv-kort h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.bgv-kort p { margin: 0 0 .5rem; }
+.bgv-kort .bgv-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.bgv-fejl { color: #9B2C2C; font-weight: 600; }
+.bgv-tabel { width: 100%; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.bgv-tabel th, .bgv-tabel td { border-bottom: 1px solid #EDE3D6; padding: .55rem .5rem; text-align: left; vertical-align: top; }
+.bgv-tabel td.tal, .bgv-tabel th.tal { text-align: right; white-space: nowrap; }
+.bgv-rul { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bgv-lille { font-size: .85rem; color: var(--kg-tekst-3, #6B5F53); }
+@media (max-width: 600px) {
+  .bgv-tabel.bgv-stak thead { position: absolute; left: -9999px; }
+  .bgv-tabel.bgv-stak tr { display: block; border: 1px solid #E2D6C6; border-radius: 10px; margin: 0 0 .8rem; padding: .4rem .6rem; }
+  .bgv-tabel.bgv-stak th, .bgv-tabel.bgv-stak td { display: block; border: 0; padding: .25rem 0; text-align: left; white-space: normal; }
+  .bgv-tabel.bgv-stak th[scope=row] { font-size: 1.05rem; }
+  .bgv-tabel.bgv-stak td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
+}</style>
+<div class="bg-brew-box">
+<p><strong>Kort fortalt:</strong> Svar på fire spørgsmål om, hvad du drikker, hvor mange kopper det bliver, hvor meget tid du har om morgenen og hvad du vil bruge. Så foreslår vi det udstyr, der passer til dig, med links til vores guides.</p>
+</div>
+<p>Siden indeholder affiliate-links. Køber du via dem, får vi en lille provision, og det koster ikke dig noget. Læs mere på <a href="/affiliate/">siden om, hvordan vi tjener penge</a>.</p>
+<form class="bgv" id="bgv-finder" novalidate>
+<fieldset>
+<legend>1. Hvad drikker du mest?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="drik" value="sort" required> Sort kaffe</label>
+<label><input type="radio" name="drik" value="maelk"> Espresso og mælkedrikke</label>
+<label><input type="radio" name="drik" value="begge"> Lidt af begge dele</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Hvor mange kopper om dagen i husstanden?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="kopper" value="faa" required> 1–2</label>
+<label><input type="radio" name="kopper" value="mellem"> 3–5</label>
+<label><input type="radio" name="kopper" value="mange"> 6 eller flere</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. Hvor meget tid har du om morgenen?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="tid" value="kort" required> Det skal gå hurtigt</label>
+<label><input type="radio" name="tid" value="hygge"> Brygningen er en del af hyggen</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>4. Hvad vil du højst bruge?</legend>
+<div class="bgv-valg">
+<label><input type="radio" name="budget" value="lav" required> Under 1.000 kr.</label>
+<label><input type="radio" name="budget" value="mellem"> 1.000–4.000 kr.</label>
+<label><input type="radio" name="budget" value="hoej"> Over 4.000 kr.</label>
+</div>
+</fieldset>
+<button type="submit">Vis mit udstyr</button>
+<div class="bgv-resultat" id="bgv-finder-resultat" aria-live="polite"></div>
+</form>
+<h2>Sådan finder vi dit udstyr</h2>
+<p>Finderen følger de samme tommelfingerregler, som vi bruger i vores guides. Drikker du mest sort kaffe, er det sjældent pengene værd at købe en espressomaskine. Her giver en <a href="/kaffekvaern-til-filterkaffe/">god kværn</a> og en simpel brygger den største forskel. Vil du have mælkedrikke uden at stå og arbejde, er en <a href="/kaffemaskine-med-kvaern/">kaffemaskine med kværn</a> det nemmeste valg. Har du tid og lyst til at lære håndværket, giver en <a href="/espressomaskine/">manuel espressomaskine</a> med en rigtig espressokværn den bedste kop for pengene.</p>
+<p>Budgettet styrer, hvor langt op ad stigen vi går. Under 1.000 kr. foreslår vi bryggere uden strøm og en manuel kværn. Over 4.000 kr. er der plads til en manuel espressomaskine med separat kværn. Uanset svar foreslår vi friske bønner, for de betyder mere for smagen end det meste udstyr.</p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Er forslagene reklame?</h3>
+<p>Nogle af linkene går til butikker, vi samarbejder med, og de er mærket »Reklamelink«. Forslaget kommer fra dine svar og ikke fra, hvem der betaler provision.</p>
+<h3>Gemmer I mine svar?</h3>
+<p>Nej. Finderen kører i din egen browser, og svarene sendes ikke nogen steder hen.</p>
+<h3>Hvad hvis jeg allerede har en maskine?</h3>
+<p>Så start med bønnerne og kværnen. Se <a href="/billige-opgraderinger-kaffe/">billige opgraderinger, der løfter din kaffe</a>.</p>
+<script>
+(function () {
+  var DATA = {"udstyr":{"filterkaffemaskine":{"navn":"Filterkaffemaskine","guide":"/filterkaffemaskine/","go":"/go/kitchenone-kaffemaskiner/","butik":"KitchenOne","hvorfor":"Laver mange kopper på én gang uden at du skal stå ved den."},"pour-over":{"navn":"Pour over (håndfilter)","guide":"/pour-over/","go":"/go/kitchenone-pour-over/","butik":"KitchenOne","hvorfor":"Billigt, og giver den reneste og mest nuancerede kop sort kaffe."},"stempelkande":{"navn":"Stempelkande","guide":"/stempelkande/","go":"/go/kitchenone-stempelkande/","butik":"KitchenOne","hvorfor":"Kræver ingen filtre og ingen strøm, og giver en fyldig kop."},"aeropress":{"navn":"AeroPress","guide":"/aeropress/","go":"/go/kitchenone-pour-over/","butik":"KitchenOne","hvorfor":"Hurtig, robust og god til én kop, også på rejsen."},"mokkakande":{"navn":"Mokkakande","guide":"/mokkakande/","go":"/go/kitchenone-mokka/","butik":"KitchenOne","hvorfor":"Den billigste vej til en kraftig, espressolignende kaffe."},"kaffemaskine-med-kvaern":{"navn":"Kaffemaskine med kværn (fuldautomat)","guide":"/kaffemaskine-med-kvaern/","go":"/go/kitchenone-espressomaskiner/","butik":"KitchenOne","hvorfor":"Ét tryk giver espresso, cappuccino eller latte fra friske bønner."},"espressomaskine":{"navn":"Espressomaskine (manuel)","guide":"/espressomaskine/","go":"/go/kitchenone-espressomaskiner/","butik":"KitchenOne","hvorfor":"Giver dig fuld kontrol og den bedste espresso, når du har lært den at kende."},"espressokvaern":{"navn":"Espressokværn","guide":"/espressokvaern/","go":"/go/kitchenone-espressokvaern/","butik":"KitchenOne","hvorfor":"En manuel espressomaskine er kun så god som kværnen, der fodrer den."},"kaffekvaern":{"navn":"Kaffekværn","guide":"/kaffekvaern-til-filterkaffe/","go":"/go/kitchenone-kaffekvaern/","butik":"KitchenOne","hvorfor":"Friskkværnet kaffe er den største enkeltforbedring af smagen."},"manuel-kaffekvaern":{"navn":"Manuel kaffekværn","guide":"/manuel-kaffekvaern/","go":"/go/kitchenone-kaffekvaern/","butik":"KitchenOne","hvorfor":"Giver ensartet formaling for få penge, hvis du kun brygger 1–2 kopper."},"kaffevaegt":{"navn":"Kaffevægt","guide":"/kaffevaegt/","go":"/go/kitchenone-kaffevaegt/","butik":"KitchenOne","hvorfor":"Gør det let at ramme samme gode kop hver dag."},"elkedel":{"navn":"Elkedel med temperaturstyring","guide":"/elkedel-med-temperaturstyring/","go":"/go/kitchenone-elkedel/","butik":"KitchenOne","hvorfor":"Rigtig vandtemperatur og en tud, der kan styres."},"maelkeskummer":{"navn":"Mælkeskummer","guide":"/maelkeskummer/","go":"/go/kitchenone-maelkeskummer/","butik":"KitchenOne","hvorfor":"Giver cafélatte og cappuccino uden en dyr maskine."},"kaffeboenner":{"navn":"Friskristede kaffebønner","guide":"/kaffeboenner/","go":"/go/freehand-kaffebonner/","butik":"Freehand Coffee Club","hvorfor":"Det bedste udstyr kan ikke redde gamle bønner."},"espressoboenner":{"navn":"Espressobønner","guide":"/kaffeboenner/","go":"/go/freehand-espresso/","butik":"Freehand Coffee Club","hvorfor":"Ristet til espresso, så den ikke bliver sur."}}};
+  var U = DATA.udstyr;
+  var form = document.getElementById('bgv-finder');
+  var ud = document.getElementById('bgv-finder-resultat');
+  if (!form || !ud) { return; }
+  function anbefal(s) {
+    var hoved = [], ekstra = [];
+    if (s.drik === 'sort') {
+      if (s.kopper === 'mange' || (s.kopper === 'mellem' && s.tid === 'kort')) {
+        hoved.push('filterkaffemaskine');
+      } else if (s.tid === 'hygge') {
+        hoved.push('pour-over');
+        ekstra.push('elkedel');
+      } else {
+        hoved.push(s.kopper === 'faa' ? 'aeropress' : 'stempelkande');
+      }
+      ekstra.push(s.budget === 'lav' ? 'manuel-kaffekvaern' : 'kaffekvaern');
+      if (s.tid === 'hygge' || s.budget !== 'lav') { ekstra.push('kaffevaegt'); }
+      ekstra.push('kaffeboenner');
+    } else if (s.drik === 'maelk') {
+      if (s.budget === 'lav') {
+        hoved.push('mokkakande');
+        ekstra.push('maelkeskummer', 'manuel-kaffekvaern');
+      } else if (s.tid === 'kort' || s.budget === 'mellem') {
+        hoved.push('kaffemaskine-med-kvaern');
+      } else {
+        hoved.push('espressomaskine', 'espressokvaern');
+        ekstra.push('kaffevaegt');
+      }
+      ekstra.push('espressoboenner');
+    } else {
+      if (s.budget === 'lav') {
+        hoved.push('aeropress');
+        ekstra.push('maelkeskummer', 'manuel-kaffekvaern');
+      } else if (s.budget === 'hoej' && s.tid === 'hygge') {
+        hoved.push('espressomaskine', 'espressokvaern');
+        ekstra.push('pour-over');
+      } else {
+        hoved.push('kaffemaskine-med-kvaern');
+        if (s.kopper !== 'faa') { ekstra.push('filterkaffemaskine'); }
+      }
+      ekstra.push('kaffeboenner');
+    }
+    return { hoved: hoved, ekstra: ekstra };
+  }
+  function esc(t) {
+    return String(t).replace(/[&\x3c>"]/g, function (c) {
+      return { '&': '&amp;', '\x3c': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function kort(id, overskrift) {
+    var p = U[id];
+    if (!p) { return ''; }
+    return '\x3cdiv class="bgv-kort">\x3ch3>' + esc(overskrift ? overskrift + ': ' + p.navn : p.navn) + '\x3c/h3>' +
+      '\x3cp>' + esc(p.hvorfor) + '\x3c/p>\x3cdiv class="bgv-links">' +
+      '\x3ca href="' + esc(p.guide) + '">Læs vores guide\x3c/a>' +
+      '\x3ca class="bg-cta" href="' + esc(p.go) + '" rel="sponsored nofollow" target="_blank">Se udvalget hos ' + esc(p.butik) + ' (Reklamelink) &rarr;\x3c/a>' +
+      '\x3c/div>\x3c/div>';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = {}, mangler = [];
+    ['drik', 'kopper', 'tid', 'budget'].forEach(function (n, i) {
+      var v = form.querySelector('input[name="' + n + '"]:checked');
+      if (v) { s[n] = v.value; } else { mangler.push(i + 1); }
+    });
+    if (mangler.length) {
+      ud.innerHTML = '\x3cp class="bgv-fejl">Svar også på spørgsmål ' + mangler.join(', ') + '.\x3c/p>';
+      return;
+    }
+    var r = anbefal(s);
+    var html = '\x3ch2>Vores forslag til dig\x3c/h2>';
+    r.hoved.forEach(function (id) { html += kort(id, 'Start her'); });
+    if (r.ekstra.length) {
+      html += '\x3ch3>Det giver også en bedre kop\x3c/h3>';
+      r.ekstra.forEach(function (id) { html += kort(id); });
+    }
+    html += '\x3cp class="bgv-lille">Vil du regne på, hvad det koster pr. kop? Prøv \x3ca href="/kaffe-beregner/">kaffe-økonomiberegneren\x3c/a>.\x3c/p>';
+    ud.innerHTML = html;
+    ud.setAttribute('tabindex', '-1');
+    ud.focus({ preventScroll: true });
+    ud.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  window.BGV_FINDER = { anbefal: anbefal };
+})();
+</script>
+<!-- /wp:html -->
