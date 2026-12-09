@@ -73,7 +73,7 @@ Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Con
 
 ### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
-Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden, men repoets [`assets/ads.txt`](../assets/ads.txt) mangler det stadig. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
+Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden, og repoets [`assets/ads.txt`](../assets/ads.txt) er rettet til samme id. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](../drafts/nye-sider/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](../drafts/nye-sider/affiliate-netvaerk.html), [`adsense-forbindelse`](../drafts/nye-sider/adsense-forbindelse.html).
 
 ## Kontrolstatus (opdateret 9. december 2026)
 
@@ -94,7 +94,7 @@ Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden
 | Illustrationer på alle sider | ✓ 69 figurer (`assets/img/<slug>.svg`, én pr. artikel), markup i alle 69 kladder, alle 66 sider har præcis én figur med dansk alt-tekst |
 | XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 66 sider plus forside, `lastmod` 2026-12-08 |
 | XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
-| `ads.txt` | ✓ live 9/12: svarer 200 med ejerens publisher-id; repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX` |
+| `ads.txt` | ✓ live 9/12: svarer 200 med ejerens publisher-id; repoets `assets/ads.txt` er rettet til samme id |
 | 301 fra `/om-kaffeguiden/` | ✓ live: `HTTP/2 301` → `https://brygguiden.dk/om-brygguiden/`, verificeret med curl |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
 
@@ -105,7 +105,7 @@ Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden
 - **Live på brygguiden.dk:** 51 af de 66 sider svarer 200. 15 svarer 404, fordi Autopilot stadig har dem planlagt: `americano-vs-filterkaffe`, `arabica-vs-robusta`, `cupping-derhjemme`, `dansk-kaffekultur`, `espresso-forhold-og-dosis`, `kaffegrums-i-haven`, `kaffens-vej-fra-boenne-til-kop`, `koffeinfri-kaffe`, `pre-infusion-og-blooming`, `ristretto-espresso-lungo`, `single-origin-vs-blend`, `smagshjulet-for-kaffe`, `supermarkedskaffe-vs-friskristet`, `tamping-og-distribution`, `vasket-vs-naturlig-kaffe`.
 - **Canonical:** de 15 sider peger på deres egen brygguiden.dk-URL, som endnu ikke findes. Fejlen forsvinder, når siderne publiceres i WordPress; det kræver ejerens godkendelse.
 - **Stubbe:** `kaffens-formaling` (510 ord), `hvorfor-smager-kaffe-sur-eller-bitter` (302) og `afkalkning-af-kaffemaskine` (279) svarer 404 både på brygguiden.dk og på GitHub Pages. De står i [`drafts/UNPUBLISHED.md`](../drafts/UNPUBLISHED.md), og bygget stopper, hvis en kladde under 800 ord ikke er dokumenteret der.
-- **`ads.txt`:** det levende site svarer 200 med ejerens publisher-id. Repoet og GitHub Pages har stadig pladsholderen.
+- **`ads.txt`:** det levende site og repoets `assets/ads.txt` har begge ejerens publisher-id (rettet 9. december 2026).
 - **301:** `/om-kaffeguiden/` svarer `301` til `/om-brygguiden/` (verificeret med curl 9. december 2026).
 
 ### Sitemap: årsag og rettelse (8. december 2026)
@@ -169,11 +169,7 @@ gemmes.
 forsiden plus alle 66 sider med `lastmod` 2026-12-08. WordPress-sitemappen blev rettet
 samme dag og viser nu alle 74 offentlige URL'er; se »Sitemap: årsag og rettelse« ovenfor.
 
-**ads.txt.** Det levende site svarer 200 på https://brygguiden.dk/ads.txt med ejerens publisher-id (målt 9. december 2026). Repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX`, og bygget kopierer den uændret til `site/ads.txt`; derfor viser GitHub Pages stadig pladsholderen. Ret repoets fil, så de to kopier stemmer:
-
-```
-google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
-```
+**ads.txt.** Det levende site svarer 200 på https://brygguiden.dk/ads.txt med ejerens publisher-id (målt 9. december 2026). Repoets `assets/ads.txt` er rettet til samme id samme dag, så bygget kopierer det rigtige id til `site/ads.txt`, og GitHub Pages viser det samme som det levende site.
 
 **301 fra `/om-kaffeguiden/`.** Det statiske site kan ikke udstede en rigtig 301, så
 `render.py` skriver en omdirigeringsside på `/om-kaffeguiden/` med `noindex` og
