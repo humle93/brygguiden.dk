@@ -53,16 +53,16 @@
   var RIST = { lys: 'Lys', mellem: 'Mellem', moerk: 'Mørk' };
 
   function esc(t) {
-    return String(t).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    return String(t).replace(/[&\x3c>"]/g, function (c) {
+      return { '&': '&amp;', '\x3c': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
 
   function filtrer(liste, f) {
     return liste.filter(function (a) {
-      if (f.ristning && a.ristning.indexOf(f.ristning) < 0) { return false; }
-      if (f.interval && a.interval_uger.indexOf(f.interval) < 0) { return false; }
-      if (f.form && a.form.indexOf(f.form) < 0) { return false; }
+      if (f.ristning && a.ristning.indexOf(f.ristning) === -1) { return false; }
+      if (f.interval && a.interval_uger.indexOf(f.interval) === -1) { return false; }
+      if (f.form && a.form.indexOf(f.form) === -1) { return false; }
       if (f.maks && a.pris_pr_kg_fra !== null && a.pris_pr_kg_fra > f.maks) { return false; }
       return true;
     }).sort(function (a, b) {

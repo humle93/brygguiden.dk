@@ -59,8 +59,9 @@ def check(slug: str, html: str, data: dict) -> list[str]:
     if re.search(r"\[\[|\{\{", html):
         problems.append(f"{slug}: pladsholder ([[ eller {{) i output")
     for script in re.findall(r"<script>(.*?)</script>", html, flags=re.S):
-        if re.search(r"<[a-zA-Z/]", script):
-            problems.append(f"{slug}: HTML-tag i <script> (skal være \\x3c)")
+        if "<" in script:
+            # wptexturize ødelægger && efter et < i scripts; brug > eller \x3c.
+            problems.append(f"{slug}: < i <script> (brug > eller \\x3c)")
     if "<h1" in html:
         problems.append(f"{slug}: H1 hører til WordPress-titlen, ikke indholdet")
     for href in re.findall(r'href="(/[^"]*)"', html):

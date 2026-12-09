@@ -103,8 +103,8 @@
   }
 
   function esc(t) {
-    return String(t).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    return String(t).replace(/[&\x3c>"]/g, function (c) {
+      return { '&': '&amp;', '\x3c': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
 

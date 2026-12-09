@@ -110,7 +110,7 @@
     felter.forEach(function (k) {
       var f = form.elements[k];
       var tal = parseFloat(String(f.value).replace(',', '.'));
-      if (!isFinite(tal) || tal < 0) { fejl.push(f.parentNode.firstChild.textContent.trim()); }
+      if (!isFinite(tal) || 0 > tal) { fejl.push(f.parentNode.firstChild.textContent.trim()); }
       v[k] = tal;
     });
     if (fejl.length) {
