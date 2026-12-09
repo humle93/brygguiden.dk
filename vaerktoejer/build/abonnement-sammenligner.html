@@ -1,0 +1,139 @@
+<!-- wp:html -->
+<style>.bgv { background: var(--kg-flade-let, #FAF6F0); border: 1px solid var(--kg-flade, #F3ECE2); border-radius: 12px; padding: 1.25rem 1.35rem; margin: 1.75rem 0; }
+.bgv fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
+.bgv legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+.bgv .bgv-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bgv .bgv-valg label { display: inline-flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid #E2D6C6; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 44px; }
+.bgv .bgv-valg input { accent-color: var(--kg-accent, #8B5A2B); }
+.bgv .bgv-valg label:has(input:checked) { border-color: var(--kg-accent, #8B5A2B); background: #F6EDE2; }
+.bgv .bgv-felter { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem 1.1rem; }
+.bgv .bgv-felter label { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; }
+.bgv input[type=number], .bgv select { min-height: 44px; padding: .45rem .6rem; border: 1px solid #D8CAB8; border-radius: 8px; background: #fff; font-size: 1rem; width: 100%; box-sizing: border-box; }
+.bgv button { min-height: 44px; padding: .6rem 1.2rem; border: 0; border-radius: 8px; background: var(--kg-accent, #8B5A2B); color: #fff; font-weight: 700; cursor: pointer; font-size: 1rem; }
+.bgv button:focus-visible, .bgv input:focus-visible, .bgv select:focus-visible { outline: 3px solid #C9A27A; outline-offset: 2px; }
+.bgv-resultat { margin-top: 1.25rem; }
+.bgv-resultat:empty { display: none; }
+.bgv-kort { background: #fff; border: 1px solid #E2D6C6; border-left: 4px solid var(--kg-accent, #8B5A2B); border-radius: 10px; padding: 1rem 1.1rem; margin: 0 0 .9rem; }
+.bgv-kort h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.bgv-kort p { margin: 0 0 .5rem; }
+.bgv-kort .bgv-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.bgv-fejl { color: #9B2C2C; font-weight: 600; }
+.bgv-tabel { width: 100%; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.bgv-tabel th, .bgv-tabel td { border-bottom: 1px solid #EDE3D6; padding: .55rem .5rem; text-align: left; vertical-align: top; }
+.bgv-tabel td.tal, .bgv-tabel th.tal { text-align: right; white-space: nowrap; }
+.bgv-rul { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bgv-lille { font-size: .85rem; color: var(--kg-tekst-3, #6B5F53); }
+@media (max-width: 600px) {
+  .bgv-tabel.bgv-stak thead { position: absolute; left: -9999px; }
+  .bgv-tabel.bgv-stak tr { display: block; border: 1px solid #E2D6C6; border-radius: 10px; margin: 0 0 .8rem; padding: .4rem .6rem; }
+  .bgv-tabel.bgv-stak th, .bgv-tabel.bgv-stak td { display: block; border: 0; padding: .25rem 0; text-align: left; white-space: normal; }
+  .bgv-tabel.bgv-stak th[scope=row] { font-size: 1.05rem; }
+  .bgv-tabel.bgv-stak td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
+}</style>
+<div class="bg-brew-box">
+<p><strong>Kort fortalt:</strong> Filtrér danske og nordiske kaffeabonnementer efter ristningsgrad, pris pr. kg og leveringsinterval. Vi viser pris pr. kg, så du sammenligner æbler med æbler.</p>
+</div>
+<p>Siden indeholder affiliate-links. Links mærket »Reklamelink« giver os en lille provision, hvis du køber, og det koster ikke dig noget. Abonnementer uden aftale med os er med på lige fod. Læs mere på <a href="/affiliate/">siden om, hvordan vi tjener penge</a>.</p>
+<form class="bgv" id="bgv-abo" novalidate>
+<div class="bgv-felter">
+<label>Ristningsgrad
+<select name="ristning">
+<option value="">Alle</option>
+<option value="lys">Lys</option>
+<option value="mellem">Mellem</option>
+<option value="moerk">Mørk</option>
+</select></label>
+<label>Højst pris pr. kg (kr.)
+<input type="number" name="maks" min="0" step="10" placeholder="Ingen grænse" inputmode="numeric"></label>
+<label>Leveringsinterval
+<select name="interval">
+<option value="">Alle</option>
+<option value="2">Hver 2. uge</option>
+<option value="4">Hver 4. uge</option>
+<option value="8">Hver 8. uge</option>
+</select></label>
+<label>Form
+<select name="form">
+<option value="">Alle</option>
+<option value="hele boenner">Hele bønner</option>
+<option value="formalet">Formalet</option>
+</select></label>
+</div>
+<div class="bgv-resultat" id="bgv-abo-resultat" aria-live="polite"></div>
+</form>
+<h2>Sådan sammenligner vi</h2>
+<p>Pris pr. kg er abonnementsprisen omregnet til et kilo, før fragt. Har en udbyder flere kaffer, viser vi spændet fra den billigste til den dyreste. Står der »ikke oplyst«, viste udbyderen ikke prisen offentligt, da vi tjekkede. Så må du se prisen hos udbyderen selv. Abonnementer uden oplyst pris vises altid, også når du sætter en maksimal pris.</p>
+<p>Datoen under tabellen viser, hvornår vi sidst tjekkede udbydernes egne sider. Priser og vilkår ændrer sig, så tjek altid hos udbyderen, før du tilmelder dig. Vores tjekliste til at vælge abonnement står i guiden <a href="/kaffeabonnement/">kaffeabonnement: sådan vælger du</a>, og <a href="/kaffeboenner-opbevaring/">opbevaring af kaffebønner</a> hjælper dig med at vælge et interval, der passer til dit forbrug.</p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Hvorfor er Freehand øverst?</h3>
+<p>Listen sorteres efter laveste pris pr. kg. Abonnementer uden oplyst pris står nederst. Vi har en affiliate-aftale med Freehand Coffee Club, men det påvirker ikke sorteringen.</p>
+<h3>Mangler der et abonnement?</h3>
+<p>Skriv til os via <a href="/kontakt/">kontaktsiden</a>, så tjekker vi det og tager det med.</p>
+<script>
+(function () {
+  var DATA = {"abonnementer":[{"id":"freehand","navn":"Freehand Coffee Club","url":"/go/freehand-abonnement/","affiliate":true,"kilde":"https://freehandcoffeeclub.dk/pages/kaffeabonnement","kontrolleret":"2026-12-09","posestoerrelse_g":1000,"pris_pr_kg_fra":194,"pris_pr_kg_til":250,"ristning":["mellem","moerk"],"form":["hele boenner","formalet"],"brug":["filter","espresso"],"interval_uger":[4,8],"interval_tekst":"Efter forbrug: ca. hver måned eller hver anden måned","binding":"Ingen binding; kan pauses, springes over og opsiges","fragt":"Gratis over 300 kr., ellers 39 kr.","kan_vaelge_kaffe":true},{"id":"coffee-collective","navn":"Coffee Collective","url":"https://coffeecollective.dk/subscription/","affiliate":false,"kilde":"https://coffeecollective.dk/subscription/","kontrolleret":"2026-12-09","posestoerrelse_g":250,"pris_pr_kg_fra":null,"pris_pr_kg_til":null,"ristning":["lys"],"form":["hele boenner"],"brug":["filter","espresso"],"interval_uger":[2,4],"interval_tekst":"Hver 2. eller 4. uge, 2–4 poser à 250 g","binding":"Kan pauses og opsiges når som helst","fragt":"Gratis","kan_vaelge_kaffe":false},{"id":"la-cabra","navn":"La Cabra Rituals","url":"https://lacabra.com/products/rituals-subscription","affiliate":false,"kilde":"https://lacabra.com/products/rituals-subscription","kontrolleret":"2026-12-09","posestoerrelse_g":250,"pris_pr_kg_fra":649,"pris_pr_kg_til":658,"ristning":["lys"],"form":["hele boenner"],"brug":["filter","espresso"],"interval_uger":[4],"interval_tekst":"Hver 4. uge, 2 eller 4 poser à 250 g (329 / 649 kr.)","binding":"Kan pauses, springes over og opsiges når som helst","fragt":"Fri fragt til over 40 lande (Danmark ikke nævnt)","kan_vaelge_kaffe":false}]};
+  var ABO = DATA.abonnementer;
+  var form = document.getElementById('bgv-abo');
+  var ud = document.getElementById('bgv-abo-resultat');
+  if (!form || !ud) { return; }
+  var RIST = { lys: 'Lys', mellem: 'Mellem', moerk: 'Mørk' };
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function filtrer(liste, f) {
+    return liste.filter(function (a) {
+      if (f.ristning && a.ristning.indexOf(f.ristning) < 0) { return false; }
+      if (f.interval && a.interval_uger.indexOf(f.interval) < 0) { return false; }
+      if (f.form && a.form.indexOf(f.form) < 0) { return false; }
+      if (f.maks && a.pris_pr_kg_fra !== null && a.pris_pr_kg_fra > f.maks) { return false; }
+      return true;
+    }).sort(function (a, b) {
+      var pa = a.pris_pr_kg_fra === null ? Infinity : a.pris_pr_kg_fra;
+      var pb = b.pris_pr_kg_fra === null ? Infinity : b.pris_pr_kg_fra;
+      return pa - pb;
+    });
+  }
+  function pris(a) {
+    if (a.pris_pr_kg_fra === null) { return 'ikke oplyst'; }
+    if (a.pris_pr_kg_fra === a.pris_pr_kg_til) { return a.pris_pr_kg_fra + ' kr.'; }
+    return a.pris_pr_kg_fra + '–' + a.pris_pr_kg_til + ' kr.';
+  }
+  function vis() {
+    var maks = parseFloat(form.elements.maks.value);
+    var f = {
+      ristning: form.elements.ristning.value,
+      interval: form.elements.interval.value ? parseInt(form.elements.interval.value, 10) : 0,
+      form: form.elements.form.value,
+      maks: isFinite(maks) && maks > 0 ? maks : 0
+    };
+    var liste = filtrer(ABO, f);
+    if (!liste.length) {
+      ud.innerHTML = '<p class="bgv-fejl">Ingen abonnementer passer til dine valg. Prøv at fjerne et filter.</p>';
+      return;
+    }
+    var raekker = liste.map(function (a) {
+      var link = a.affiliate
+        ? '<a class="bg-cta" href="' + esc(a.url) + '" rel="sponsored nofollow" target="_blank">Se abonnement (Reklamelink)</a>'
+        : '<a href="' + esc(a.url) + '" rel="nofollow noopener" target="_blank">Se abonnement</a>';
+      return '<tr><th scope="row">' + esc(a.navn) + '</th>' +
+        '<td class="tal" data-label="Pris pr. kg">' + pris(a) + '</td>' +
+        '<td data-label="Ristning">' + a.ristning.map(function (r) { return RIST[r]; }).join(', ') + '</td>' +
+        '<td data-label="Levering">' + esc(a.interval_tekst) + '</td>' +
+        '<td data-label="Binding">' + esc(a.binding) + '</td>' +
+        '<td data-label="Fragt">' + esc(a.fragt) + '</td>' +
+        '<td>' + link + '</td></tr>';
+    }).join('');
+    var dato = liste.map(function (a) { return a.kontrolleret; }).sort()[0];
+    ud.innerHTML = '<div class="bgv-rul"><table class="bgv-tabel bgv-stak"><thead><tr><th>Abonnement</th><th class="tal">Pris pr. kg</th><th>Ristning</th><th>Levering</th><th>Binding</th><th>Fragt</th><th></th></tr></thead><tbody>' + raekker + '</tbody></table></div>' +
+      '<p class="bgv-lille">' + liste.length + ' af ' + ABO.length + ' abonnementer. Priser og vilkår tjekket hos udbyderne ' + dato.split('-').reverse().join('.') + '.</p>';
+  }
+  form.addEventListener('change', vis);
+  form.addEventListener('input', vis);
+  form.addEventListener('submit', function (e) { e.preventDefault(); vis(); });
+  vis();
+  window.BGV_ABO = { filtrer: filtrer };
+})();
+</script>
+<!-- /wp:html -->
