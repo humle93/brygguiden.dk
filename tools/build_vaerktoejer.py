@@ -38,6 +38,15 @@ def build(slug: str, data: dict, css: str) -> str:
     # WordPress' wpautop laver <p> og <br> af tomme linjer og linjeskift i
     # <script> og <style>; derfor fjernes tomme linjer i hele dokumentet.
     html = re.sub(r"<!-- slug:.*?-->\n", "", html)
+    # WordPress-filtre (bl.a. linkbehandling) skriver <a>-tags om, også inde i
+    # <script>. Tags i JavaScript-strenge skrives derfor som \x3c, som
+    # browseren læser som < men filtrene ikke genkender som HTML.
+    html = re.sub(
+        r"<script>(.*?)</script>",
+        lambda m: "<script>" + re.sub(r"<(/?[a-zA-Z])", r"\\x3c\1", m.group(1)) + "</script>",
+        html,
+        flags=re.S,
+    )
     body = "\n".join(line for line in html.splitlines() if line.strip())
     # Én Custom HTML-blok: blokindhold køres ikke gennem wpautop.
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->\n"
@@ -49,6 +58,9 @@ def check(slug: str, html: str, data: dict) -> list[str]:
         problems.append(f"{slug}: markør ikke erstattet")
     if re.search(r"\[\[|\{\{", html):
         problems.append(f"{slug}: pladsholder ([[ eller {{) i output")
+    for script in re.findall(r"<script>(.*?)</script>", html, flags=re.S):
+        if re.search(r"<[a-zA-Z/]", script):
+            problems.append(f"{slug}: HTML-tag i <script> (skal være \\x3c)")
     if "<h1" in html:
         problems.append(f"{slug}: H1 hører til WordPress-titlen, ikke indholdet")
     for href in re.findall(r'href="(/[^"]*)"', html):

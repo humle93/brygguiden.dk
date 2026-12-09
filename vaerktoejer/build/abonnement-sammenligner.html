@@ -110,24 +110,24 @@
     };
     var liste = filtrer(ABO, f);
     if (!liste.length) {
-      ud.innerHTML = '<p class="bgv-fejl">Ingen abonnementer passer til dine valg. Prøv at fjerne et filter.</p>';
+      ud.innerHTML = '\x3cp class="bgv-fejl">Ingen abonnementer passer til dine valg. Prøv at fjerne et filter.\x3c/p>';
       return;
     }
     var raekker = liste.map(function (a) {
       var link = a.affiliate
-        ? '<a class="bg-cta" href="' + esc(a.url) + '" rel="sponsored nofollow" target="_blank">Se abonnement (Reklamelink)</a>'
-        : '<a href="' + esc(a.url) + '" rel="nofollow noopener" target="_blank">Se abonnement</a>';
-      return '<tr><th scope="row">' + esc(a.navn) + '</th>' +
-        '<td class="tal" data-label="Pris pr. kg">' + pris(a) + '</td>' +
-        '<td data-label="Ristning">' + a.ristning.map(function (r) { return RIST[r]; }).join(', ') + '</td>' +
-        '<td data-label="Levering">' + esc(a.interval_tekst) + '</td>' +
-        '<td data-label="Binding">' + esc(a.binding) + '</td>' +
-        '<td data-label="Fragt">' + esc(a.fragt) + '</td>' +
-        '<td>' + link + '</td></tr>';
+        ? '\x3ca class="bg-cta" href="' + esc(a.url) + '" rel="sponsored nofollow" target="_blank">Se abonnement (Reklamelink)\x3c/a>'
+        : '\x3ca href="' + esc(a.url) + '" rel="nofollow noopener" target="_blank">Se abonnement\x3c/a>';
+      return '\x3ctr>\x3cth scope="row">' + esc(a.navn) + '\x3c/th>' +
+        '\x3ctd class="tal" data-label="Pris pr. kg">' + pris(a) + '\x3c/td>' +
+        '\x3ctd data-label="Ristning">' + a.ristning.map(function (r) { return RIST[r]; }).join(', ') + '\x3c/td>' +
+        '\x3ctd data-label="Levering">' + esc(a.interval_tekst) + '\x3c/td>' +
+        '\x3ctd data-label="Binding">' + esc(a.binding) + '\x3c/td>' +
+        '\x3ctd data-label="Fragt">' + esc(a.fragt) + '\x3c/td>' +
+        '\x3ctd>' + link + '\x3c/td>\x3c/tr>';
     }).join('');
     var dato = liste.map(function (a) { return a.kontrolleret; }).sort()[0];
-    ud.innerHTML = '<div class="bgv-rul"><table class="bgv-tabel bgv-stak"><thead><tr><th>Abonnement</th><th class="tal">Pris pr. kg</th><th>Ristning</th><th>Levering</th><th>Binding</th><th>Fragt</th><th></th></tr></thead><tbody>' + raekker + '</tbody></table></div>' +
-      '<p class="bgv-lille">' + liste.length + ' af ' + ABO.length + ' abonnementer. Priser og vilkår tjekket hos udbyderne ' + dato.split('-').reverse().join('.') + '.</p>';
+    ud.innerHTML = '\x3cdiv class="bgv-rul">\x3ctable class="bgv-tabel bgv-stak">\x3cthead>\x3ctr>\x3cth>Abonnement\x3c/th>\x3cth class="tal">Pris pr. kg\x3c/th>\x3cth>Ristning\x3c/th>\x3cth>Levering\x3c/th>\x3cth>Binding\x3c/th>\x3cth>Fragt\x3c/th>\x3cth>\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>' + raekker + '\x3c/tbody>\x3c/table>\x3c/div>' +
+      '\x3cp class="bgv-lille">' + liste.length + ' af ' + ABO.length + ' abonnementer. Priser og vilkår tjekket hos udbyderne ' + dato.split('-').reverse().join('.') + '.\x3c/p>';
   }
   form.addEventListener('change', vis);
   form.addEventListener('input', vis);
