@@ -1,6 +1,6 @@
 # Forslag: kortere titler og metabeskrivelser (9. december 2026)
 
-Intet er ændret live endnu. Når Henning siger ja, lægges de nye værdier ind som Rank Math-titel og -beskrivelse via Novamira, én side ad gangen, og hver ændring kan fortrydes.
+**Udført live 9. december 2026 kl. 05.40** efter Hennings ja (»Ja, det hele«): 66 titler og 35 beskrivelser lagt ind som Rank Math-værdier, skilletegnet ændret fra »-« til »|«, og de 7 interne sider sat til noindex (de er nu ude af page-sitemap.xml). De gamle værdier ligger i WP-optionen `brygguiden_seo_backup_20261209` og kan lægges tilbage.
 
 ## Kort fortalt
 
@@ -180,7 +180,7 @@ Tegnantal står i parentes. »—« betyder, at feltet allerede er kort nok og i
 ### 509 · /privatliv-og-cookies/ (live)
 
 - Titel nu (72): Privatliv og cookies: hvad vi gemmer, og hvad du kan afvise - Brygguiden
-- **Titel ny (47): Privatliv og cookies på Brygguiden | Brygguiden**
+- **Titel ny (49): Privatliv og cookies: hvad vi gemmer | Brygguiden**
 - Beskrivelse: —
 
 ### 508 · /partner-ads-og-affiliate/ (live)
@@ -228,7 +228,7 @@ Tegnantal står i parentes. »—« betyder, at feltet allerede er kort nok og i
 ### 499 · /billedguide-ai/ (live)
 
 - Titel nu (70): Billedguide: sådan bruger vi illustrationer på Brygguiden - Brygguiden
-- **Titel ny (54): Billedguide: illustrationer på Brygguiden | Brygguiden**
+- **Titel ny (56): Billedguide: sådan bruger vi illustrationer | Brygguiden**
 - Beskrivelse: —
 
 ### 498 · /affiliate-og-reklame/ (live)
