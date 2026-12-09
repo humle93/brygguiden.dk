@@ -21,15 +21,23 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "vaerktoejer"
 OUT = SRC / "build"
 SLUGS = ("udstyrs-finder", "kaffe-beregner", "abonnement-sammenligner")
+# Hver side får kun den del af products.json, den bruger.
+DATA_KEYS = {
+    "udstyrs-finder": ("udstyr",),
+    "kaffe-beregner": ("beregner_standard",),
+    "abonnement-sammenligner": ("abonnementer",),
+}
 
 
 def build(slug: str, data: dict, css: str) -> str:
     html = (SRC / f"{slug}.html").read_text(encoding="utf-8")
     # Kun </ skal undslippes, så JSON ikke kan lukke <script>-tagget.
+    data = {k: data[k] for k in DATA_KEYS[slug]}
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*BGV_CSS*/", css).replace("/*BGV_DATA*/", js)
     # WordPress' wpautop laver <p> og <br> af tomme linjer og linjeskift i
     # <script> og <style>; derfor fjernes tomme linjer i hele dokumentet.
+    html = re.sub(r"<!-- slug:.*?-->\n", "", html)
     body = "\n".join(line for line in html.splitlines() if line.strip())
     # Én Custom HTML-blok: blokindhold køres ikke gennem wpautop.
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->\n"
