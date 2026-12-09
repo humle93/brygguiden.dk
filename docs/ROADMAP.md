@@ -1,6 +1,6 @@
 # Roadmap — brygguiden.dk (Brygguiden)
 
-**Opdateret:** 8. december 2026 · **Status:** 29 af 39 punkter færdige (74 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 af 65 kladder findes nu i WordPress · **Næste:** ejerhandlingerne — OpenAI-nøgle i AI Engine (6.4 billeder), AdSense + `ads.txt` (5.1–5.2), samtykkebanner (4.2), app-kode til Command Center (3.3–3.5)
+**Opdateret:** 9. december 2026 · **Status:** 29 af 39 punkter færdige (74 %) · **Kladde-dækning:** 39 af 39 punkter har en side i [`drafts/`](../drafts/) (100 %) · **Udrullet:** 65 kladder lagt i WordPress (8. december 2026) · **Live:** 51 af 66 sider svarer 200 (9. december 2026), 15 afventer Autopilot · **Næste:** ejerhandlingerne — OpenAI-nøgle i AI Engine (6.4 billeder), AdSense + `ads.txt` (5.1–5.2), samtykkebanner (4.2), app-kode til Command Center (3.3–3.5)
 
 > **Planhierarki:** Den fælles forretnings- og leveranceplan for uge 1–12 ligger i [UNIFIED-90-DAY-EXECUTION-PLAN.md](UNIFIED-90-DAY-EXECUTION-PLAN.md). Dette dokument er den tekniske/operationelle checkliste på 39 punkter. De to planer skal holdes synkroniserede; status må kun ændres med dokumenteret bevis.
 
@@ -105,14 +105,16 @@ Alle 39 punkter har mindst én kladde i [`drafts/`](../drafts/). De 13 punkter, 
 
 | Kontrol | Resultat |
 | --- | --- |
-| Kladder i repoet | 65 (18 genudskrivninger, 47 nye sider) |
-| Kladder under 800 ord | 0 (mindste: 802) |
-| Kladder med FAQPage-schema | 65 af 65 |
+| Kladder i repoet | 69 (18 genudskrivninger, 47 nye sider, 1 fra 01-serien, 3 dokumenterede stubbe) |
+| Kladder under 800 ord | 3, alle dokumenteret i [`drafts/UNPUBLISHED.md`](../drafts/UNPUBLISHED.md) (279–510 ord) |
+| Sider i det statiske byg | 66 (907–1.311 ord) |
+| Kladder med FAQPage-schema | 69 af 69 |
 | Punkter med kladde-reference | 39 af 39 |
 | Kladde-dækning | 100 % |
 | Punkter uden side | 0 |
-| Kladder udrullet til WordPress | 65 af 65 (8. december 2026) |
-| Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 50 af 50 kontrolleret |
+| Kladder lagt i WordPress | 65 (8. december 2026) |
+| Sider der svarer 200 på brygguiden.dk | 51 af 66 (9. december 2026); 15 er planlagt af Autopilot |
+| Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 51 af 51 kontrolleret |
 
 ## Regler for indholdet
 
