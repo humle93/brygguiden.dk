@@ -36,6 +36,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIRS = (ROOT / "drafts" / "genudskrivning", ROOT / "drafts" / "nye-sider")
 
+sys.path.insert(0, str(ROOT / "tools"))
+from sitegen.pages import unpublished_slugs  # noqa: E402
+
 BASE = os.environ.get("WP_URL", "https://brygguiden.dk").rstrip("/")
 API = f"{BASE}/wp-json/wp/v2"
 USER = os.environ.get("WP_USER", "")
@@ -172,11 +175,27 @@ def main() -> int:
             "| Fil | Roadmap-punkt | Mål-slug | Ord | Under mål? |",
             "| --- | --- | --- | --- | --- |",
         ]
-        for draft in drafts:
-            flag = "ja" if draft["_words"] < args.min_words else "nej"
+        # Indekset skal dække alle kladder, også dem i drafts/roden og de
+        # dokumenterede stubbe — ellers kan en kladde mangle i dokumentationen,
+        # uden at nogen opdager det. Selve udrulningen rører kun DIRS.
+        index_drafts = list(drafts)
+        index_drafts.extend(parse_draft(p) for p in sorted((ROOT / "drafts").glob("0*.html")))
+        index_drafts.sort(key=lambda draft: draft["path"].as_posix())
+        for draft in index_drafts:
+            # Stubbe under mål publiceres ikke; de har deres egen liste med byggets
+            # ordtal, så de to tal ikke blandes sammen her.
+            if draft["slug"] in unpublished_slugs():
+                continue
+            words = word_count(draft["body"])
+            flag = "ja" if words < args.min_words else "nej"
             lines.append(
-                f"| `{draft['path'].relative_to(ROOT).as_posix()}` | {draft['roadmap'] or '—'} | `/{draft['slug']}/` | {draft['_words']} | {flag} |"
+                f"| `{draft['path'].relative_to(ROOT).as_posix()}` | {draft['roadmap'] or '—'} | `/{draft['slug']}/` | {words} | {flag} |"
             )
+        lines.append("")
+        lines.append(
+            "Kladder der bevidst ikke publiceres, står i "
+            "[`UNPUBLISHED.md`](UNPUBLISHED.md) med byggets ordtal."
+        )
         lines.append("")
         (ROOT / "drafts" / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
         print("Skrev drafts/INDEX.md")
