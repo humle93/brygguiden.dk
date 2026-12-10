@@ -1,0 +1,104 @@
+# Roadmap: Brygguiden (`brygguiden.dk`)
+
+## Oversigt
+
+Dette GSD-roadmap konsoliderer repoets tekniske checkliste (`docs/ROADMAP.md`: 26/39 = 67 %, med alle 39 checklisteelementer dækket af kladder i `drafts/` og interne vejledninger i `docs/drift/`), udrulningsplanen (`docs/DEPLOY-PLAN.md`) og 12-ugers forretningsplanen (`docs/UNIFIED-90-DAY-EXECUTION-PLAN.md`) i 5 eksekveringsfaser frem mod fuld AdSense-, affiliate- og Dag-90-evaluering. Det tekniske fundament (Fase 0–2 i `docs/ROADMAP.md`) er allerede færdigt i repoet; Fase 1 i GSD låser den verificerede baseline, mens Faser 2–5 lukker de 13 resterende ejer-, konto- og live-udrulningsafhængigheder (`◐`).
+
+## Milestones
+
+- 🚧 **v1.0 Brygguiden Leverance & Monetisering** - Phases 1–5 (in progress)
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3, 4, 5): Planlagt leverance- og verifikationsforløb fra baseline til Dag-90-beslutning
+- Decimal phases (2.1, 2.2): Eventuelle akutte indskud (markeres med INSERTED)
+
+- [x] **Phase 1: Kladde-, Schema- og Live-HTTP-Baseline** - Verificér alle 60 forbrugerkladder (0 stubbe), 60 byggede sider, FAQPage/Article JSON-LD, 13 tests, brand-/pladsholder-frihed og read-only live HTTP-baseline på brygguiden.dk.
+- [ ] **Phase 2: Command Center App-Kode & 29 Søgeord** - Forbind WordPress via applikationsadgangskode, importér de 29 søgeord, opsæt Indholdsmaskinen (kladde først), upload de 60 SVG-figurer til WP og løs W3TC objektcache.
+- [ ] **Phase 3: CMP/TCF v2.2 & Search Console** - Verificér TCF v2.2 samtykkebanner med tydelig »Afvis«, forbind Site Kit og Search Console med sitemap, udgiv resterende 15 kladder efter godkendelse og mål mobil CWV.
+- [ ] **Phase 4: AdSense & Danske Affiliate-Netværk** - Synkronisér `assets/ads.txt`, forbind AdSense i Command Center og aktivér godkendte Partner-Ads- og Adtraction-links via `/go/<navn>/`.
+- [ ] **Phase 5: AI-Illustrationer & Dag-90 Evaluering** - Tilføj AI-illustrationer mærket »Illustration (AI)«, færdiggør eller afklar interaktive værktøjer/CRO og gennemfør Dag-90 Go/No-Go-evaluering.
+
+## 🚧 v1.0 Brygguiden Leverance & Monetisering (In Progress)
+
+### Phase 1: Kladde-, Schema- og Live-HTTP-Baseline
+**Goal**: Verificere og dokumentere en fuldt testet baseline for alle 60 forbrugerkladder i `drafts/`, det statiske byg (60 sider, 0 stubbe, 60 SVG + 60 OG WebP), `FAQPage` JSON-LD, fravær af pladsholdere/brandregressioner og read-only HTTP-svar på `https://brygguiden.dk` uden live-mutationer.
+**Depends on**: Nothing (first phase)
+**Requirements**: [BASE-01, BASE-02, BASE-03, BASE-04]
+**Success Criteria** (what must be TRUE):
+  1. `python3 tools/build_site.py --check` bygger alle 60 sider (>= 800 ord) med 0 problemer, 60 SVG-figurer, 60 OG WebP-billeder, 8 omdirigeringer og 0 stubbe i `drafts/UNPUBLISHED.md`.
+  2. `python3 tools/verify.py` (7/7 kontroller inkl. `php -l` og 13/13 unit tests i `tools/tests/`) og `python3 tools/brygguiden_faq_schema.py --check` (60/60 gyldige FAQ-schemaer) består uden fejl.
+  3. Skanning af alle 60 forbrugerkladder i `drafts/` bekræfter 0 `Humle91`-forekomster, 0 aktive `[[FILL]]`/`{{...}}`-pladsholdere og 0 utilsigtede `Kaffeguiden`-brandregressioner, mens de 9 interne vejledninger ligger adskilt i `docs/drift/`.
+  4. Read-only `curl -sSI` mod `https://brygguiden.dk/`, `https://brygguiden.dk/sitemap_index.xml` og `https://brygguiden.dk/robots.txt` bekræfter `HTTP/2 200` uden ændringer på det levende site.
+**Plans**: 1 plan
+
+Plans:
+- [x] 01-01: Kør fuld kladde-, schema-, brand-, unit-test- og read-only live-HTTP-verifikation og dokumentér baseline
+
+### Phase 2: Command Center App-Kode & 29 Søgeord
+**Goal**: Etablere verificeret WordPress-forbindelse fra Command Center via applikationsadgangskode, importere de 29 prioriterede søgeord med første måling, aktivere kladde-først-flowet *Indholdsmaskinen*, uploade de 60 SVG-figurer til WP uploads og skifte W3TC objektcache (`docs/ROADMAP.md` 3.3–3.5, `docs/CACHING.md`).
+**Depends on**: Phase 1
+**Requirements**: [CMD-01, CMD-02, CMD-03, CMD-04]
+**Success Criteria** (what must be TRUE):
+  1. WordPress-applikationsadgangskode er forbundet under Moduler → Forbindelser i Command Center, og forbindelsestesten er grøn (`ROADMAP` 3.3).
+  2. De 29 søgeord fra `soegeord-i-command-center` er importeret med 1:1 URL-mapping uden kannibalisering, og første baseline-måling ligger i Command Center (`ROADMAP` 3.4).
+  3. *Indholdsmaskinen* er sat op med tvungen `draft`-status og har bestået én testkørsel uden publicering (`ROADMAP` 3.5).
+  4. W3TC `objectcache.engine` er skiftet fra `redis` til `file` efter ejerens godkendelse, og de 60 SVG-filer ligger i `/wp-content/uploads/brygguiden/img/` svarende til sti-omskrivningen i `tools/brygguiden_push.py`.
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: Opsæt WordPress-forbindelse, 29 søgeord og Indholdsmaskinen i Command Center samt cache- og figurupload
+
+### Phase 3: CMP/TCF v2.2 & Search Console
+**Goal**: Sikre GDPR-compliant Google CMP (TCF v2.2) med tydelig »Afvis«-funktion, bekræfte domænet i Google Search Console via Site Kit med indsendt `sitemap_index.xml`, publicere de resterende 15 Autopilot-kladder efter ejerens godkendelse og måle mobil Core Web Vitals (`docs/ROADMAP.md` 4.2–4.4).
+**Depends on**: Phase 2
+**Requirements**: [COMP-01, COMP-02, COMP-03]
+**Success Criteria** (what must be TRUE):
+  1. Google-certificeret CMP/TCF v2.2-banner vises i privat browser uden dobbeltbanner fra Complianz, og »Afvis« blokerer annoncer/sporing (`ROADMAP` 4.2).
+  2. Site Kit og Google Search Console er forbundet, og `sitemap_index.xml` viser status »Lykkedes« uden kritiske indekseringsfejl (`ROADMAP` 4.3).
+  3. Samtlige planlagte forbrugerkladder (inkl. de 15 planlagte Autopilot-sider) svarer `200` på `brygguiden.dk` efter ejerens godkendelse (op fra 51 målt 9. dec.), og mobil PageSpeed/CWV er grøn uden røde målinger (`ROADMAP` 4.4).
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: Verificér TCF v2.2 CMP, forbind Site Kit/GSC med sitemap, udgiv resterende 15 sider og mål CWV
+
+### Phase 4: AdSense & Danske Affiliate-Netværk
+**Goal**: Synkronisere `assets/ads.txt` i repoet med ejerens verificerede `pub-`-id på live-sitet, forbinde AdSense i Command Center og aktivere godkendte danske affiliate-programmer (Partner-Ads, Adtraction) som `/go/<navn>/` med korrekt reklamemarkering (`docs/ROADMAP.md` 5.1–5.5).
+**Depends on**: Phase 3
+**Requirements**: [MON-01, MON-02, MON-03, MON-04]
+**Success Criteria** (what must be TRUE):
+  1. `assets/ads.txt` i repoet matcher live `https://brygguiden.dk/ads.txt` med ejerens publisher-id, og Google AdSense viser godkendt/`Fundet` status (`ROADMAP` 5.1).
+  2. AdSense-integrationen i Command Center (Sites & AdSense) er aktiv (`ROADMAP` 5.2).
+  3. Mindst ét dansk kaffeaffiliate-program er godkendt hos Partner-Ads og ansøgninger hos Adtraction er aktive (`ROADMAP` 5.3, 5.4).
+  4. Prioriterede `/go/<navn>/`-links i ThirstyAffiliates omdirigerer korrekt med `rel="sponsored nofollow"`, synlig reklamemarkering og bekræftet testklik (`ROADMAP` 5.5).
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: Synkronisér ads.txt, aktivér AdSense-kobling og udrul verificerede Partner-Ads/Adtraction `/go/`-links
+
+### Phase 5: AI-Illustrationer & Dag-90 Evaluering
+**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle for fremhævede billeder til Pinterest), færdiggøre/afklare interaktive værktøjer samt CRO fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
+**Depends on**: Phase 4
+**Requirements**: [GROW-01, GROW-02, GROW-03]
+**Success Criteria** (what must be TRUE):
+  1. Billednøgle er aktiv på `brygguiden.dk`, og publicerede artikler har AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
+  2. De interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, abonnement-sammenligner) og evt. mail capture er enten testet live eller formelt scope-afklaret i projektbeslutning.
+  3. Dag-90 rapport med GSC-placeringer, affiliate-klik, konverteringsrate, kommission og RPM foreligger med en dokumenteret Go/No-Go-beslutning (`ROADMAP` 6.5).
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: Udrul AI-illustrationer, færdiggør CRO/værktøjer og gennemfør Dag-90 Go/No-Go-beslutning
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+
+| Phase | Plans Complete | Status | Completed |
+| --- | --- | --- | --- |
+| 1. Kladde-, Schema- og Live-HTTP-Baseline | 1/1 | Complete | 2026-12-10 |
+| 2. Command Center App-Kode & 29 Søgeord | 0/TBD | Not started | - |
+| 3. CMP/TCF v2.2 & Search Console | 0/TBD | Not started | - |
+| 4. AdSense & Danske Affiliate-Netværk | 0/TBD | Not started | - |
+| 5. AI-Illustrationer & Dag-90 Evaluering | 0/TBD | Not started | - |
