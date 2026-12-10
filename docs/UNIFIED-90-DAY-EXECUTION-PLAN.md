@@ -67,7 +67,7 @@ Status herunder skelner mellem repo-leverancer (kladder, statisk byg, tests) og 
 - Offentlige sidekontroller viste publicerede kommercielle guider og sammenligninger samt affiliate-oplysning på kontrollerede artikler.
 - Mindst to kontrollerede `/go/`-links viderestillede til KitchenOne med Partner-Ads-parametre. Det dokumenterer ikke alle top-15 links eller kommissionsregistrering.
 - De kontrollerede adresser `/udstyrs-finder/` og `/kaffe-beregner/` returnerede 404 ved kontrollen (og værktøjerne er endnu ikke udrullet til live WordPress pr. 10. december 2026).
-- `/ads.txt` returnerede 404 ved kontrollen 29. november (senere rettet live 9. december; repoets `assets/ads.txt` afventer fortsat synkronisering).
+- `/ads.txt` returnerede 404 ved kontrollen 29. november (senere rettet live 9. december til `pub-3051998776166018`; repoets `assets/ads.txt` er synkroniseret read-only 10. december 2026).
 - Kontakt-siden svarede, men footer/navigation skal kontrolleres særskilt for det krævede link.
 - Repositoryet indeholder plan, dokumentation og designmateriale; WordPress-kernen og live-indholdet ligger ikke i dette repository.
 

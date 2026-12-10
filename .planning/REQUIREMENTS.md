@@ -8,7 +8,7 @@
 ### Kladde-, Schema- og Live-HTTP-Baseline
 
 - [x] **BASE-01**: Statisk site-byg (`python3 tools/build_site.py --check`) består uden fejl med alle 63 sider over 800 ord, 0 stubbe i `drafts/UNPUBLISHED.md`, gyldige relative links, 63 SVG-figurer, 63 OG WebP-billeder og 8 omdirigeringer.
-- [x] **BASE-02**: Repoets verifikationssuite (`python3 tools/verify.py`, 7/7 inkl. `php -l`), bro-/byg-tests (29/29 i `tools/tests/`, målt 10/12) og FAQPage JSON-LD-kontrol (`python3 tools/brygguiden_faq_schema.py --check`, 63/63) passerer uden fejl.
+- [x] **BASE-02**: Repoets verifikationssuite (`python3 tools/verify.py`, 7/7 inkl. `php -l`), bro-/byg-tests (31/31 i `tools/tests/`, målt 10/12) og FAQPage JSON-LD-kontrol (`python3 tools/brygguiden_faq_schema.py --check`, 63/63) passerer uden fejl.
 - [x] **BASE-03**: Alle 63 forbrugerkladder i `drafts/` er skannet og fri for uafklarede `[[...]]`/`{{...}}`-pladsholdere, `Humle91`-forfatternavne og utilsigtede `Kaffeguiden`-brandregressioner (samt afstemt mod de 9 interne driftsvejledninger i `docs/drift/`).
 - [x] **BASE-04**: Read-only HTTP-baseline (`curl -sSI`) mod `https://brygguiden.dk/`, `https://brygguiden.dk/sitemap_index.xml` og `https://brygguiden.dk/robots.txt` returnerer `HTTP/2 200` uden live-mutationer.
 
@@ -27,7 +27,7 @@
 
 ### AdSense & Danske Affiliate-Netværk
 
-- [ ] **MON-01**: Repoets `assets/ads.txt` er synkroniseret med det verificerede publisher-id fra live `https://brygguiden.dk/ads.txt`, og AdSense-godkendelsesstatus er bekræftet (`docs/ROADMAP.md` 5.1).
+- [ ] **MON-01**: Repoets `assets/ads.txt` er synkroniseret med det verificerede publisher-id fra live `https://brygguiden.dk/ads.txt` (`pub-3051998776166018` udført 10/12), og AdSense-godkendelsesstatus (`Fundet`/Godkendt) er bekræftet af ejeren (`docs/ROADMAP.md` 5.1).
 - [ ] **MON-02**: AdSense er forbundet i Command Center under Sites & AdSense med aktiv status (`docs/ROADMAP.md` 5.2).
 - [ ] **MON-03**: Konti hos Partner-Ads og Adtraction (evt. Awin/Daisycon) er oprettet med dokumenterede programgodkendelser til danske kaffeforhandlere (`docs/ROADMAP.md` 5.3, 5.4).
 - [ ] **MON-04**: Godkendte affiliate-links er oprettet i ThirstyAffiliates som `/go/<navn>/` med `rel="sponsored nofollow"`, tydelig reklamemarkering øverst og verificeret kliksporing (`docs/ROADMAP.md` 5.5).

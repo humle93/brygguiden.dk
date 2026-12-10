@@ -75,7 +75,7 @@ Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Con
 
 ### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
-Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden, men repoets [`assets/ads.txt`](../assets/ads.txt) har stadig pladsholderen. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](drift/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](drift/affiliate-netvaerk.html), [`adsense-forbindelse`](drift/adsense-forbindelse.html).
+Indsend sitet til AdSense; både det levende site og repoets [`assets/ads.txt`](../assets/ads.txt) har nu den verificerede linje med publisher-id `pub-3051998776166018` (synkroniseret read-only 10. december 2026), mens status `Fundet`/Godkendt i Google AdSense stadig afventer ejerens bekræftelse. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](drift/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](drift/affiliate-netvaerk.html), [`adsense-forbindelse`](drift/adsense-forbindelse.html).
 
 ## Kontrolstatus (opdateret 10. december 2026)
 
@@ -89,7 +89,7 @@ Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden
 | Kladder lagt i WordPress | ✓ 65 (8. december 2026; de 3 interaktive værktøjer fra 10. dec. afventer fortsat udrulning) |
 | Sider der svarer 200 på brygguiden.dk | ✓ 51 af 66 (9. december 2026); 15 er planlagt af Autopilot og svarer 404 |
 | Offentlige kladder kontrolleret over HTTP | ✓ 51 af 51 svarer 200 med 800+ ord, FAQPage og kladdens indhold |
-| Statisk byg og verifikation | ✓ 63 sider, 0 problemer; `verify.py` 7 af 7 kontroller (inkl. 19 unit tests og `php -l`) |
+| Statisk byg og verifikation | ✓ 63 sider, 0 problemer; `verify.py` 7 af 7 kontroller (inkl. 31 unit tests og `php -l`) |
 | Publicerede sider under 800 ord | ✓ rettet: espressomaskine 667→826, kontakt 573→826, saadan-tester-vi 384→817 |
 | `[[…]]`/`{{…}}`-pladsholdere i live-indhold | ✓ ingen (og `[[BUTIK]]` fjernet fra child-tema) |
 | Gammelt brandnavn i synlig tekst | ✓ 0 forekomster (kun child-temaets mappenavn og gamle URL'er) |
@@ -99,18 +99,18 @@ Indsend sitet til AdSense; det levende site har allerede publisher-id'et i roden
 | Open Graph-billeder | ✓ `assets/brygguiden-og.webp` + pr-side `assets/og/<slug>.webp` (`1200×630`) |
 | XML-sitemap i repoet | ✓ `site/sitemap.xml` med alle 63 sider plus forside |
 | XML-sitemap på WordPress | ✓ rettet 8/12: 54 indlæg + 20 sider = 74 URL'er, alle offentlige med, `lastmod` 2026-12-08 |
-| `ads.txt` | ✓ live 9/12: svarer 200 med ejerens publisher-id; repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX` |
+| `ads.txt` | ✓ live 9/12 & repo synkroniseret 10/12 (`pub-3051998776166018`, 0 advarsler); AdSense UI-status `Fundet`/Godkendt afventer fortsat ejer |
 | 301 fra gamle slugs | ✓ live: `/om-kaffeguiden/` → `/om-brygguiden/`; `render.REDIRECTS` og `wp-plugin/brygguiden-redirects.php` dækker nu alle 8 gamle slugs + `/guides/<slug>/` |
 | Core Web Vitals | Ikke målt — delt PageSpeed-kvote opbrugt |
 
 ### Målt status 10. december 2026
 
 - **Repo:** 63 forbrugerkladder (0 stubbe, inkl. 3 interaktive værktøjer i `drafts/nye-sider/`) samt 9 interne driftsguides i `docs/drift/`. Alle 63 forbrugerkladder har FAQPage-schema, unik figur med `<title>` og unik alt-/billedtekst, samt trimmet meta description (<= 155 tegn).
-- **Statisk byg:** `python3 tools/build_site.py --check` skriver 63 sider med OG-billeder, `Article` + `BreadcrumbList` JSON-LD og melder 0 problemer. `python3 tools/verify.py` består 7 af 7 kontroller (inkl. 19 unit/integrationstests og `php -l`).
+- **Statisk byg:** `python3 tools/build_site.py --check` skriver 63 sider med OG-billeder, `Article` + `BreadcrumbList` JSON-LD og melder 0 problemer (inkl. 0 `ads.txt`-advarsler). `python3 tools/verify.py` består 7 af 7 kontroller (inkl. 31 unit/integrationstests og `php -l`).
 - **Live på brygguiden.dk:** 51 sider svarer 200 (målt 9. december 2026). 15 svarer 404, fordi Autopilot stadig har dem planlagt: `americano-vs-filterkaffe`, `arabica-vs-robusta`, `cupping-derhjemme`, `dansk-kaffekultur`, `espresso-forhold-og-dosis`, `kaffegrums-i-haven`, `kaffens-vej-fra-boenne-til-kop`, `koffeinfri-kaffe`, `pre-infusion-og-blooming`, `ristretto-espresso-lungo`, `single-origin-vs-blend`, `smagshjulet-for-kaffe`, `supermarkedskaffe-vs-friskristet`, `tamping-og-distribution`, `vasket-vs-naturlig-kaffe`. De 3 nye værktøjskladder (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) er endnu ikke pushet til WordPress.
 - **Canonical:** de 15 sider peger på deres egen brygguiden.dk-URL, som endnu ikke findes. Fejlen forsvinder, når siderne publiceres i WordPress; det kræver ejerens godkendelse.
 - **Tidligere stubbe (`02`–`04`):** `kaffens-formaling` (1.066 ord), `hvorfor-smager-kaffe-sur-eller-bitter` (1.042 ord) og `afkalkning-af-kaffemaskine` (1.032 ord) er nu fulde guides over 1.000 ord uden dummy AdSense-tags og indgår i det statiske byg (klar til udrulning til WordPress).
-- **`ads.txt`:** det levende site svarer 200 med ejerens publisher-id. Repoet og GitHub Pages har stadig pladsholderen.
+- **`ads.txt`:** både det levende site (`https://brygguiden.dk/ads.txt`) og repoets `assets/ads.txt` svarer med `google.com, pub-3051998776166018, DIRECT, f08c47fec0942fa0` (synkroniseret read-only 10. december 2026 og dækket af `tools/tests/test_ads_txt.py`).
 - **301:** `/om-kaffeguiden/` svarer `301` til `/om-brygguiden/` (verificeret med curl 9. december 2026).
 
 ### Sitemap: årsag og rettelse (8. december 2026)
@@ -170,10 +170,10 @@ som er den sti `site/` serverer. WordPress skal derfor have de 63 filer lagt i
 forsiden plus alle 63 sider med `lastmod` 2026-12-10. WordPress-sitemappen blev rettet
 8/12 og viser de offentlige URL'er; se »Sitemap: årsag og rettelse« ovenfor.
 
-**ads.txt.** Det levende site svarer 200 på https://brygguiden.dk/ads.txt med ejerens publisher-id (målt 9. december 2026). Repoets `assets/ads.txt` har stadig pladsholderen `pub-XXXXXXXXXXXXXXXX`, og bygget kopierer den uændret til `site/ads.txt`; derfor viser GitHub Pages stadig pladsholderen. Ret repoets fil, så de to kopier stemmer:
+**ads.txt.** Det levende site svarer 200 på https://brygguiden.dk/ads.txt med ejerens publisher-id (`pub-3051998776166018`), og repoets `assets/ads.txt` blev synkroniseret read-only den 10. december 2026 (dækket af `tools/tests/test_ads_txt.py`), så `site/ads.txt` og GitHub Pages matcher live-sitet uden pladsholdere:
 
 ```
-google.com, pub-<dit-id>, DIRECT, f08c47fec0942fa0
+google.com, pub-3051998776166018, DIRECT, f08c47fec0942fa0
 ```
 
 **301 fra gamle adresser.** Det statiske site kan ikke udstede en rigtig 301, så

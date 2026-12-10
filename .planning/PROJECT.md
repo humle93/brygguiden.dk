@@ -31,7 +31,7 @@ Troværdige, faktatjekkede danske kaffeguides uden opdigtede tests eller priser,
 
 - [ ] **CMD-01..04:** Forbindelse fra Command Center via WordPress-applikationsadgangskode, import af de 29 søgeord med første måling, opsætning af *Indholdsmaskinen* (kun kladder) samt skift af W3TC objektcache til `file` og upload af de 60 SVG-figurer til WordPress (`tools/brygguiden_push.py` omskriver allerede stierne) (Fase 2).
 - [ ] **COMP-01..03:** Verifikation af Google-certificeret TCF v2.2 samtykkebanner med tydelig »Afvis«, Site Kit / Search Console-indsendelse af `sitemap_index.xml`, publicering af de sidste 15 planlagte Autopilot-sider efter ejerens godkendelse og mobil CWV-måling (Fase 3).
-- [ ] **MON-01..04:** Synkronisering af repoets `assets/ads.txt`, aktiv AdSense-kobling i Command Center, programgodkendelser hos Partner-Ads og Adtraction samt verificerede `/go/`-links med reklamemarkering (Fase 4).
+- [ ] **MON-01..04:** Repo-paritet for `assets/ads.txt` udført 10/12 (`pub-3051998776166018`); afventer AdSense UI-status (`Fundet`/Godkendt), aktiv AdSense-kobling i Command Center, programgodkendelser hos Partner-Ads og Adtraction samt verificerede `/go/`-links med reklamemarkering (Fase 4).
 - [ ] **GROW-01..03:** AI-illustrationer mærket »Illustration (AI)« (efter billednøgle), afklaring/leverance af interaktive værktøjer og Dag-90 Go/No-Go-evaluering baseret på GSC- og netværksdata (Fase 5).
 
 ### Uden for scope

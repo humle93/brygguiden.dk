@@ -115,7 +115,7 @@ Alle 39 punkter har mindst én reference i [`drafts/`](../drafts/) eller [`docs/
 | Punkter uden side | 0 |
 | Kladder lagt i WordPress | 65 (8. december 2026; de 3 interaktive værktøjer fra 10. dec. afventer fortsat udrulning) |
 | Command Center søgeordseksport | 29/29 unikke søgeord i [`deploy/keywords-29.json`](../deploy/keywords-29.json) via [`tools/cc_seed_export.py`](../tools/cc_seed_export.py) (1:1 mod byggede slugs, `publish_policy: "draft"`, 0 kannibalisering; live CC-import afventer) |
-| Verifikation og unit tests | `tools/verify.py` 7/7 (inkl. 26/26 unit tests i `tools/tests/` og `php -l`) |
+| Verifikation og unit tests | `tools/verify.py` 7/7 (inkl. 31/31 unit tests i `tools/tests/` og `php -l`) |
 | Sider der svarer 200 på brygguiden.dk | 51 af 66 (9. december 2026); 15 er planlagt af Autopilot |
 | Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 51 af 51 kontrolleret |
 

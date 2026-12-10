@@ -42,7 +42,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import roadmap_status  # noqa: E402
 
 SKIP_DIRS = {".git", "__pycache__", ".work", "node_modules", "wp-content"}
-REQUIRED_TESTS = 29
+REQUIRED_TESTS = 31
 
 
 class Result:

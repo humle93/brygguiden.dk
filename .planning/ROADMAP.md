@@ -29,7 +29,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | GSD 1 | 0.1-0.8, 1.1-1.6, 2.1-2.5, 3.1, 3.2, 4.1, 6.1, 6.2, 6.3, 6.6 | — (afsluttet) | Holde `tools/verify.py`, `build_site.py --check` og FAQ-schema grønne |
 | GSD 2 | 3.3, 3.4, 3.5 | Oprette WP-applikationsadgangskode i Command Center; godkende W3TC `file`-objektcache | Importere `deploy/keywords-29.json`, sætte *Indholdsmaskinen* op som kladde-først, uploade 63 SVG'er via MCP |
 | GSD 3 | 4.2, 4.3, 4.4 | Vælge/aktivere TCF v2.2-CMP; bekræfte Search Console (Google-konto); godkende de planlagte sider | Verificere »Afvis« i privat browser, indsende sitemap via Site Kit, måle PageSpeed mobil |
-| GSD 4 | 5.1, 5.2, 5.3, 5.4, 5.5 | AdSense-ansøgning og publisher-id; konti hos Partner-Ads/Adtraction | Synkronisere `assets/ads.txt` (placeholder i dag), oprette `/go/`-links med `rel="sponsored nofollow"`, testklik |
+| GSD 4 | 5.1, 5.2, 5.3, 5.4, 5.5 | Bekræfte AdSense UI-status (`Fundet`/Godkendt); konti hos Partner-Ads/Adtraction | `assets/ads.txt` synkroniseret til live `pub-3051998776166018` (10/12); oprette `/go/`-links med `rel="sponsored nofollow"`, testklik |
 | GSD 5 | 6.4, 6.5 | Lægge OpenAI-billednøgle i AI Engine → Settings; tage Dag-90-beslutningen | Generere/udrulle »Illustration (AI)«-billeder, genstarte Pinterest-køen, samle Dag-90-tal |
 
 **Snapshot 10/12 2026** (output af `python3 tools/roadmap_status.py --gsd`; genberegn før brug — tallet her er ikke kilden):
@@ -39,7 +39,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | GSD 1 | 26/26 | 100 % | Complete (verificeret 10/12) |
 | GSD 2 | 0/3 | 0 % | Blokeret af ejer (adgangskode); repo-del 02-01 leveret |
 | GSD 3 | 0/3 | 0 % | Ikke startet — afhænger af GSD 2 |
-| GSD 4 | 0/5 | 0 % | Ikke startet — afhænger af GSD 3 |
+| GSD 4 | 0/5 | 0 % | Delvis repo-paritet (`assets/ads.txt` 10/12); live/UI afhænger af GSD 3 & ejer |
 | GSD 5 | 0/2 | 0 % | Blokeret (billednøgle, MWAPI 401) |
 | **I alt** | **26/39** | **66,7 %** | 13 ◐ har kladde/driftsguide, men handlingen er ikke udført |
 
@@ -52,7 +52,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | AI Engine har ingen OpenAI-/billednøgle på brygguiden.dk; MWAPI har kun tekstmodeller | 2/12 2026 | `steamgears-site/docs/projektstatus.md` (Brygguiden-rækken) | GSD 5 (6.4) | Ejer |
 | Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (seneste opgørelse 10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md`, `steamgears-site/docs/library/noegle-guides-automatik-2026-12-10.md` | GSD 5, 90-dagesplan uge 7 | Følger af billednøglen |
 | MWAPI-nøglen afvises med HTTP 401 på brygguiden.dk | 8/12 og 9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` (P38/P42) | Autopilot-tekst, `promote_new()` | Ejer (ny nøgle) |
-| `assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX` | 10/12 2026 (`build_site.py --check`-advarsel) | `tools/build_site.py` | GSD 4 (5.1) | Ejer giver id, agent synkroniserer |
+| ~~`assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX`~~ **Løst (repo-paritet):** synkroniseret til live `pub-3051998776166018` | 10/12 2026 (`curl` mod `https://brygguiden.dk/ads.txt`, `build_site.py --check` 0 advarsler, `test_ads_txt.py`) | `assets/ads.txt`, `tools/tests/test_ads_txt.py` | GSD 4 (5.1 — `docs/ROADMAP.md` 5.1 forbliver `◐` indtil AdSense UI `Fundet`/Godkendt bekræftes) | Ejer bekræfter AdSense UI |
 | WP-applikationsadgangskode til Command Center mangler | 10/12 2026 (STATE) | `docs/ROADMAP.md` 3.3 | GSD 2 | Ejer |
 
 *Antagelse (ikke målt):* at de 23 fejlede opslag forsvinder, når udvalgte billeder er sat — det er pluginnets dokumenterede adfærd, men ikke efterprøvet på brygguiden.dk.
@@ -110,10 +110,10 @@ Plans:
   2. AdSense-integrationen i Command Center (Sites & AdSense) er aktiv (`ROADMAP` 5.2).
   3. Mindst ét dansk kaffeaffiliate-program er godkendt hos Partner-Ads og ansøgninger hos Adtraction er aktive (`ROADMAP` 5.3, 5.4).
   4. Prioriterede `/go/<navn>/`-links i ThirstyAffiliates omdirigerer korrekt med `rel="sponsored nofollow"`, synlig reklamemarkering og bekræftet testklik (`ROADMAP` 5.5).
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: Synkronisér ads.txt, aktivér AdSense-kobling og udrul verificerede Partner-Ads/Adtraction `/go/`-links
+- [ ] 04-01: `assets/ads.txt`-paritet udført i repoet (`pub-3051998776166018`); bekræft AdSense UI (`Fundet`/Godkendt), aktivér AdSense-kobling i Command Center og udrul Partner-Ads/Adtraction `/go/`-links
 
 ### Phase 5: AI-Illustrationer & Dag-90 Evaluering
 **Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle for fremhævede billeder til Pinterest), udrulle/verificere de tre repo-byggede interaktive værktøjer live samt CRO fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
@@ -121,7 +121,7 @@ Plans:
 **Requirements**: [GROW-01, GROW-02, GROW-03]
 **Success Criteria** (what must be TRUE):
   1. Billednøgle er aktiv på `brygguiden.dk`, og publicerede artikler har AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
-  2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/` — nu bygget i `drafts/nye-sider/` med beståede repo-tests i `tools/tests/` og `26/26` samlet) er udrullet til WordPress efter ejerens godkendelse, testet live på mobil/desktop (inkl. `.bg-tool`-CSS og evt. mail capture) eller formelt scope-afklaret.
+  2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/` — nu bygget i `drafts/nye-sider/` med beståede repo-tests i `tools/tests/` og `31/31` samlet) er udrullet til WordPress efter ejerens godkendelse, testet live på mobil/desktop (inkl. `.bg-tool`-CSS og evt. mail capture) eller formelt scope-afklaret.
   3. Dag-90 rapport med GSC-placeringer, affiliate-klik, konverteringsrate, kommission og RPM foreligger med en dokumenteret Go/No-Go-beslutning (`ROADMAP` 6.5).
 **Plans**: TBD
 
@@ -138,5 +138,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Kladde-, Schema- og Live-HTTP-Baseline | 1/1 | Complete | 2026-12-10 |
 | 2. Command Center App-Kode & 29 Søgeord | 1/2 | In progress | - |
 | 3. CMP/TCF v2.2 & Search Console | 0/TBD | Not started | - |
-| 4. AdSense & Danske Affiliate-Netværk | 0/TBD | Not started | - |
+| 4. AdSense & Danske Affiliate-Netværk | 0/1 | Planned | - |
 | 5. AI-Illustrationer & Dag-90 Evaluering | 0/TBD | Not started | - |
