@@ -26,8 +26,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import make_og_images  # noqa: E402
 import sitegen.render as render  # noqa: E402
-from sitegen.pages import MIN_WORDS, ROOT, Page, load_pages  # noqa: E402
+from sitegen.pages import HREF_RE, MIN_WORDS, ROOT, Page, load_pages  # noqa: E402
 
 STYLE_SOURCE = ROOT / "tools" / "site" / "style.css"
 FIGURES_STYLE_SOURCE = ROOT / "tools" / "site" / "figures.css"
@@ -40,6 +41,7 @@ REQUIRED = (
     "ads.txt",
     "assets/style.css",
     "assets/figures.css",
+    "assets/brygguiden-og.webp",
 )
 
 
@@ -96,6 +98,22 @@ def build(out: Path) -> list[Page]:
     if (ASSETS / "ads.txt").exists():
         shutil.copy2(ASSETS / "ads.txt", out / "ads.txt")
 
+    if not make_og_images.DEFAULT_OG.exists():
+        make_og_images.ensure_default_og()
+    shutil.copy2(make_og_images.DEFAULT_OG, out / "assets" / "brygguiden-og.webp")
+
+    og_dir = out / "assets" / "og"
+    og_dir.mkdir(parents=True, exist_ok=True)
+    for item in pages:
+        motif = (item.figure or {}).get("motif", "oversigt")
+        make_og_images.render_og_image(
+            title=item.title,
+            subtitle=item.description,
+            slug=item.slug,
+            motif=motif,
+            out_path=og_dir / f"{item.slug}.webp",
+        )
+
     image_dir = out / "assets" / "img"
     image_dir.mkdir()
     for image in sorted((ASSETS / "img").glob("*.svg")):
@@ -110,8 +128,28 @@ def build(out: Path) -> list[Page]:
     return pages
 
 
+def _check_raw_internal_links(pages: list[Page], valid_targets: set[str], out: Path) -> list[str]:
+    problems: list[str] = []
+    for item in pages:
+        for href in HREF_RE.findall(item.body):
+            if href == "/" or href.startswith("/go/"):
+                continue
+            path_part = href.split("#")[0].split("?")[0]
+            if href.startswith("/assets/"):
+                if not (out / path_part.lstrip("/")).exists():
+                    problems.append(f"{item.slug}: ukendt internt asset-link »{href}«")
+                continue
+            trimmed = path_part.strip("/")
+            if not trimmed or "/" in trimmed or trimmed not in valid_targets:
+                problems.append(f"{item.slug}: ukendt internt link »{href}«")
+    return problems
+
+
 def check(out: Path, pages: list[Page]) -> list[str]:
     problems: list[str] = []
+    valid_targets = {item.slug for item in pages} | set(render.REDIRECTS)
+    problems.extend(_check_raw_internal_links(pages, valid_targets, out))
+
     for path in sorted(out.rglob("*.html")):
         parser = PageParser()
         parser.feed(path.read_text(encoding="utf-8"))
@@ -121,7 +159,12 @@ def check(out: Path, pages: list[Page]) -> list[str]:
         for href in parser.hrefs:
             if href.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            if not (path.parent / href.split("#")[0]).resolve().exists():
+            clean_href = href.split("#")[0].split("?")[0]
+            if clean_href.startswith("/"):
+                target_path = (out / clean_href.lstrip("/")).resolve()
+            else:
+                target_path = (path.parent / clean_href).resolve()
+            if not target_path.exists():
                 problems.append(f"{name}: link »{href}« peger på en fil, der ikke findes")
         for block in parser.ld_json:
             try:
@@ -130,6 +173,8 @@ def check(out: Path, pages: list[Page]) -> list[str]:
                 problems.append(f"{name}: JSON-LD kan ikke parses ({err})")
 
     titles: dict[str, str] = {}
+    seen_alts: dict[str, str] = {}
+    seen_captions: dict[str, str] = {}
     for item in pages:
         if item.words < MIN_WORDS:
             problems.append(f"{item.slug}: {item.words} ord (minimum {MIN_WORDS})")
@@ -152,6 +197,14 @@ def check(out: Path, pages: list[Page]) -> list[str]:
             problems.append(f"{item.slug}: figuren mangler sin alt-tekst")
         if not item.figure["alt"].strip() or not item.figure["caption"].strip():
             problems.append(f"{item.slug}: alt-tekst eller billedtekst er tom")
+        if item.figure["alt"] in seen_alts:
+            problems.append(f"{item.slug}: deler figur-alt med {seen_alts[item.figure['alt']]}")
+        seen_alts[item.figure["alt"]] = item.slug
+        if item.figure["caption"] in seen_captions:
+            problems.append(f"{item.slug}: deler billedtekst med {seen_captions[item.figure['caption']]}")
+        seen_captions[item.figure["caption"]] = item.slug
+        if not (out / "assets" / "og" / f"{item.slug}.webp").exists():
+            problems.append(f"{item.slug}: mangler OG-billede assets/og/{item.slug}.webp")
 
     for source_slug, target_slug in render.REDIRECTS.items():
         entry = out / source_slug / "index.html"
@@ -181,6 +234,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(pages)} sider skrevet til {out}")
     if not args.check:
         return 0
+
+    ads = out / "ads.txt"
+    if ads.exists() and "pub-XXXXXXXXXXXXXXXX" in ads.read_text(encoding="utf-8"):
+        print("  ADVARSEL: ads.txt indeholder stadig placeholder pub-XXXXXXXXXXXXXXXX")
 
     problems = check(out, pages)
     for problem in problems:

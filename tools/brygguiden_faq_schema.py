@@ -24,10 +24,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIRS = (ROOT / "drafts" / "genudskrivning", ROOT / "drafts" / "nye-sider")
 
-FAQ_HEADING = re.compile(r"<h2[^>]*>\s*Ofte stillede spørgsmål\s*</h2>", re.I)
+FAQ_HEADING = re.compile(r"<h2[^>]*>\s*Ofte stillede spørgsmål(?:\s*\(FAQ\))?\s*</h2>", re.I)
 PAIR = re.compile(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", re.S | re.I)
 SCHEMA_BLOCK = re.compile(r'\n?<script type="application/ld\+json">.*?</script>\s*$', re.S | re.I)
+AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
+AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
+AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
 TAG = re.compile(r"<[^>]+>")
+
+
+def draft_files() -> list[Path]:
+    files: list[Path] = []
+    for directory in DIRS:
+        if directory.is_dir():
+            files.extend(sorted(directory.glob("*.html")))
+    files.extend(sorted((ROOT / "drafts").glob("0*.html")))
+    return files
+
+
+def strip_adsense(fragment: str) -> str:
+    fragment = AD_SLOT_RE.sub("", fragment)
+    fragment = AD_PUSH_RE.sub("", fragment)
+    fragment = AD_INS_RE.sub("", fragment)
+    return re.sub(r"\n{3,}", "\n\n", fragment)
 
 
 def plain(fragment: str) -> str:
@@ -40,7 +59,7 @@ def extract_faq(page: str) -> list[tuple[str, str]]:
     match = FAQ_HEADING.search(page)
     if not match:
         return []
-    rest = page[match.end():]
+    rest = strip_adsense(page[match.end():])
     # stop ved næste h2 eller ved schema-scriptet
     stop = re.search(r"<h2[^>]*>|<script", rest, re.I)
     section = rest[: stop.start()] if stop else rest
@@ -66,42 +85,39 @@ def main() -> int:
 
     problems = 0
     updates = 0
-    for directory in DIRS:
-        if not directory.is_dir():
+    for path in draft_files():
+        page = path.read_text(encoding="utf-8")
+        pairs = extract_faq(page)
+        rel = path.relative_to(ROOT).as_posix()
+        if len(pairs) < 2:
+            print(f"  ADVARSEL {rel}: fandt {len(pairs)} FAQ-par")
+            problems += 1
             continue
-        for path in sorted(directory.glob("*.html")):
-            page = path.read_text(encoding="utf-8")
-            pairs = extract_faq(page)
-            rel = path.relative_to(ROOT).as_posix()
-            if len(pairs) < 2:
-                print(f"  ADVARSEL {rel}: fandt {len(pairs)} FAQ-par")
-                problems += 1
-                continue
 
-            existing = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
-            if existing:
-                try:
-                    json.loads(existing.group(1))
-                    valid = True
-                except json.JSONDecodeError as err:
-                    valid = False
-                    print(f"  UGYLDIG JSON {rel}: {err}")
-            else:
+        existing = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+        if existing:
+            try:
+                json.loads(existing.group(1))
+                valid = True
+            except json.JSONDecodeError as err:
                 valid = False
+                print(f"  UGYLDIG JSON {rel}: {err}")
+        else:
+            valid = False
 
-            without = SCHEMA_BLOCK.sub("", page.rstrip()) if existing else page.rstrip()
-            rebuilt = without + "\n\n" + build_schema(pairs)
+        without = SCHEMA_BLOCK.sub("", page.rstrip()) if existing else page.rstrip()
+        rebuilt = without + "\n\n" + build_schema(pairs)
 
-            if args.check:
-                if not valid:
-                    problems += 1
-                    print(f"  MANGLER/UGYLDIG {rel}")
-                continue
+        if args.check:
+            if not valid:
+                problems += 1
+                print(f"  MANGLER/UGYLDIG {rel}")
+            continue
 
-            if rebuilt != page:
-                path.write_text(rebuilt, encoding="utf-8")
-                updates += 1
-            print(f"  OK {rel}: {len(pairs)} spørgsmål")
+        if rebuilt != page:
+            path.write_text(rebuilt, encoding="utf-8")
+            updates += 1
+        print(f"  OK {rel}: {len(pairs)} spørgsmål")
 
     if args.check:
         print(f"\n{problems} problem(er)" if problems else "\nAlle FAQ-schemaer er gyldige.")

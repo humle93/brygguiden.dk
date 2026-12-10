@@ -3,6 +3,8 @@ name: Byg og publicér det statiske site
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,12 +24,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Installér Pillow til OG-billeder
+        run: pip install --no-cache-dir pillow
+      - name: Kør verifikation
+        run: python3 tools/verify.py
       - name: Byg site af kladderne
         run: python3 tools/build_site.py --check
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

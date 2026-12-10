@@ -3,15 +3,23 @@
 from __future__ import annotations
 
 import html
+import json
 
 from .pages import SITE_URL, Page, rewrite_links, sort_key
 
-LASTMOD = "2026-12-08"
-UPDATED = "8. december 2026"
+LASTMOD = "2026-12-10"
+UPDATED = "10. december 2026"
 
 # Permanente omdirigeringer, som det statiske site selv kan udstede (meta refresh).
 REDIRECTS = {
     "om-kaffeguiden": "om-brygguiden",
+    "affiliate": "affiliate-og-reklame",
+    "privatlivspolitik": "privatliv-og-cookies",
+    "kaffekvaern": "kaffekvaern-til-filterkaffe",
+    "kaffeboenner": "supermarkedskaffe-vs-friskristet",
+    "espresso": "espressomaskine",
+    "begynder-setup-hjemmebarista": "guides-oversigt",
+    "wilfa-bodum-sage-delonghi-kaffekvaern": "kaffekvaern-til-filterkaffe",
 }
 
 NAV = (
@@ -29,7 +37,18 @@ FOOTER_NAV = (
 )
 
 
-def head(*, title: str, description: str, canonical: str, prefix: str) -> str:
+def head(
+    *,
+    title: str,
+    description: str,
+    canonical: str,
+    prefix: str,
+    og_type: str = "website",
+    og_image: str | None = None,
+) -> str:
+    image_url = og_image or f"{SITE_URL}/assets/brygguiden-og.webp"
+    esc_title = html.escape(title, quote=True)
+    esc_desc = html.escape(description, quote=True)
     return (
         "<!doctype html>\n"
         '<html lang="da-DK">\n'
@@ -37,8 +56,21 @@ def head(*, title: str, description: str, canonical: str, prefix: str) -> str:
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"<title>{html.escape(title)}</title>\n"
-        f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
+        f'<meta name="description" content="{esc_desc}">\n'
         f'<link rel="canonical" href="{canonical}">\n'
+        '<meta property="og:locale" content="da_DK">\n'
+        '<meta property="og:site_name" content="Brygguiden">\n'
+        f'<meta property="og:type" content="{og_type}">\n'
+        f'<meta property="og:title" content="{esc_title}">\n'
+        f'<meta property="og:description" content="{esc_desc}">\n'
+        f'<meta property="og:url" content="{canonical}">\n'
+        f'<meta property="og:image" content="{image_url}">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{esc_title}">\n'
+        f'<meta name="twitter:description" content="{esc_desc}">\n'
+        f'<meta name="twitter:image" content="{image_url}">\n'
         f'<link rel="icon" href="{prefix}assets/brygguiden-logo.svg" type="image/svg+xml">\n'
         f'<link rel="stylesheet" href="{prefix}assets/style.css">\n'
         f'<link rel="stylesheet" href="{prefix}assets/figures.css">\n'
@@ -86,21 +118,73 @@ def figure(item: Page, prefix: str) -> str:
     return (
         '<figure class="bg-figure">\n'
         f'  <img src="{prefix}{item.figure["file"]}" alt="{alt}"'
-        ' width="960" height="540" loading="lazy" decoding="async">\n'
+        ' width="960" height="540" fetchpriority="high" decoding="async">\n'
         f"  <figcaption>{caption}</figcaption>\n"
         "</figure>\n"
     )
 
 
+def _article_and_breadcrumb_ld(item: Page, image_url: str) -> str:
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": item.title,
+        "description": item.description,
+        "image": image_url,
+        "datePublished": LASTMOD,
+        "dateModified": LASTMOD,
+        "inLanguage": "da-DK",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": item.canonical},
+        "author": {
+            "@type": "Organization",
+            "name": "Brygguiden Redaktionen",
+            "url": f"{SITE_URL}/om-brygguiden/",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Brygguiden",
+            "url": f"{SITE_URL}/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/brygguiden-logo.svg"},
+        },
+    }
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Forside", "item": f"{SITE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Alle guides", "item": f"{SITE_URL}/guides-oversigt/"},
+            {"@type": "ListItem", "position": 3, "name": item.title, "item": item.canonical},
+        ],
+    }
+    return (
+        '<script type="application/ld+json">\n'
+        + json.dumps(article_ld, ensure_ascii=False, separators=(",", ":"))
+        + "\n</script>\n"
+        '<script type="application/ld+json">\n'
+        + json.dumps(breadcrumb_ld, ensure_ascii=False, separators=(",", ":"))
+        + "\n</script>\n"
+    )
+
+
 def page(item: Page, slugs: set[str]) -> str:
     prefix = "../"
+    og_image = f"{SITE_URL}/assets/og/{item.slug}.webp"
     breadcrumbs = (
         '<nav class="breadcrumbs" aria-label="Brødkrumme">'
-        f'<a href="{prefix}">Forside</a> <span aria-hidden="true">›</span> <span>Guide</span>'
+        f'<a href="{prefix}">Forside</a> <span aria-hidden="true">›</span> '
+        f'<a href="{prefix}guides-oversigt/">Guides</a> <span aria-hidden="true">›</span> '
+        f'<span>{html.escape(item.title)}</span>'
         "</nav>"
     )
     return (
-        head(title=item.title, description=item.description, canonical=item.canonical, prefix=prefix)
+        head(
+            title=item.title,
+            description=item.description,
+            canonical=item.canonical,
+            prefix=prefix,
+            og_type="article",
+            og_image=og_image,
+        )
         + "<body>\n"
         + header(prefix, item.slug)
         + '<main id="indhold">\n'
@@ -109,11 +193,12 @@ def page(item: Page, slugs: set[str]) -> str:
         + f"<h1>{html.escape(item.title)}</h1>\n"
         + f'<p class="byline">Brygguiden Redaktionen · Opdateret: {UPDATED}</p>\n'
         + figure(item, prefix)
-        + rewrite_links(item.body, slugs, prefix)
+        + rewrite_links(item.body, slugs, prefix, set(REDIRECTS))
         + "\n</article>\n"
         + f'<p class="backlink"><a href="{prefix}guides-oversigt/">Se alle guides</a></p>\n'
         + "</main>\n"
         + footer(prefix)
+        + _article_and_breadcrumb_ld(item, og_image)
         + "</body>\n</html>\n"
     )
 
@@ -134,6 +219,8 @@ def home(pages: list[Page]) -> str:
             ),
             canonical=f"{SITE_URL}/",
             prefix="",
+            og_type="website",
+            og_image=f"{SITE_URL}/assets/brygguiden-og.webp",
         )
         + "<body>\n"
         + header("", "forside")
@@ -162,27 +249,28 @@ def home(pages: list[Page]) -> str:
 
 
 def not_found() -> str:
-    page = (
+    prefix = "/"
+    markup = (
         head(
             title="Siden findes ikke | Brygguiden",
             description="Siden findes ikke. Gå til forsiden eller find din guide i oversigten.",
             canonical=f"{SITE_URL}/404.html",
-            prefix="",
+            prefix=prefix,
         )
         + "<body>\n"
-        + header("")
+        + header(prefix)
         + '<main id="indhold">\n'
         + '  <article class="not-found">\n'
         + "    <h1>Siden findes ikke</h1>\n"
         + "    <p>Adressen findes ikke her. Måske er den skrevet forkert, eller også er siden flyttet.</p>\n"
-        + '    <p><a href="./">Til forsiden</a> · <a href="guides-oversigt/">Alle guides</a></p>\n'
+        + '    <p><a href="/">Til forsiden</a> · <a href="/guides-oversigt/">Alle guides</a></p>\n'
         + "  </article>\n"
         + "</main>\n"
-        + footer("")
+        + footer(prefix)
         + "</body>\n</html>\n"
     )
     # En 404-side skal ikke pege på en canonical-adresse, der svarer 404.
-    return page.replace(
+    return markup.replace(
         f'<link rel="canonical" href="{SITE_URL}/404.html">\n',
         '<meta name="robots" content="noindex">\n',
     )

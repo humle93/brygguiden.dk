@@ -1,71 +1,302 @@
 {
-  "adsense-forbindelse": "opsaetning",
-  "aeropress": "aeropress",
-  "affiliate-netvaerk": "opsaetning",
-  "affiliate-og-reklame": "opsaetning",
-  "afkalkning-af-kaffemaskine": "rengoring",
-  "afkalkning-espressomaskine": "rengoring",
-  "americano-vs-filterkaffe": "filter",
-  "arabica-vs-robusta": "bonner",
-  "billedguide-ai": "opsaetning",
-  "bryggetid-og-ekstraktion": "filter",
-  "chemex-brygning": "filter",
-  "cold-brew": "coldbrew",
-  "cortado-og-macchiato": "maelk",
-  "cupping-derhjemme": "smag",
-  "dag-90-beslutning": "oversigt",
-  "dansk-kaffekultur": "oprindelse",
-  "espresso-forhold-og-dosis": "espresso",
-  "espresso-smager-surt": "smag",
-  "espressokvaern": "kvaern",
-  "espressomaskine": "espresso",
-  "filterkaffemaskine": "filter",
-  "flat-white-latte-cappuccino": "maelk",
-  "gave-til-kaffeelsker": "udstyr",
-  "guides-oversigt": "oversigt",
-  "hvor-meget-kaffe-pr-kop": "udstyr",
-  "hvorfor-smager-kaffe-sur-eller-bitter": "smag",
-  "indholdsmaskinen": "opsaetning",
-  "kaffe-i-fryseren": "bonner",
-  "kaffeabonnement": "bonner",
-  "kaffeboenner-opbevaring": "bonner",
-  "kaffegrums-i-haven": "bonner",
-  "kaffekvaern-til-filterkaffe": "kvaern",
-  "kaffemaskine-med-kvaern": "espresso",
-  "kaffens-formaling": "kvaern",
-  "kaffens-vej-fra-boenne-til-kop": "oprindelse",
-  "kaffevaegt": "udstyr",
-  "kapselkaffe-vs-hele-boenner": "bonner",
-  "koffein-i-kaffe": "sundhed",
-  "koffeinfri-kaffe": "sundhed",
-  "kontakt": "redaktion",
-  "latte-art": "maelk",
-  "lys-eller-moerk-ristning": "bonner",
-  "maelk-til-kaffe": "maelk",
-  "maelkeskummer": "maelk",
-  "manuel-eller-fuldautomatisk-espressomaskine": "espresso",
-  "manuel-kaffekvaern": "kvaern",
-  "mokkakande": "moka",
-  "om-brygguiden": "redaktion",
-  "partner-ads-og-affiliate": "opsaetning",
-  "pour-over": "filter",
-  "pre-infusion-og-blooming": "filter",
-  "privatliv-og-cookies": "redaktion",
-  "rens-kaffekvaern": "rengoring",
-  "ristretto-espresso-lungo": "espresso",
-  "saadan-tester-vi": "test",
-  "sage-barista-express-vs-delonghi-dedica": "espresso",
-  "single-origin-vs-blend": "oprindelse",
-  "site-kit-og-search-console": "opsaetning",
-  "smagshjulet-for-kaffe": "smag",
-  "soegeord-i-command-center": "opsaetning",
-  "stempelkande": "stempelkande",
-  "stempelkande-vs-pour-over": "stempelkande",
-  "supermarkedskaffe-vs-friskristet": "bonner",
-  "tamping-og-distribution": "espresso",
-  "vandfilter-til-espressomaskine": "vand",
-  "vandkvalitet-til-kaffe": "vand",
-  "vandtemperatur-til-kaffe": "vand",
-  "vasket-vs-naturlig-kaffe": "oprindelse",
-  "wordpress-app-kode": "opsaetning"
+  "aeropress": {
+    "motif": "aeropress",
+    "alt": "Illustration af AeroPress med stempel, papirfilter og krus til opskrift og inverteret metode",
+    "caption": "Figur: AeroPress — formaling, vandtemperatur og pressetid styrer ekstraktionen."
+  },
+  "afkalkning-af-kaffemaskine": {
+    "motif": "rengoring",
+    "alt": "Illustration af rengøringsbørste og citronsyre til afkalkning af kaffemaskine",
+    "caption": "Figur: afkalk filterkaffemaskinen med citronsyre eller flydende afkalker, og skyl grundigt efter."
+  },
+  "afkalkning-espressomaskine": {
+    "motif": "rengoring",
+    "alt": "Illustration af børste og afkalkningsmiddel til vedligeholdelse af espressomaskine",
+    "caption": "Figur: regelmæssig afkalkning beskytter espressomaskinens kedel og varmelegeme mod kalk."
+  },
+  "affiliate-og-reklame": {
+    "motif": "opsaetning",
+    "alt": "Illustration af indstillingsvindue som symbol på gennemsigtig affiliate- og reklamemærkning",
+    "caption": "Figur: alle reklamelinks og annoncer på Brygguiden mærkes tydeligt og påvirker ikke vurderingerne."
+  },
+  "americano-vs-filterkaffe": {
+    "motif": "filter",
+    "alt": "Illustration af bryggeudstyr til sammenligning af espressobaseret americano og filterkaffe",
+    "caption": "Figur: americano og filterkaffe ser ens ud i koppen, men har vidt forskellig krop og syre."
+  },
+  "arabica-vs-robusta": {
+    "motif": "bonner",
+    "alt": "Illustration af kaffebønner og pose der illustrerer forskellen på arabica og robusta",
+    "caption": "Figur: arabica giver sødme og syre, mens robusta tilfører ekstra crema, bitterhed og koffein."
+  },
+  "bryggetid-og-ekstraktion": {
+    "motif": "filter",
+    "alt": "Illustration af filterbrygning med fokus på kontakttid og ekstraktion",
+    "caption": "Figur: bryggetiden er sammen med formalingen din hurtigste vej til at balancere smagen."
+  },
+  "chemex-brygning": {
+    "motif": "filter",
+    "alt": "Illustration af Chemex-kande og tykt papirfilter til håndbrygning",
+    "caption": "Figur: det tykke Chemex-filter fjerner flere olier og giver en ekstra klar og ren kop."
+  },
+  "cold-brew": {
+    "motif": "coldbrew",
+    "alt": "Illustration af kande til cold brew med isterninger og koldbrygfilter",
+    "caption": "Figur: cold brew trækker 12–18 timer i koldt vand og giver en blød, lav-syrlig kop."
+  },
+  "cortado-og-macchiato": {
+    "motif": "maelk",
+    "alt": "Illustration af lille kaffekop og mælkekande til cortado og macchiato",
+    "caption": "Figur: cortado og macchiato bevarer espressoens intensitet med kun en lille mængde mælk."
+  },
+  "cupping-derhjemme": {
+    "motif": "smag",
+    "alt": "Illustration af cupping-skål og smagshjul til systematisk smagning derhjemme",
+    "caption": "Figur: smag to eller tre kaffer side om side i skåle for at mærke forskellen med det samme."
+  },
+  "dansk-kaffekultur": {
+    "motif": "oprindelse",
+    "alt": "Illustration af globus og kaffebønner om dansk kaffekultur gennem tiden",
+    "caption": "Figur: fra sjælden importvare i 1600-tallet til hverdagskaffe og specialkaffebølger i Danmark."
+  },
+  "espresso-forhold-og-dosis": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine med fokus på dosis i kurven og vægt i koppen",
+    "caption": "Figur: forholdet 1:2 — eksempelvis 18 gram kaffe til 36 gram espresso — giver et sikkert udgangspunkt."
+  },
+  "espresso-smager-surt": {
+    "motif": "smag",
+    "alt": "Illustration af cupping-skål og smagsakser til fejlfinding af sur espresso",
+    "caption": "Figur: når espresso smager surt, er ekstraktionen for lav — mal finere eller hæv temperaturen."
+  },
+  "espressokvaern": {
+    "motif": "kvaern",
+    "alt": "Illustration af kaffekværn til fin, trinløs eller mikrojusteret espressoformaling",
+    "caption": "Figur: en espressokværn med små trin giver stabil gennemløbstid og ensartede skud."
+  },
+  "espressomaskine": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine med portafilter, bryggegruppe og dampstav",
+    "caption": "Figur: vælg espressomaskine ud fra kværnkrav, opvarmningstid, dampkapacitet og rengøring."
+  },
+  "filterkaffemaskine": {
+    "motif": "filter",
+    "alt": "Illustration af filterbrygning med kaffekande, tragt og varmt vand",
+    "caption": "Figur: en god filterkaffemaskine holder 92–96 °C og fordeler vandet jævnt over kaffen."
+  },
+  "flat-white-latte-cappuccino": {
+    "motif": "maelk",
+    "alt": "Illustration af mælkekande og kaffekop til flat white, café latte og cappuccino",
+    "caption": "Figur: forskellen på flat white, latte og cappuccino ligger i mælkemængden og skummets tykkelse."
+  },
+  "gave-til-kaffeelsker": {
+    "motif": "udstyr",
+    "alt": "Illustration af kaffevægt, kedel og tamper som gaveidéer til kaffeelskere",
+    "caption": "Figur: præcist kaffeudstyr som digital vægt og manuel kværn bliver brugt hver dag."
+  },
+  "guides-oversigt": {
+    "motif": "oversigt",
+    "alt": "Illustration af fire kategorikort over Brygguidens kaffe- og udstyrsguides",
+    "caption": "Figur: vælg mellem brygmetoder, købsguides, bønner og fejlfinding i guideoversigten."
+  },
+  "hvor-meget-kaffe-pr-kop": {
+    "motif": "udstyr",
+    "alt": "Illustration af digital vægt og kedel til præcis dosering af kaffe pr. kop og liter",
+    "caption": "Figur: tommelfingerreglen er 60 gram kaffe pr. liter vand — eller 12–15 gram til et almindeligt krus."
+  },
+  "hvorfor-smager-kaffe-sur-eller-bitter": {
+    "motif": "smag",
+    "alt": "Illustration af smagshjul og skål til fejlfinding af sur og bitter kaffe",
+    "caption": "Figur: sur kaffe skyldes underekstraktion, mens bitter kaffe skyldes overekstraktion."
+  },
+  "kaffe-i-fryseren": {
+    "motif": "bonner",
+    "alt": "Illustration af tætsluttende pose med kaffebønner til nedfrysning",
+    "caption": "Figur: frys hele bønner i lufttætte portioner, og åbn først posen når den har stuetemperatur."
+  },
+  "kaffeabonnement": {
+    "motif": "bonner",
+    "alt": "Illustration af friskristede kaffebønner og pose til fast kaffeabonnement",
+    "caption": "Figur: med et kaffeabonnement får du nyristede bønner i det tempo, du drikker dem."
+  },
+  "kaffeboenner-opbevaring": {
+    "motif": "bonner",
+    "alt": "Illustration af pose med hele kaffebønner opbevaret mørkt og tørt",
+    "caption": "Figur: lufttæt, mørkt og tørt i køkkenskabet bevarer bønnernes aroma længst — undgå køleskabet."
+  },
+  "kaffegrums-i-haven": {
+    "motif": "bonner",
+    "alt": "Illustration af kaffebønner og kaffegrums til brug i kompost og havebede",
+    "caption": "Figur: brugt kaffegrums giver struktur og kvælstof i komposten og til surbundsplanter."
+  },
+  "kaffekvaern-til-filterkaffe": {
+    "motif": "kvaern",
+    "alt": "Illustration af kværn med bønnetragt indstillet til jævn filterformaling",
+    "caption": "Figur: ensartet formaling uden støv og klumper giver en renere kop filterkaffe."
+  },
+  "kaffemaskine-med-kvaern": {
+    "motif": "espresso",
+    "alt": "Illustration af kaffemaskine med indbygget kværn og bønnebeholder",
+    "caption": "Figur: en kaffemaskine med indbygget stålkværn giver friskmalet kaffe med ét tryk."
+  },
+  "kaffens-formaling": {
+    "motif": "kvaern",
+    "alt": "Illustration af kværn der viser overgangen fra grov til ekstra fin formaling",
+    "caption": "Figur: vælg formaling efter kontakttid — fin til espresso, mellem til filter og grov til stempelkande."
+  },
+  "kaffens-vej-fra-boenne-til-kop": {
+    "motif": "oprindelse",
+    "alt": "Illustration af globus og kaffebønner om kaffens rejse fra gård til risteri",
+    "caption": "Figur: syv led fra kaffebær på busken til færdigristede bønner afgør smagspotentialet i koppen."
+  },
+  "kaffevaegt": {
+    "motif": "udstyr",
+    "alt": "Illustration af digital kaffevægt ved siden af kedel og bryggeudstyr",
+    "caption": "Figur: en kaffevægt på 0,1 gram sikrer samme forhold mellem kaffe og vand hver morgen."
+  },
+  "kapselkaffe-vs-hele-boenner": {
+    "motif": "bonner",
+    "alt": "Illustration af hele kaffebønner over for færdigdoseret kaffe i kopregnestykket",
+    "caption": "Figur: hele bønner er markant billigere pr. kop ved to eller flere kopper om dagen."
+  },
+  "koffein-i-kaffe": {
+    "motif": "sundhed",
+    "alt": "Illustration af hjerte og pulskurve som symbol på koffeinindhold i kaffe",
+    "caption": "Figur: brygmetode og portionsstørrelse afgør koffeinmængden mere end bønnernes ristningsgrad."
+  },
+  "koffeinfri-kaffe": {
+    "motif": "sundhed",
+    "alt": "Illustration af hjerte og kurve om skånsom koffeinfri kaffe og decaf-brygning",
+    "caption": "Figur: koffeinfri kaffe efter Swiss Water- eller CO2-metoden bevarer sødmen uden koffein."
+  },
+  "kontakt": {
+    "motif": "redaktion",
+    "alt": "Illustration af redaktionen bag Brygguiden og kontaktoplysninger",
+    "caption": "Figur: kontakt Brygguiden Redaktionen med rettelser, forslag til guides eller spørgsmål."
+  },
+  "latte-art": {
+    "motif": "maelk",
+    "alt": "Illustration af mælkekande og kop med mælkeskum til hjerte og roset",
+    "caption": "Figur: silkeblødt mikroskum uden store bobler er forudsætningen for tydelig latte art."
+  },
+  "lys-eller-moerk-ristning": {
+    "motif": "bonner",
+    "alt": "Illustration af kaffebønner i lys, mellem og mørk ristning i pose",
+    "caption": "Figur: lys ristning fremhæver frugtig syre, mens mørk ristning giver fylde, sødme og ristet tone."
+  },
+  "maelk-til-kaffe": {
+    "motif": "maelk",
+    "alt": "Illustration af mælkekande og skummet mælk til valg af komælk og plantemælk",
+    "caption": "Figur: fedt og protein afgør, hvor stabilt og cremet mælkeskummet bliver i kaffen."
+  },
+  "maelkeskummer": {
+    "motif": "maelk",
+    "alt": "Illustration af mælkeskummer og kop med cremet mælkeskum",
+    "caption": "Figur: korrekt temperatur mellem 60 og 65 °C giver sødt og fint mælkeskum."
+  },
+  "manuel-eller-fuldautomatisk-espressomaskine": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine med portafilter til sammenligning af manuel og fuldautomatisk",
+    "caption": "Figur: vælg mellem manuel kontrol over hvert skud eller fuldautomatisk bekvemmelighed."
+  },
+  "manuel-kaffekvaern": {
+    "motif": "kvaern",
+    "alt": "Illustration af manuel håndkværn med svingarm og bønnetragt",
+    "caption": "Figur: en manuel kaffekværn med stålkværnværk giver høj præcision uden støj og stor pris."
+  },
+  "mokkakande": {
+    "motif": "moka",
+    "alt": "Illustration af klassisk todelt mokkakande til brygning på komfuret",
+    "caption": "Figur: fyld bunden med varmt vand til ventilen og tag mokkakanden af varmen i tide."
+  },
+  "om-brygguiden": {
+    "motif": "redaktion",
+    "alt": "Illustration af to redaktører ved kaffekoppen som præsentation af Brygguiden",
+    "caption": "Figur: Brygguiden Redaktionen skriver uafhængige danske guides om kaffe og brygning derhjemme."
+  },
+  "pour-over": {
+    "motif": "filter",
+    "alt": "Illustration af pour-over-tragt, kaffekande og kedel til håndbrygget kaffe",
+    "caption": "Figur: pour over belønner rolig hældeteknik i koncentriske cirkler og friskmalet kaffe."
+  },
+  "pre-infusion-og-blooming": {
+    "motif": "filter",
+    "alt": "Illustration af gennemvædning af malet kaffe under pre-infusion og blooming",
+    "caption": "Figur: en kort forvædning frigiver CO2 og sikrer jævn ekstraktion gennem hele kaffelaget."
+  },
+  "privatliv-og-cookies": {
+    "motif": "redaktion",
+    "alt": "Illustration af redaktionen som tegn på gennemsigtig privatlivs- og cookiepolitik",
+    "caption": "Figur: du kan altid afvise statistik- og annoncecookies via samtykkebanneret uden at miste indhold."
+  },
+  "rens-kaffekvaern": {
+    "motif": "rengoring",
+    "alt": "Illustration af rengøringsbørste og rensemiddel til vedligeholdelse af kaffekværn",
+    "caption": "Figur: børst kværnens skiver fri for kaffeolier og gammelt grums med faste intervaller."
+  },
+  "ristretto-espresso-lungo": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine der brygger ristretto, espresso og lungo",
+    "caption": "Figur: samme dosis kaffe giver sød ristretto, balanceret espresso eller let lungo afhængigt af vandmængden."
+  },
+  "saadan-tester-vi": {
+    "motif": "test",
+    "alt": "Illustration af forstørrelsesglas over tjekliste til Brygguidens redaktionelle metode",
+    "caption": "Figur: vi vurderer udstyr og metoder efter faste kriterier uden opdigtede laboratorietal."
+  },
+  "sage-barista-express-vs-delonghi-dedica": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine til sammenligning af Sage Barista Express og De'Longhi Dedica",
+    "caption": "Figur: Sage Barista Express har indbygget kværn, mens De'Longhi Dedica kræver en separat kværn."
+  },
+  "single-origin-vs-blend": {
+    "motif": "oprindelse",
+    "alt": "Illustration af verdenskort og kaffebønner om enkeltmarkskaffe og kaffeblandinger",
+    "caption": "Figur: single origin fremhæver ét områdes karakter, mens blends giver ensartet smag året rundt."
+  },
+  "smagshjulet-for-kaffe": {
+    "motif": "smag",
+    "alt": "Illustration af cupping-skål og firfoldet smagshjul til kaffesmagning",
+    "caption": "Figur: brug kaffens smagshjul udefra og ind eller indefra og ude til at beskrive aromaer."
+  },
+  "stempelkande": {
+    "motif": "stempelkande",
+    "alt": "Illustration af stempelkande af glas med stempel og metalfilter",
+    "caption": "Figur: grov formaling og fire minutters trækketid giver en fyldig stempelkandekaffe."
+  },
+  "stempelkande-vs-pour-over": {
+    "motif": "stempelkande",
+    "alt": "Illustration af stempelkande som modstykke til håndbrygget pour over",
+    "caption": "Figur: stempelkande giver fyldig krop med olier, mens pour over giver en ren og nuanceret kop."
+  },
+  "supermarkedskaffe-vs-friskristet": {
+    "motif": "bonner",
+    "alt": "Illustration af kaffepose med fokus på ristedato og forskellen på supermarkedskaffe og specialkaffe",
+    "caption": "Figur: friskristede bønner med tydelig ristedato giver langt mere aroma end gammel hyldekaffe."
+  },
+  "tamping-og-distribution": {
+    "motif": "espresso",
+    "alt": "Illustration af espressomaskine og portafilter til lige tamping og distribution",
+    "caption": "Figur: jævn fordeling og et plant, fast tryk med tamperen forhindrer kanaldannelse i espressoen."
+  },
+  "vandfilter-til-espressomaskine": {
+    "motif": "vand",
+    "alt": "Illustration af vanddråbe, måleglas og skala til vandfilter ved espressomaskine",
+    "caption": "Figur: et vandfilter i vandtanken eller som kande forhindrer kalkopbygning ved hårdt dansk vand."
+  },
+  "vandkvalitet-til-kaffe": {
+    "motif": "vand",
+    "alt": "Illustration af vanddråbe og mineralindikator til vurdering af bryggevand",
+    "caption": "Figur: kaffe består af over 98 % vand — for hårdt vand dæmper syren og danner kalk i maskinen."
+  },
+  "vandtemperatur-til-kaffe": {
+    "motif": "vand",
+    "alt": "Illustration af vanddråbe og temperaturskala til brygning mellem 85 og 96 grader",
+    "caption": "Figur: mellem 90 og 96 °C passer til det meste kaffe — køligere til mørk ristning, varmere til lys."
+  },
+  "vasket-vs-naturlig-kaffe": {
+    "motif": "oprindelse",
+    "alt": "Illustration af globus og kaffebønner om vasket, naturlig og honey forarbejdning",
+    "caption": "Figur: vasket kaffe giver ren og klar syre, mens naturlig forarbejdning giver sød og bærpræget smag."
+  }
 }
