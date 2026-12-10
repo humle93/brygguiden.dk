@@ -71,6 +71,28 @@ def request(path: str, *, method: str = "GET", payload: dict | None = None, auth
 
 HEADER_RE = re.compile(r"<!--(.*?)-->", re.S)
 FIELD_RE = re.compile(r"^\s*([A-Za-z æøåÆØÅ-]+):\s*(.+)$", re.M)
+AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
+AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
+AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
+IMG_SRC_RE = re.compile(r'src="/assets/img/([^"]+)"')
+
+
+def draft_paths() -> list[Path]:
+    paths: list[Path] = []
+    for directory in DIRS:
+        if directory.is_dir():
+            paths.extend(sorted(directory.glob("*.html")))
+    paths.extend(sorted((ROOT / "drafts").glob("0*.html")))
+    return paths
+
+
+def clean_for_wp(html: str) -> str:
+    """Fjerner dummy AdSense-tags og omskriver lokale figurstier til WordPress uploads."""
+    cleaned = AD_SLOT_RE.sub("", html)
+    cleaned = AD_PUSH_RE.sub("", cleaned)
+    cleaned = AD_INS_RE.sub("", cleaned)
+    cleaned = IMG_SRC_RE.sub(r'src="/wp-content/uploads/brygguiden/img/\1"', cleaned)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
 
 def parse_draft(path: Path) -> dict:
@@ -88,7 +110,7 @@ def parse_draft(path: Path) -> dict:
         "slug": meta.get("slug", path.stem),
         "title": meta.get("titel", path.stem),
         "roadmap": meta.get("roadmap", ""),
-        "body": body.strip(),
+        "body": clean_for_wp(body),
     }
 
 
@@ -124,13 +146,10 @@ def main() -> int:
         print("FEJL: --apply kræver WP_USER og WP_APP_PASSWORD i miljøet.", file=sys.stderr)
         return 2
 
-    drafts: list[dict] = []
-    for directory in DIRS:
-        if directory.is_dir():
-            drafts.extend(parse_draft(p) for p in sorted(directory.glob("*.html")))
+    drafts = [parse_draft(p) for p in draft_paths()]
 
     if not drafts:
-        print("Ingen kladder fundet i drafts/genudskrivning/ eller drafts/nye-sider/.")
+        print("Ingen kladder fundet i drafts/genudskrivning/, drafts/nye-sider/ eller drafts/0*.html.")
         return 1
 
     print(f"Kladder: {len(drafts)} · mål: mindst {args.min_words} ord\n")
@@ -155,7 +174,7 @@ def main() -> int:
         if words < args.min_words:
             flag = "  ← UNDER MÅL"
             problems += 1
-        if re.search(r"\[(?!\s*\.\.\.)[A-Za-zæøåÆØÅ ]{3,}\]|\{\{", draft["body"]):
+        if re.search(r"\[(?!\s*\.\.\.)[A-Za-zæøåÆØÅ ]{3,}\]|\{\{|ca-pub-X", draft["body"]):
             flag += "  ← PLADSHOLDER"
             problems += 1
         print(f"{draft['path'].relative_to(ROOT).as_posix():<52} {draft['slug']:<44} {action:<9} {info}{flag}")
@@ -175,15 +194,8 @@ def main() -> int:
             "| Fil | Roadmap-punkt | Mål-slug | Ord | Under mål? |",
             "| --- | --- | --- | --- | --- |",
         ]
-        # Indekset skal dække alle kladder, også dem i drafts/roden og de
-        # dokumenterede stubbe — ellers kan en kladde mangle i dokumentationen,
-        # uden at nogen opdager det. Selve udrulningen rører kun DIRS.
-        index_drafts = list(drafts)
-        index_drafts.extend(parse_draft(p) for p in sorted((ROOT / "drafts").glob("0*.html")))
-        index_drafts.sort(key=lambda draft: draft["path"].as_posix())
+        index_drafts = sorted(drafts, key=lambda draft: draft["path"].as_posix())
         for draft in index_drafts:
-            # Stubbe under mål publiceres ikke; de har deres egen liste med byggets
-            # ordtal, så de to tal ikke blandes sammen her.
             if draft["slug"] in unpublished_slugs():
                 continue
             words = word_count(draft["body"])
@@ -209,12 +221,20 @@ def main() -> int:
 
     failures = 0
     for draft in drafts:
+        wp_meta = {
+            "rank_math_title": draft["meta"].get("rank math title", ""),
+            "rank_math_description": draft["meta"].get("rank math description", ""),
+            "rank_math_focus_keyword": draft["meta"].get("rank math focus keyword", ""),
+        }
+        wp_meta = {k: v for k, v in wp_meta.items() if v}
         payload = {
             "title": draft["title"],
             "slug": draft["slug"],
             "content": draft["body"],
             "status": DRAFT_STATUS,
         }
+        if wp_meta:
+            payload["meta"] = wp_meta
         if draft["_target"]:
             collection, item_id, _ = draft["_target"]
             status, body = request(f"/{collection}/{item_id}", method="POST", payload=payload)

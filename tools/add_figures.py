@@ -10,6 +10,8 @@ idempotent: kladder der allerede har en `.bg-figure`, røres ikke.
 
 from __future__ import annotations
 
+import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +20,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from sitegen import figures  # noqa: E402
 from sitegen.pages import HEADER_RE, sources  # noqa: E402
+
+FIGURE_RE = re.compile(r'<figure class="bg-figure">.*?</figure>', re.S)
 
 
 def block(slug: str) -> str:
@@ -28,14 +32,19 @@ def block(slug: str) -> str:
     return (
         "\n" + '<figure class="bg-figure">\n'
         f'  <img src="/{figure["file"]}" alt="{alt}"'
-        ' width="960" height="540" loading="lazy" decoding="async">\n'
+        ' width="960" height="540" fetchpriority="high" decoding="async">\n'
         f'  <figcaption>{figure["caption"]}</figcaption>\n'
         "</figure>\n"
     )
 
 
 def main(argv: list[str]) -> int:
-    wanted = set(argv)
+    parser = argparse.ArgumentParser(description="Indsæt eller opdatér figur-markup i kladderne.")
+    parser.add_argument("--update", action="store_true", help="opdatér eksisterende .bg-figure-blokke")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args(argv)
+
+    wanted = set(args.slugs)
     changed = 0
     for path in sources():
         raw = path.read_text(encoding="utf-8")
@@ -48,11 +57,18 @@ def main(argv: list[str]) -> int:
                 slug = line.split(":", 1)[1].strip()
         if not slug or (wanted and slug not in wanted):
             continue
+        new_block = block(slug).strip()
         if '<figure class="bg-figure">' in raw:
+            if not args.update:
+                continue
+            updated = FIGURE_RE.sub(new_block, raw, count=1)
+            if updated != raw:
+                path.write_text(updated, encoding="utf-8")
+                changed += 1
             continue
-        path.write_text(raw[: match.end()] + block(slug) + raw[match.end() :], encoding="utf-8")
+        path.write_text(raw[: match.end()] + "\n" + new_block + "\n" + raw[match.end() :], encoding="utf-8")
         changed += 1
-    print(f"{changed} kladde(r) fik figur-markup")
+    print(f"{changed} kladde(r) fik opdateret figur-markup")
     return 0
 
 

@@ -26,6 +26,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -41,7 +42,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import roadmap_status  # noqa: E402
 
 SKIP_DIRS = {".git", "__pycache__", ".work", "node_modules", "wp-content"}
-REQUIRED_TESTS = 9
+REQUIRED_TESTS = 13
 
 
 class Result:
@@ -176,6 +177,7 @@ def check_php() -> Result:
     if not files:
         return Result("PHP-struktur", False, ["ingen PHP-filer fundet"])
 
+    php_bin = shutil.which("php")
     problems: list[str] = []
     for path in files:
         name = path.relative_to(ROOT).as_posix()
@@ -192,9 +194,18 @@ def check_php() -> Result:
         parens = code.count("(") - code.count(")")
         if braces or parens:
             problems.append(f"{name}: ubalanceret kode (braces {braces:+d}, parens {parens:+d})")
+        if php_bin:
+            lint = subprocess.run([php_bin, "-l", str(path)], capture_output=True, text=True)
+            if lint.returncode != 0:
+                msg = (lint.stderr or lint.stdout).strip().splitlines()[-1]
+                problems.append(f"{name}: php -l fejl ({msg})")
 
-    note = "php -l er ikke kørt: php findes ikke i miljøet"
-    detail = problems or [f"{len(files)} PHP-filer: <?php, guards og balanceret kode"]
+    if php_bin:
+        note = None
+        detail = problems or [f"{len(files)} PHP-filer: <?php, guards, balanceret kode og php -l OK"]
+    else:
+        note = "php -l er ikke kørt: php findes ikke i miljøet"
+        detail = problems or [f"{len(files)} PHP-filer: <?php, guards og balanceret kode"]
 
     return Result(f"PHP-struktur ({len(files)})", not problems, detail, note)
 

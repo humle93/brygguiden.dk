@@ -74,6 +74,10 @@ final class BG_REST
         $payload = is_array($body['payload'] ?? null) ? $body['payload'] : [];
         $job_id  = (string) $request->get_header('x-bg-job');
 
+        if (!preg_match('/^[a-zA-Z0-9_-]{6,64}$/', $job_id)) {
+            return new WP_Error('bg_bad_job_id', 'X-BG-Job skal være 6-64 tegn [a-zA-Z0-9_-].', ['status' => 422]);
+        }
+
         if (!isset(self::CAPABILITIES[$action])) {
             return new WP_Error('bg_unknown_action', 'Ukendt handling: ' . $action, ['status' => 422]);
         }

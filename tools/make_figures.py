@@ -9,6 +9,7 @@ to artikler aldrig deler billede. Kør scriptet efter en ændring i figures.json
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,7 @@ OUT = ROOT / "assets" / "img"
 
 HEAD = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">\n'
+    "<title>{title}</title>\n"
     '<rect width="960" height="540" fill="{bg}"/>\n'
     '<rect x="48" y="36" width="864" height="468" rx="26" fill="#fffaf5" stroke="#e6d7c7" stroke-width="3"/>\n'
 )
@@ -105,20 +107,27 @@ def glyph(slug: str, a: str, l: str) -> str:
     return GLYPHS["boenne"] % {"a": a, "l": l}
 
 
-def render(slug: str, motif: str) -> str:
+def render(slug: str, motif: str, title: str | None = None) -> str:
     a, l = accent(BASE[motif], slug)
     body = (MOTIFS[motif] % {"a": a, "l": l}) + "\n" + glyph(slug, a, l)
     bg = "#f7f1ea" if sum(slug.encode()) % 2 == 0 else "#f6f0e8"
-    return HEAD.format(bg=bg) + GROUP.format(body=body) + "</svg>\n"
+    label = html.escape(title or slug.replace("-", " ").capitalize())
+    return HEAD.format(bg=bg, title=label) + GROUP.format(body=body) + "</svg>\n"
 
 
 def main() -> int:
     mapping = json.loads(MAPPING.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
-    for slug, motif in sorted(mapping.items()):
+    for slug, entry in sorted(mapping.items()):
+        if isinstance(entry, dict):
+            motif = entry.get("motif", "")
+            title = entry.get("alt") or entry.get("caption")
+        else:
+            motif = entry
+            title = None
         if motif not in MOTIFS:
             raise SystemExit(f"{slug}: ukendt emne »{motif}«")
-        (OUT / f"{slug}.svg").write_text(render(slug, motif), encoding="utf-8")
+        (OUT / f"{slug}.svg").write_text(render(slug, motif, title=title), encoding="utf-8")
     print(f"{len(mapping)} figurer skrevet til {OUT}")
     return 0
 

@@ -20,6 +20,8 @@ FIELD_RE = re.compile(r"^([A-Za-zÆØÅæøå][A-Za-z ÆØÅæøå]*):[ \t]*(.*)
 AD_SLOT_RE = re.compile(r'\s*<div class="bg-ad-slot[^"]*"[^>]*>[\s\S]*?</div>')
 AD_PUSH_RE = re.compile(r"\s*<script>\(adsbygoogle[\s\S]*?</script>")
 AD_INS_RE = re.compile(r'\s*<ins class="adsbygoogle"[\s\S]*?</ins>')
+SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 HREF_RE = re.compile(r'href="(/[^"]*)"')
 IMG_RE = re.compile(r'src="(/assets/img/[^"]*)"')
 TAG_RE = re.compile(r"<[^>]+>")
@@ -66,7 +68,9 @@ def unpublished_slugs() -> set[str]:
 
 
 def word_count(markup: str) -> int:
-    return len(html.unescape(TAG_RE.sub(" ", markup)).split())
+    cleaned = SCRIPT_STYLE_RE.sub(" ", markup)
+    cleaned = COMMENT_RE.sub(" ", cleaned)
+    return len(html.unescape(TAG_RE.sub(" ", cleaned)).split())
 
 
 def clean_body(body: str) -> str:
@@ -137,13 +141,16 @@ def load_pages(verbose: bool = True) -> list[Page]:
     return pages
 
 
-def rewrite_links(body: str, slugs: set[str], prefix: str) -> str:
+def rewrite_links(body: str, slugs: set[str], prefix: str, redirects: set[str] | None = None) -> str:
     """Interne links bliver relative; figurstier gøres relative; resten peger på live-sitet."""
+    known = slugs | (redirects or set())
 
     def replace(match: re.Match[str]) -> str:
         href = match.group(1)
+        if href == "/":
+            return f'href="{prefix or "./"}"'
         slug = href.strip("/").split("/")[0]
-        if href == f"/{slug}/" and slug in slugs:
+        if href == f"/{slug}/" and slug in known:
             return f'href="{prefix}{slug}/"'
         return f'href="{SITE_URL}{href}"'
 

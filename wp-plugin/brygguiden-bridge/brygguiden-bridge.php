@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Brygguiden Bridge
  * Description: Sikker bro mellem Command Center og WordPress: idempotente jobs, tilladelsesrapport, installationer og kladde-import. Publicerer aldrig uden signeret godkendelse.
- * Version: 0.1.0
- * Requires PHP: 7.4
+ * Version: 0.2.0
+ * Requires PHP: 8.2
  * Author: Brygguiden
  * Text Domain: brygguiden-bridge
  *
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BG_BRIDGE_VERSION', '0.1.0');
+define('BG_BRIDGE_VERSION', '0.2.0');
 define('BG_BRIDGE_DIR', __DIR__);
 define('BG_BRIDGE_NS', 'brygguiden/v1');
 

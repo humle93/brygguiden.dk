@@ -94,7 +94,7 @@ FIGURES: dict[str, dict[str, str]] = {
 }
 
 
-def mapping() -> dict[str, str]:
+def mapping() -> dict[str, str | dict[str, str]]:
     if not MAPPING.exists():
         return {}
     return json.loads(MAPPING.read_text(encoding="utf-8"))
@@ -102,7 +102,19 @@ def mapping() -> dict[str, str]:
 
 def for_slug(slug: str) -> dict[str, str] | None:
     """Returnerer figur, alt-tekst og billedtekst til en slug (eller None)."""
-    motif = mapping().get(slug)
+    entry = mapping().get(slug)
+    if isinstance(entry, dict):
+        motif = entry.get("motif", "")
+        if not motif or motif not in FIGURES:
+            return None
+        fallback = FIGURES[motif]
+        return {
+            "motif": motif,
+            "file": f"assets/img/{slug}.svg",
+            "alt": entry.get("alt") or fallback["alt"],
+            "caption": entry.get("caption") or fallback["caption"],
+        }
+    motif = entry
     if not motif or motif not in FIGURES:
         return None
     meta = FIGURES[motif]
