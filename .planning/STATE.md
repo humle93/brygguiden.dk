@@ -2,12 +2,12 @@
 gsd_state_version: '1.0'
 milestone: v1.0
 milestone_name: Brygguiden Leverance & Monetisering
-status: planning
+status: executing
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
+  total_plans: 3
+  completed_plans: 2
   percent: 20
 ---
 
@@ -18,49 +18,52 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-10)
 
 **Core value:** Troværdige, faktatjekkede danske kaffeguides uden opdigtede tests eller priser, hvor alle ændringer går gennem kladder først og verificeres før publicering.
-**Current focus:** Phase 2 — Command Center App-Kode & 29 Søgeord
+**Current focus:** Phase 2 — Command Center App-Kode & 29 Søgeord (`02-01` færdig i repoet; `02-02` afventer live Command Center og WP-applikationsadgangskode)
 
 ## Current Position
 
 Phase: 2 of 5 (Command Center App-Kode & 29 Søgeord)
-Plan: 0 of TBD in current phase
-Status: Ready to discuss / plan Phase 2 (Phase 1 verified & complete)
-Last activity: 2026-12-10 — Byggede de 3 interaktive værktøjer (`udstyrs-finder`, `kaffe-beregner`, `kaffeabonnement-sammenligner`) i `drafts/nye-sider/` med 63 byggede sider og 19/19 unit tests; live WP-udrulning afventer fortsat
+Plan: 1 of 2 in current phase (`02-01` complete; `02-02` pending live access)
+Status: In progress — Fase 1 verifikation genopfrisket (63 sider, 26/26 tests, 7/7 `verify.py`); Fase 2 delplan `02-01` leveret og verificeret i repoet (`deploy/keywords-29.json`, `tools/cc_seed_export.py`); `02-02` afventer kørende Command Center og ejerens WP-applikationsadgangskode
+Last activity: 2026-12-10 — Byggede og verificerede 29-søgeordseksport (`deploy/keywords-29.json`) + kannibaliseringsvalidator (`tools/cc_seed_export.py`, 7 unit tests → 26/26 samlet) og genopfriskede Fase 1 verifikations-digest
 
 Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 6 min
-- Total execution time: 0.1 hours
+- Total plans completed: 2
+- Average duration: 8 min
+- Total execution time: 0.27 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Kladde-, Schema- og Live-HTTP-Baseline | 1/1 | 6 min | 6 min |
+| 2. Command Center App-Kode & 29 Søgeord | 1/2 | 10 min | 10 min |
 
 ## Accumulated Context
 
 ### Decisions
 
 - [Onboarding]: Konsoliderede `docs/ROADMAP.md` (26/39 = 67 %), `docs/DEPLOY-PLAN.md` og `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` til 5 eksekveringsfaser med bevaret draft-first og nul live-mutationer.
-- [Phase 1]: Verificerede baseline read-only mod opdateret `origin/main` (`e45dff9`): 60 byggede sider (829–1.125 ord ekskl. `<script>`/`<style>`), 0 stubbe i `drafts/UNPUBLISHED.md`, 9 interne driftsvejledninger i `docs/drift/`, 60 gyldige `FAQPage` JSON-LD, 60 SVG + 60 OG WebP, 13/13 tests (inkl. 2 PHP CLI-tests), 7/7 `verify.py`-kontroller (inkl. `php -l`) og `HTTP/2 200` på `/`, `/sitemap_index.xml`, `/robots.txt` samt `/ads.txt` (`301` på `/om-kaffeguiden/`).
-- [Interactive Tools / UNIFIED §1.2]: Implementerede de 3 interaktive danske værktøjer (`udstyrs-finder`, `kaffe-beregner`, `kaffeabonnement-sammenligner`) i `drafts/nye-sider/` med `.bg-tool`-CSS i `tools/site/style.css` + `assets/brygguiden-adsense.css`, 3 nye SVG-figurer + OG WebP (63/63 sider), interne links fra `guides-oversigt.html` og `FAQPage`-schema (19/19 unit tests inkl. Node JS-adfærdstest). Værktøjerne er udelukkende bygget i repoet og er **ikke** udrullet til live WordPress endnu.
+- [Phase 1]: Verificerede og genopfriskede baseline read-only mod `tools/verify.py` (`REQUIRED_TESTS = 26`): 63 byggede sider (829–1.125 ord ekskl. `<script>`/`<style>`), 0 stubbe i `drafts/UNPUBLISHED.md`, 9 interne driftsvejledninger i `docs/drift/`, 63 gyldige `FAQPage` JSON-LD, 63 SVG + 63 OG WebP, 26/26 tests (inkl. 2 PHP CLI-tests + Node JS-test + 7 seed-eksporttests), 7/7 `verify.py`-kontroller (inkl. `php -l`) og `HTTP/2 200` på `/`, `/sitemap_index.xml` og `/robots.txt` (`2026-12-10T12:14:01Z`–`12:14:06Z`).
+- [Interactive Tools / UNIFIED §1.2]: Implementerede de 3 interaktive danske værktøjer (`udstyrs-finder`, `kaffe-beregner`, `kaffeabonnement-sammenligner`) i `drafts/nye-sider/` med `.bg-tool`-CSS i `tools/site/style.css` + `assets/brygguiden-adsense.css`, 3 nye SVG-figurer + OG WebP (63/63 sider), interne links fra `guides-oversigt.html` og `FAQPage`-schema. Værktøjerne er udelukkende bygget i repoet og er **ikke** udrullet til live WordPress endnu.
+- [Phase 2 / 02-01]: Implementerede `tools/cc_seed_export.py` og `deploy/keywords-29.json` med 29 kanoniske danske søgeord fordelt på 5 klynger (`udstyr` 9, `brygmetoder` 6, `boenner` 5, `vand-og-vedligehold` 6, `interaktive-vaerktoejer` 3) mappet 1:1 til 29 byggede forbrugerslugger, 0 kannibalisering (normaliseret + dansk translittereret nøgle), tvungen `publish_policy: "draft"` og 7 unit tests (`tools/tests/test_cc_seed_export.py`). `docs/ROADMAP.md` punkt `3.4` forbliver ærligt `◐`, da live Command Center-import og første måling stadig afventer.
 
 ### Pending Todos
 
+- Forbind WordPress via applikationsadgangskode under Command Center → Moduler → Forbindelser (`CMD-01`), importér `deploy/keywords-29.json` i kørende Command Center med første måling (`CMD-02`), kør én draft-test i *Indholdsmaskinen* (`CMD-03`), og upload de 63 SVG-figurer + skift W3TC objektcache til `file` (`CMD-04`) i delplan `02-02`.
 - Push de 3 nye værktøjskladder (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) som kladder i WordPress, synkronisér `.bg-tool`-CSS til child-temaet, og gennemfør live mobil-/desktop-test efter ejerens godkendelse (`GROW-02`).
 
 ### Blockers/Concerns
 
-- Eksterne ejerafhængigheder for Fase 2: WordPress-applikationsadgangskode under Command Center → Moduler → Forbindelser (`CMD-01`), ejer-godkendelse af W3TC `objectcache.engine = file` (`docs/CACHING.md`) og upload af de 63 SVG-filer til `/wp-content/uploads/brygguiden/img/`.
+- Eksterne ejerafhængigheder for Fase 2 (`02-02`): WordPress-applikationsadgangskode under Command Center → Moduler → Forbindelser (`CMD-01`), kørende Command Center-instans til import af `deploy/keywords-29.json` og første SERP-måling (`CMD-02`), ejer-godkendelse af W3TC `objectcache.engine = file` (`docs/CACHING.md`) og upload af de 63 SVG-filer til `/wp-content/uploads/brygguiden/img/`.
 - Eksterne ejerafhængigheder for Fase 3–5: TCF v2.2 CMP, Search Console, AdSense (`assets/ads.txt` sync), Partner-Ads/Adtraction, AI Engine-billednøgle og live-godkendelse/test af de 3 interaktive værktøjer (`GROW-02`).
 
 ## Session Continuity
 
-Last session: 2026-12-10 11:22
-Stopped at: Repo-implementering af de 3 interaktive værktøjer (`udstyrs-finder`, `kaffe-beregner`, `kaffeabonnement-sammenligner`) gennemført og verificeret (63 sider, 19/19 tests); Fase 2 klar til planlægning/udførelse
+Last session: 2026-12-10 12:14 UTC
+Stopped at: Fase 2 delplan `02-01` gennemført og verificeret (`deploy/keywords-29.json`, `tools/cc_seed_export.py`, 26/26 unit tests, 7/7 `verify.py`) og Fase 1 verifikations-digest genopfrisket; `02-02` afventer kørende Command Center og WP-applikationsadgangskode
 Resume file: None

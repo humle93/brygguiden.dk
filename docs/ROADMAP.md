@@ -66,7 +66,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 3.1 | Projektet findes i Command Center (`deploy/projects.seed.json`) | ✓ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
 | 3.2 | 7 opgaver til brygguiden i Command Centers Todo (`deploy/todos.seed.json`) | ✓ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
 | 3.3 | WordPress forbundet via applikationsadgangskode under Moduler → Forbindelser | ◐ | [`wordpress-app-kode.html`](drift/wordpress-app-kode.html) |
-| 3.4 | De 29 søgeord lagt ind og første måling taget | ◐ | [`soegeord-i-command-center.html`](drift/soegeord-i-command-center.html) |
+| 3.4 | De 29 søgeord lagt ind og første måling taget (repo-eksport klar i `deploy/keywords-29.json`; afventer live Command Center-import) | ◐ | [`soegeord-i-command-center.html`](drift/soegeord-i-command-center.html) + [`keywords-29.json`](../deploy/keywords-29.json) |
 | 3.5 | Flowet *Indholdsmaskinen* sat op (laver kun kladder) | ◐ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
 
 ## 4. AdSense-klargøring & indeksering
@@ -114,6 +114,8 @@ Alle 39 punkter har mindst én reference i [`drafts/`](../drafts/) eller [`docs/
 | Kladde-dækning | 100 % |
 | Punkter uden side | 0 |
 | Kladder lagt i WordPress | 65 (8. december 2026; de 3 interaktive værktøjer fra 10. dec. afventer fortsat udrulning) |
+| Command Center søgeordseksport | 29/29 unikke søgeord i [`deploy/keywords-29.json`](../deploy/keywords-29.json) via [`tools/cc_seed_export.py`](../tools/cc_seed_export.py) (1:1 mod byggede slugs, `publish_policy: "draft"`, 0 kannibalisering; live CC-import afventer) |
+| Verifikation og unit tests | `tools/verify.py` 7/7 (inkl. 26/26 unit tests i `tools/tests/` og `php -l`) |
 | Sider der svarer 200 på brygguiden.dk | 51 af 66 (9. december 2026); 15 er planlagt af Autopilot |
 | Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 51 af 51 kontrolleret |
 

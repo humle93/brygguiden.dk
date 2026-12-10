@@ -4,6 +4,7 @@
 
 - [Fælles 90-dages eksekveringsplan](docs/UNIFIED-90-DAY-EXECUTION-PLAN.md) — samler uge 1–12, succeskriterier, tekniske afhængigheder og kontrolbeviser
 - [Bro til WordPress](docs/BRIDGE-CONTRACT.md) — signeret job-API, håndhævet draft-first, `tools/job_runner.py` og `wp-plugin/brygguiden-bridge/`
+- [29 søgeord til Command Center](deploy/keywords-29.json) — kanonisk 1:1-eksport (udstyr, brygmetoder, bønner, vand/vedligehold og 3 interaktive værktøjer) med `publish_policy: "draft"` og 0 kannibalisering, genereret og valideret af [`tools/cc_seed_export.py`](tools/cc_seed_export.py)
 - [Kladdeindeks](drafts/INDEX.md) — 63 forbrugerkladder (heraf 3 interaktive værktøjer), hver med fil, roadmap-punkt, slug og ordtal
 - [Ikke-publicerede kladder](drafts/UNPUBLISHED.md) — nu 0 stubbe under 800 ord samt filer i `drafts/`, der ikke er sider
 - [Interne driftsguides](docs/drift/) — 9 interne SOP- og opsætningsguides flyttet ud af `drafts/` af hensyn til AdSense-kvalitet
@@ -20,6 +21,6 @@
 
 Grundteksterne til de første 14 sider ligger i [`humle93/steamgears-site`](https://github.com/humle93/steamgears-site/tree/main/docs/library) (`kaffeguiden-*`). Sitet styres fra [Command Center](https://github.com/humle93/command-center), og de levende ændringer går gennem Command Center / MCP (se regel 3 i `AGENTS.md`).
 
-Hele verifikationen kører med ét kald: `python3 tools/verify.py` (tests, `php -l`, kompilering, links, push-script, PHP-struktur og beregnet roadmap-status). Broens og sitebyggets tests kan også køres alene: `python3 -m unittest discover -s tools/tests`.
+Hele verifikationen kører med ét kald: `python3 tools/verify.py` (tests, `php -l`, kompilering, links, push-script, PHP-struktur og beregnet roadmap-status). Broens, sitebyggets og søgeordseksportens tests kan også køres alene: `python3 -m unittest discover -s tools/tests`.
 
 Sitet kan også køres helt statisk: `python3 tools/build_site.py --check` bygger `site/` ud fra de 63 forbrugerkladder, som push-scriptet sender til WordPress — 63 sider (inkl. `/udstyrs-finder/`, `/kaffe-beregner/` og `/kaffeabonnement-sammenligner/`), forside, 404, sitemap, robots og OG-billeder — og `.github/workflows/site.yml` verificerer på push/PR og publicerer mappen til GitHub Pages ved push til `main`. Siderne ligger i git som kladder, indtil de udrulles.
