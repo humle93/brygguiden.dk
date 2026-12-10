@@ -37,10 +37,10 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | Fase | ✓ / punkter | % | Status |
 | --- | --- | --- | --- |
 | GSD 1 | 26/26 | 100 % | Complete (verificeret 10/12) |
-| GSD 2 | 0/3 | 0 % | Blokeret af ejer (adgangskode); repo-del 02-01 leveret |
-| GSD 3 | 0/3 | 0 % | Ikke startet — afhænger af GSD 2 |
-| GSD 4 | 0/5 | 0 % | Delvis repo-paritet (`assets/ads.txt` 10/12); live/UI afhænger af GSD 3 & ejer |
-| GSD 5 | 0/2 | 0 % | Blokeret (billednøgle, MWAPI 401) |
+| GSD 2 | 0/3 | 0 % | `human_needed` — repo-del `02-01` verificeret; live-plan `02-02` afventer ejerens WP app-kode |
+| GSD 3 | 0/3 | 0 % | Planlagt (`03-01-PLAN.md`) — afventer GSD 2 & ejerens CMP/GSC-opsætning |
+| GSD 4 | 0/5 | 0 % | Planlagt (`04-01-PLAN.md`) — `assets/ads.txt` repo-paritet løst i `deba0b7`; live/UI afventer GSD 3 & ejer |
+| GSD 5 | 0/2 | 0 % | Planlagt (`05-01-PLAN.md`) — blokeret af billednøgle & MWAPI `401` |
 | **I alt** | **26/39** | **66,7 %** | 13 ◐ har kladde/driftsguide, men handlingen er ikke udført |
 
 > Plan-tælleren i `STATE.md` (`completed_plans/total_plans`) måler GSD-planer, ikke checklistepunkter. Ejerens tal er checkliste-tallet ovenfor (nævner 39).
@@ -49,11 +49,11 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 
 | Blokering | Målt | Kilde | Rammer | Løses af |
 | --- | --- | --- | --- | --- |
-| AI Engine har ingen OpenAI-/billednøgle på brygguiden.dk; MWAPI har kun tekstmodeller | 2/12 2026 | `steamgears-site/docs/projektstatus.md` (Brygguiden-rækken) | GSD 5 (6.4) | Ejer |
-| Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (seneste opgørelse 10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md`, `steamgears-site/docs/library/noegle-guides-automatik-2026-12-10.md` | GSD 5, 90-dagesplan uge 7 | Følger af billednøglen |
-| MWAPI-nøglen afvises med HTTP 401 på brygguiden.dk | 8/12 og 9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` (P38/P42) | Autopilot-tekst, `promote_new()` | Ejer (ny nøgle) |
-| ~~`assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX`~~ **Løst (repo-paritet):** synkroniseret til live `pub-3051998776166018` | 10/12 2026 (`curl` mod `https://brygguiden.dk/ads.txt`, `build_site.py --check` 0 advarsler, `test_ads_txt.py`) | `assets/ads.txt`, `tools/tests/test_ads_txt.py` | GSD 4 (5.1 — `docs/ROADMAP.md` 5.1 forbliver `◐` indtil AdSense UI `Fundet`/Godkendt bekræftes) | Ejer bekræfter AdSense UI |
-| WP-applikationsadgangskode til Command Center mangler | 10/12 2026 (STATE) | `docs/ROADMAP.md` 3.3 | GSD 2 | Ejer |
+| AI Engine har ingen OpenAI-/billednøgle på brygguiden.dk; MWAPI har kun tekstmodeller | 2/12 2026 | `steamgears-site/docs/projektstatus.md` (Brygguiden-rækken) | GSD 5 (6.4) | Ejer (`05-01` Task 1) |
+| Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (seneste opgørelse 10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md`, `steamgears-site/docs/library/noegle-guides-automatik-2026-12-10.md` | GSD 5, 90-dagesplan uge 7 | Følger af billednøglen (`05-01` Task 2) |
+| MWAPI-nøglen afvises med HTTP 401 på brygguiden.dk | 8/12 og 9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` (P38/P42) | Autopilot-tekst, `promote_new()` | Ejer fornyer nøgle (`05-01` Task 1) |
+| ~~`assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX`~~ **Løst i `deba0b7` (ikke længere åben repo-blokering):** synkroniseret til live `pub-3051998776166018` | 10/12 2026 (`curl` mod `https://brygguiden.dk/ads.txt`, `build_site.py --check` 0 advarsler, `test_ads_txt.py`) | `assets/ads.txt`, `tools/tests/test_ads_txt.py` (`deba0b7`) | GSD 4 (5.1 — `docs/ROADMAP.md` 5.1 forbliver `◐` indtil AdSense UI `Fundet`/Godkendt bekræftes) | Ejer bekræfter AdSense UI (`04-01` Task 2) |
+| WP-applikationsadgangskode til Command Center mangler | 10/12 2026 (STATE) | `docs/ROADMAP.md` 3.3 | GSD 2 | Ejer (`02-02` Task 1) |
 
 *Antagelse (ikke målt):* at de 23 fejlede opslag forsvinder, når udvalgte billeder er sat — det er pluginnets dokumenterede adfærd, men ikke efterprøvet på brygguiden.dk.
 
@@ -65,7 +65,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 **Requirements**: [BASE-01, BASE-02, BASE-03, BASE-04]
 **Success Criteria** (what must be TRUE):
   1. `python3 -B tools/build_site.py --check` bygger alle 63 sider (>= 800 ord) med 0 problemer, 63 SVG-figurer, 63 OG WebP-billeder, 8 omdirigeringer og 0 stubbe i `drafts/UNPUBLISHED.md`.
-  2. `python3 -B tools/verify.py` (7/7 kontroller inkl. `php -l` og 26/26 unit tests i `tools/tests/`) og `python3 -B tools/brygguiden_faq_schema.py --check` (63/63 gyldige FAQ-schemaer) består uden fejl.
+  2. `python3 -B tools/verify.py` (7/7 kontroller inkl. `php -l` og 31/31 unit tests i `tools/tests/`) og `python3 -B tools/brygguiden_faq_schema.py --check` (63/63 gyldige FAQ-schemaer) består uden fejl.
   3. Skanning af alle 63 forbrugerkladder i `drafts/` bekræfter 0 `Humle91`-forekomster, 0 aktive `[[FILL]]`/`{{...}}`-pladsholdere og 0 utilsigtede `Kaffeguiden`-brandregressioner, mens de 9 interne vejledninger ligger adskilt i `docs/drift/`.
   4. Read-only `curl -sSI` mod `https://brygguiden.dk/`, `https://brygguiden.dk/sitemap_index.xml` og `https://brygguiden.dk/robots.txt` bekræfter `HTTP/2 200` uden ændringer på det levende site.
 **Plans**: 1 plan
@@ -86,20 +86,20 @@ Plans:
 
 Plans:
 - [x] 02-01: Byg og verificér kanonisk 29-søgeordseksport (`deploy/keywords-29.json`), kannibaliseringsvalidator (`tools/cc_seed_export.py`) og 7 unit tests
-- [ ] 02-02: Forbind WordPress via applikationsadgangskode, importér de 29 søgeord i Command Center, test Indholdsmaskinen samt upload 63 SVG-figurer og skift W3TC objektcache
+- [ ] 02-02: Ejer opretter WP-applikationsadgangskode; agent synkroniserer 63 kladder + 63 SVG'er, skifter W3TC cache fra `redis` til `file`, importerer 29 søgeord i Command Center og tester *Indholdsmaskinen*
 
 ### Phase 3: CMP/TCF v2.2 & Search Console
-**Goal**: Sikre GDPR-compliant Google CMP (TCF v2.2) med tydelig »Afvis«-funktion, bekræfte domænet i Google Search Console via Site Kit med indsendt `sitemap_index.xml`, publicere de resterende 15 Autopilot-kladder efter ejerens godkendelse og måle mobil Core Web Vitals (`docs/ROADMAP.md` 4.2–4.4).
+**Goal**: Sikre GDPR-compliant Google CMP (TCF v2.2) med tydelig »Afvis«-funktion, bekræfte domænet i Google Search Console via Site Kit med indsendt `sitemap_index.xml`, publicere/verificere de 3 interaktive værktøjer samt de resterende 15 Autopilot-kladder efter ejerens godkendelse og måle mobil Core Web Vitals (`docs/ROADMAP.md` 4.2–4.4).
 **Depends on**: Phase 2
 **Requirements**: [COMP-01, COMP-02, COMP-03]
 **Success Criteria** (what must be TRUE):
   1. Google-certificeret CMP/TCF v2.2-banner vises i privat browser uden dobbeltbanner fra Complianz, og »Afvis« blokerer annoncer/sporing (`ROADMAP` 4.2).
   2. Site Kit og Google Search Console er forbundet, og `sitemap_index.xml` viser status »Lykkedes« uden kritiske indekseringsfejl (`ROADMAP` 4.3).
-  3. Samtlige planlagte forbrugerkladder (inkl. de 15 planlagte Autopilot-sider) svarer `200` på `brygguiden.dk` efter ejerens godkendelse (op fra 51 målt 9. dec.), og mobil PageSpeed/CWV er grøn uden røde målinger (`ROADMAP` 4.4).
-**Plans**: TBD
+  3. De 3 interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) og de 15 planlagte Autopilot-sider svarer `200` på `brygguiden.dk` efter ejerens godkendelse (op fra 51 målt 9. dec.), og mobil PageSpeed/CWV er grøn uden røde målinger (`ROADMAP` 4.4).
+**Plans**: 1 plan
 
 Plans:
-- [ ] 03-01: Verificér TCF v2.2 CMP, forbind Site Kit/GSC med sitemap, udgiv resterende 15 sider og mål CWV
+- [ ] 03-01: Aktivér TCF v2.2 CMP + Site Kit/GSC, live-verificér de 3 interaktive værktøjer og 15 planlagte indlæg efter ejer-ja, og mål mobil CWV
 
 ### Phase 4: AdSense & Danske Affiliate-Netværk
 **Goal**: Synkronisere `assets/ads.txt` i repoet med ejerens verificerede `pub-`-id på live-sitet, forbinde AdSense i Command Center og aktivere godkendte danske affiliate-programmer (Partner-Ads, Adtraction) som `/go/<navn>/` med korrekt reklamemarkering (`docs/ROADMAP.md` 5.1–5.5).
@@ -113,20 +113,20 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: `assets/ads.txt`-paritet udført i repoet (`pub-3051998776166018`); bekræft AdSense UI (`Fundet`/Godkendt), aktivér AdSense-kobling i Command Center og udrul Partner-Ads/Adtraction `/go/`-links
+- [ ] 04-01: `assets/ads.txt`-paritet udført i repoet (`pub-3051998776166018`, `deba0b7`); bekræft AdSense UI (`Fundet`/Godkendt), aktivér AdSense-kobling i Command Center og udrul Partner-Ads/Adtraction `/go/`-links
 
 ### Phase 5: AI-Illustrationer & Dag-90 Evaluering
-**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle for fremhævede billeder til Pinterest), udrulle/verificere de tre repo-byggede interaktive værktøjer live samt CRO fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
+**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle + MWAPI `401` for fremhævede billeder til Pinterest), færdiggøre CRO/e-mail-afklaring på de interaktive værktøjer fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
 **Depends on**: Phase 4
 **Requirements**: [GROW-01, GROW-02, GROW-03]
 **Success Criteria** (what must be TRUE):
-  1. Billednøgle er aktiv på `brygguiden.dk`, og publicerede artikler har AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
-  2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/` — nu bygget i `drafts/nye-sider/` med beståede repo-tests i `tools/tests/` og `31/31` samlet) er udrullet til WordPress efter ejerens godkendelse, testet live på mobil/desktop (inkl. `.bg-tool`-CSS og evt. mail capture) eller formelt scope-afklaret.
+  1. OpenAI-/billednøgle i AI Engine og fornyet MWAPI-nøgle (uden `HTTP 401`) er aktive på `brygguiden.dk`, og publicerede artikler har `16:9` AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
+  2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) har dokumenteret live CRO / e-mail capture eller en eksplicit scope-afklaring fra ejeren (`GROW-02`).
   3. Dag-90 rapport med GSC-placeringer, affiliate-klik, konverteringsrate, kommission og RPM foreligger med en dokumenteret Go/No-Go-beslutning (`ROADMAP` 6.5).
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 05-01: Udrul AI-illustrationer, udrul/test interaktive værktøjer live og gennemfør Dag-90 Go/No-Go-beslutning
+- [ ] 05-01: Indsæt OpenAI-billednøgle + forny MWAPI-nøgle, generér/upload `16:9` »Illustration (AI)«-billeder, verificér Pinterest-køen og gennemfør Dag-90 Go/No-Go-evaluering
 
 ## Progress
 
@@ -136,7 +136,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 | --- | --- | --- | --- |
 | 1. Kladde-, Schema- og Live-HTTP-Baseline | 1/1 | Complete | 2026-12-10 |
-| 2. Command Center App-Kode & 29 Søgeord | 1/2 | In progress | - |
-| 3. CMP/TCF v2.2 & Search Console | 0/TBD | Not started | - |
-| 4. AdSense & Danske Affiliate-Netværk | 0/1 | Planned | - |
-| 5. AI-Illustrationer & Dag-90 Evaluering | 0/TBD | Not started | - |
+| 2. Command Center App-Kode & 29 Søgeord | 1/2 | In progress (`human_needed` på `02-02`) | - |
+| 3. CMP/TCF v2.2 & Search Console | 0/1 | Planned | - |
+| 4. AdSense & Danske Affiliate-Netværk | 0/1 | Planned (`assets/ads.txt` paritet i `deba0b7`) | - |
+| 5. AI-Illustrationer & Dag-90 Evaluering | 0/1 | Planned | - |

@@ -1,14 +1,14 @@
 # Phase 2: Command Center og 29 søgeord - Context
 
 **Gathered:** 2026-12-10
-**Status:** Ready for planning (delplan 02-01 i repoet)
+**Status:** Ready for execution (`02-01` færdig i repoet; `02-02` planlagt til live-udrulning efter ejerens WP-applikationsadgangskode)
 
 <domain>
 ## Phase Boundary
 
 Fase 2 forbereder og forbinder Brygguiden (`brygguiden.dk`) med Command Center omkring WordPress-applikationsadgangskode (`CMD-01`), de 29 prioriterede danske søgeord (`CMD-02`), kladde-først-flowet *Indholdsmaskinen* (`CMD-03`) samt upload af SVG-figurer og skift af W3TC objektcache (`CMD-04`).
 
-Delplan `02-01` dækker den deterministiske repo-side leverance uden live WordPress- eller Command Center-mutationer: en kanonisk, kannibaliseringskontrolleret 29-søgeordseksport (`deploy/keywords-29.json`) og et CLI-/valideringsværktøj (`tools/cc_seed_export.py`) med tilhørende unit tests (`tools/tests/test_cc_seed_export.py`). Den egentlige live-forbindelse og import i kørende Command Center samt første SERP-måling forbliver afhængige af kørende Command Center og ejerens applikationsadgangskode (`02-02`).
+Delplan `02-01` (fuldført i repoet) leverer den deterministiske repo-pakke uden live WordPress- eller Command Center-mutationer: en kanonisk, kannibaliseringskontrolleret 29-søgeordseksport (`deploy/keywords-29.json`) og CLI-/valideringsværktøjet (`tools/cc_seed_export.py`) med 7 unit tests (`tools/tests/test_cc_seed_export.py`). Delplan `02-02` (`autonomous: false`) dækker ejerens oprettelse af WordPress-applikationsadgangskode samt agentens efterfølgende live-udrulning af de 63 forbrugerkladder (`draft`-status), 63 SVG-figurer, 29 søgeord i Command Center, *Indholdsmaskinen*-kladdegaranti og skift af W3TC objektcache fra `redis` til `file`.
 
 </domain>
 
