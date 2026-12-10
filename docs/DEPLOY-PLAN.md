@@ -1,6 +1,6 @@
 # Deployplan — brygguiden.dk (AdSense & Monetisering)
 
-**Opdateret:** 10. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md)
+**Opdateret:** 10. december 2026 · **Roadmap:** [`ROADMAP.md`](ROADMAP.md) · **GSD-faser og blokeringer:** [`.planning/ROADMAP.md`](../.planning/ROADMAP.md)
 
 Sitet har 74 offentlige URL'er i WordPress-sitemappen: 54 indlæg og 20 sider (målt 9. december 2026). Repoet har nu **63 forbrugerkladder** i `drafts/` (0 stubbe under 800 ord, heraf 3 interaktive værktøjer tilføjet 10. december 2026 som endnu ikke er pushet til WordPress) og **9 interne driftsguides** i [`docs/drift/`](drift/), som er flyttet ud af `drafts/` for at beskytte mod utilsigtet publicering til forbrugersitet. Denne plan dækker de sidste trin for at få **brygguiden.dk** godkendt i Google AdSense og klar til affiliate. Alt nedenfor ligger i repoet. Udrulningen af de første 60 sider blev gennemført 8. december 2026 efter ejerens godkendelse (se trin 3); indtil da var intet ændret på det levende site herfra (regel 3 i [`AGENTS.md`](../AGENTS.md)).
 

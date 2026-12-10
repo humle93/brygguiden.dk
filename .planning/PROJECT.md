@@ -22,10 +22,10 @@ Troværdige, faktatjekkede danske kaffeguides uden opdigtede tests eller priser,
 - ✓ Fundament etableret: domæne på `https://brygguiden.dk`, dansk sprog (`da-DK`), GeneratePress child-tema, sikkerheds-/SEO-plugins og fungerende `/sitemap_index.xml` samt `/robots.txt` (`docs/ROADMAP.md` Fase 0: 8/8).
 - ✓ Dansk indhold og E-E-A-T-oprydning i kladder: konsekvent **Brygguiden**-brand, forfatternavn **Brygguiden Redaktionen**, ét datoformat (`Opdateret: ...`) og tillidssider (`Om Brygguiden`, `Sådan tester vi`, `Affiliate og reklame`, `Privatliv og cookies`, `Kontakt`) (`docs/ROADMAP.md` Fase 1: 6/6).
 - ✓ Design & Core Web Vitals-klargøring: 0-CLS AdSense CSS med faste annoncehøjder (`assets/brygguiden-adsense.css`), lokalt system-font-stack, SVG-logo (`assets/brygguiden-logo.svg`) og genbrugelige blokke (`docs/ROADMAP.md` Fase 2: 5/5).
-- ✓ Komplet kladde- og figurbase: 60 forbrugerkladder i `drafts/` (alle 60 bygges som statiske sider >= 800 ord med 0 stubbe i `drafts/UNPUBLISHED.md`, efter `02`–`04` blev udbygget og 9 interne driftsvejledninger blev flyttet til `docs/drift/`), 60 gyldige `FAQPage`-schemaer, 60 unikke SVG-figurer i `assets/img/` samt `1200x630` Open Graph `.webp`-generering (`tools/make_og_images.py`).
+- ✓ Komplet kladde- og figurbase: 63 forbrugerkladder i `drafts/` (alle 63 bygges som statiske sider >= 800 ord med 0 stubbe i `drafts/UNPUBLISHED.md`, efter `02`–`04` blev udbygget og 9 interne driftsvejledninger blev flyttet til `docs/drift/`), 63 gyldige `FAQPage`-schemaer, 63 unikke SVG-figurer i `assets/img/` samt `1200x630` Open Graph `.webp`-generering (`tools/make_og_images.py`).
 - ✓ Command Center seed-konfiguration og Brygguiden Bridge: projekt- og todo-seeds registreret (`deploy/projects.seed.json`, `deploy/todos.seed.json`), signeret MU-plugin (`wp-plugin/brygguiden-bridge/` v0.2.0) med 13 beståede unit tests i `tools/tests/test_bridge.py` (inkl. PHP CLI-testsele) samt 7 beståede kontroller i `tools/verify.py` (inkl. `php -l`).
 
-- ✓ **BASE-01..04:** Fuld baseline verificeret i Fase 1 (2026-12-10): 60 byggede sider (829–1.125 ord i brødteksten), 0 stubbe, 60 gyldige `FAQPage`-schemaer, 60 SVG + 60 OG WebP, 0 aktive pladsholdere/brandregressioner og `HTTP/2 200` på `/`, `/sitemap_index.xml` og `/robots.txt`.
+- ✓ **BASE-01..04:** Fuld baseline verificeret i Fase 1 (2026-12-10): 63 byggede sider (829–1.125 ord i brødteksten), 0 stubbe, 63 gyldige `FAQPage`-schemaer, 63 SVG + 63 OG WebP, 0 aktive pladsholdere/brandregressioner og `HTTP/2 200` på `/`, `/sitemap_index.xml` og `/robots.txt`.
 
 ### Aktive
 
@@ -60,8 +60,8 @@ Troværdige, faktatjekkede danske kaffeguides uden opdigtede tests eller priser,
 | --- | --- | --- |
 | Konsekvent brand **Brygguiden** | Undgå navneforvirring i logo, menuer, SEO-titler og footer | ✓ Godkendt — gennemført i kladder og live 301 |
 | Draft-first låst i kode (`brygguiden-bridge` v0.2.0 + `brygguiden_push.py`) | Forhindre utilsigtede live-ændringer og beskytte eksisterende sider | ✓ Godkendt — 13/13 tests og `verify.py` grøn |
-| Én unik SVG-figur og OG WebP pr. forbrugerartikel via `make_figures.py` / `make_og_images.py` | Sikre visuel variation og rig SEO-metadata før AI-illustrationer | ✓ Godkendt — 60/60 SVG + 60 OG WebP verificeret |
-| Interne driftsvejledninger udskilt til `docs/drift/` | Holde det offentlige site og WordPress-indhold rent for interne SOP'er | ✓ Godkendt — 9 filer i `docs/drift/`, 60 i `drafts/` |
+| Én unik SVG-figur og OG WebP pr. forbrugerartikel via `make_figures.py` / `make_og_images.py` | Sikre visuel variation og rig SEO-metadata før AI-illustrationer | ✓ Godkendt — 63/63 SVG + 63 OG WebP verificeret |
+| Interne driftsvejledninger udskilt til `docs/drift/` | Holde det offentlige site og WordPress-indhold rent for interne SOP'er | ✓ Godkendt — 9 filer i `docs/drift/`, 63 i `drafts/` |
 | W3TC objektcache skiftes fra `redis` til `file` | Simply.com understøtter ikke Redis på nuværende plan (`docs/CACHING.md`) | — Afventer ejerens godkendelse |
 | 90-dages kill-switch fastholdes | Stoppe eller dreje projektet ved 0 kr. kommission efter 90 dages trafik | — Afventer Dag-90 data |
 

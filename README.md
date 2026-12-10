@@ -9,6 +9,7 @@
 - [Ikke-publicerede kladder](drafts/UNPUBLISHED.md) — nu 0 stubbe under 800 ord samt filer i `drafts/`, der ikke er sider
 - [Interne driftsguides](docs/drift/) — 9 interne SOP- og opsætningsguides flyttet ud af `drafts/` af hensyn til AdSense-kvalitet
 - [Roadmap](docs/ROADMAP.md) — faser, status pr. punkt og næste skridt. Fremskridtet beregnes af `tools/roadmap_status.py` ud fra statusmarkeringerne i filen og skrives ikke i hånden her
+- [GSD-plan](.planning/ROADMAP.md) — de samme punkter ordnet i 5 eksekveringsfaser med afhængigheder, succeskriterier, ejer- vs. agent-handling og målte blokeringer; status pr. fase beregnes med `python3 tools/roadmap_status.py --gsd`. Se også [STATE](.planning/STATE.md), [PROJECT](.planning/PROJECT.md) og [REQUIREMENTS](.planning/REQUIREMENTS.md)
 - [Deployplan](docs/DEPLOY-PLAN.md) — AdSense-klargøring, kontroller, adgang og rollback
 - [Caching](docs/CACHING.md) — page cache og objektcache på det levende site: målinger, Redis-bypass og kontroltrin
 - [Statisk site](tools/build_site.py) — `python3 tools/build_site.py` bygger hele sitet som rene HTML-sider i `site/`; [workflowen](.github/workflows/site.yml) kører verifikation på push og PR samt publicerer mappen til GitHub Pages ved push til `main`

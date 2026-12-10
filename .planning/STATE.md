@@ -25,9 +25,10 @@ See: .planning/PROJECT.md (updated 2026-12-10)
 Phase: 2 of 5 (Command Center App-Kode & 29 Søgeord)
 Plan: 1 of 2 in current phase (`02-01` complete; `02-02` pending live access)
 Status: In progress — Fase 1 verifikation genopfrisket (63 sider, 26/26 tests, 7/7 `verify.py`); Fase 2 delplan `02-01` leveret og verificeret i repoet (`deploy/keywords-29.json`, `tools/cc_seed_export.py`); `02-02` afventer kørende Command Center og ejerens WP-applikationsadgangskode
-Last activity: 2026-12-10 — Byggede og verificerede 29-søgeordseksport (`deploy/keywords-29.json`) + kannibaliseringsvalidator (`tools/cc_seed_export.py`, 7 unit tests → 26/26 samlet) og genopfriskede Fase 1 verifikations-digest
+Last activity: 2026-12-10 — Tilføjede punkt-mapping, ejer/agent-fordeling og målte blokeringer i `.planning/ROADMAP.md` samt `tools/roadmap_status.py --gsd` (+3 tests → 29/29 samlet); før det 29-søgeordseksport (`deploy/keywords-29.json`, `tools/cc_seed_export.py`)
 
-Progress: [██░░░░░░░░] 20%
+Progress (GSD-planer): [██░░░░░░░░] 20% — 2 af 3 planlagte planer; ikke ejerens hovedtal
+Progress (checkliste, nævner 39): 26/39 ✓ = 66,7 % pr. 10/12 — GSD 1 26/26, GSD 2 0/3, GSD 3 0/3, GSD 4 0/5, GSD 5 0/2. Genberegn med `python3 tools/roadmap_status.py --gsd`.
 
 ## Performance Metrics
 
@@ -61,6 +62,7 @@ Progress: [██░░░░░░░░] 20%
 
 - Eksterne ejerafhængigheder for Fase 2 (`02-02`): WordPress-applikationsadgangskode under Command Center → Moduler → Forbindelser (`CMD-01`), kørende Command Center-instans til import af `deploy/keywords-29.json` og første SERP-måling (`CMD-02`), ejer-godkendelse af W3TC `objectcache.engine = file` (`docs/CACHING.md`) og upload af de 63 SVG-filer til `/wp-content/uploads/brygguiden/img/`.
 - Eksterne ejerafhængigheder for Fase 3–5: TCF v2.2 CMP, Search Console, AdSense (`assets/ads.txt` sync), Partner-Ads/Adtraction, AI Engine-billednøgle og live-godkendelse/test af de 3 interaktive værktøjer (`GROW-02`).
+- Målte blokeringer (kilder i `.planning/ROADMAP.md` → *Blokeringer*): ingen OpenAI-/billednøgle i AI Engine på brygguiden.dk (2/12); 23 fejlede Pinterest-opslag »needs a photo« (seneste opgørelse 10/12, tidligere 22 → 27); MWAPI-nøglen afvist med HTTP 401 (8/12 og 9/12); `assets/ads.txt` har stadig placeholder-id (10/12).
 
 ## Session Continuity
 

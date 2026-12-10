@@ -20,6 +20,43 @@ Dette GSD-roadmap konsoliderer repoets tekniske checkliste (`docs/ROADMAP.md`: 2
 - [ ] **Phase 4: AdSense & Danske Affiliate-Netværk** - Synkronisér `assets/ads.txt`, forbind AdSense i Command Center og aktivér godkendte Partner-Ads- og Adtraction-links via `/go/<navn>/`.
 - [ ] **Phase 5: AI-Illustrationer & Dag-90 Evaluering** - Tilføj AI-illustrationer mærket »Illustration (AI)«, færdiggør eller afklar interaktive værktøjer/CRO og gennemfør Dag-90 Go/No-Go-evaluering.
 
+## Fremdrift mod `docs/ROADMAP.md` (nævner: de 39 checklistepunkter)
+
+Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/ROADMAP.md). Tabellen nedenfor ordner dem i GSD-faser. Kolonnen *Punkter* læses maskinelt af `python3 tools/roadmap_status.py --gsd`, som tæller ✓ pr. fase ud fra markeringerne i `docs/ROADMAP.md` og fejler, hvis et punkt mangler eller er mappet to gange. Procent pr. fase = ✓ i fasens punkter / fasens punkter; samlet = alle ✓ / 39.
+
+| Fase | Punkter | Ejer-handling | Agent-handling |
+| --- | --- | --- | --- |
+| GSD 1 | 0.1-0.8, 1.1-1.6, 2.1-2.5, 3.1, 3.2, 4.1, 6.1, 6.2, 6.3, 6.6 | — (afsluttet) | Holde `tools/verify.py`, `build_site.py --check` og FAQ-schema grønne |
+| GSD 2 | 3.3, 3.4, 3.5 | Oprette WP-applikationsadgangskode i Command Center; godkende W3TC `file`-objektcache | Importere `deploy/keywords-29.json`, sætte *Indholdsmaskinen* op som kladde-først, uploade 63 SVG'er via MCP |
+| GSD 3 | 4.2, 4.3, 4.4 | Vælge/aktivere TCF v2.2-CMP; bekræfte Search Console (Google-konto); godkende de planlagte sider | Verificere »Afvis« i privat browser, indsende sitemap via Site Kit, måle PageSpeed mobil |
+| GSD 4 | 5.1, 5.2, 5.3, 5.4, 5.5 | AdSense-ansøgning og publisher-id; konti hos Partner-Ads/Adtraction | Synkronisere `assets/ads.txt` (placeholder i dag), oprette `/go/`-links med `rel="sponsored nofollow"`, testklik |
+| GSD 5 | 6.4, 6.5 | Lægge OpenAI-billednøgle i AI Engine → Settings; tage Dag-90-beslutningen | Generere/udrulle »Illustration (AI)«-billeder, genstarte Pinterest-køen, samle Dag-90-tal |
+
+**Snapshot 10/12 2026** (output af `python3 tools/roadmap_status.py --gsd`; genberegn før brug — tallet her er ikke kilden):
+
+| Fase | ✓ / punkter | % | Status |
+| --- | --- | --- | --- |
+| GSD 1 | 26/26 | 100 % | Complete (verificeret 10/12) |
+| GSD 2 | 0/3 | 0 % | Blokeret af ejer (adgangskode); repo-del 02-01 leveret |
+| GSD 3 | 0/3 | 0 % | Ikke startet — afhænger af GSD 2 |
+| GSD 4 | 0/5 | 0 % | Ikke startet — afhænger af GSD 3 |
+| GSD 5 | 0/2 | 0 % | Blokeret (billednøgle, MWAPI 401) |
+| **I alt** | **26/39** | **66,7 %** | 13 ◐ har kladde/driftsguide, men handlingen er ikke udført |
+
+> Plan-tælleren i `STATE.md` (`completed_plans/total_plans`) måler GSD-planer, ikke checklistepunkter. Ejerens tal er checkliste-tallet ovenfor (nævner 39).
+
+## Blokeringer (målt, med kilde)
+
+| Blokering | Målt | Kilde | Rammer | Løses af |
+| --- | --- | --- | --- | --- |
+| AI Engine har ingen OpenAI-/billednøgle på brygguiden.dk; MWAPI har kun tekstmodeller | 2/12 2026 | `steamgears-site/docs/projektstatus.md` (Brygguiden-rækken) | GSD 5 (6.4) | Ejer |
+| Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (seneste opgørelse 10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md`, `steamgears-site/docs/library/noegle-guides-automatik-2026-12-10.md` | GSD 5, 90-dagesplan uge 7 | Følger af billednøglen |
+| MWAPI-nøglen afvises med HTTP 401 på brygguiden.dk | 8/12 og 9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` (P38/P42) | Autopilot-tekst, `promote_new()` | Ejer (ny nøgle) |
+| `assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX` | 10/12 2026 (`build_site.py --check`-advarsel) | `tools/build_site.py` | GSD 4 (5.1) | Ejer giver id, agent synkroniserer |
+| WP-applikationsadgangskode til Command Center mangler | 10/12 2026 (STATE) | `docs/ROADMAP.md` 3.3 | GSD 2 | Ejer |
+
+*Antagelse (ikke målt):* at de 23 fejlede opslag forsvinder, når udvalgte billeder er sat — det er pluginnets dokumenterede adfærd, men ikke efterprøvet på brygguiden.dk.
+
 ## 🚧 v1.0 Brygguiden Leverance & Monetisering (In Progress)
 
 ### Phase 1: Kladde-, Schema- og Live-HTTP-Baseline

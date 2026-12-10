@@ -15,6 +15,12 @@ Brug:
     python3 tools/roadmap_status.py            # menneskelig opsummering
     python3 tools/roadmap_status.py --json     # maskinlæsbart
     python3 tools/roadmap_status.py --write    # ret de udledte tal i filen
+    python3 tools/roadmap_status.py --gsd      # fremskridt pr. GSD-fase (.planning/ROADMAP.md)
+
+GSD-faserne i .planning/ROADMAP.md ejer ingen egne punkter: de har en
+mappingtabel med rækker som `| GSD 2 | 3.3, 3.4, 3.5 |`, og procenten pr.
+fase beregnes her ud fra markeringerne i docs/ROADMAP.md. Hvert punkt skal
+være mappet præcis én gang, ellers fejler kommandoen.
 """
 
 from __future__ import annotations
@@ -27,6 +33,11 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ROADMAP = ROOT / "docs" / "ROADMAP.md"
+GSD_ROADMAP = ROOT / ".planning" / "ROADMAP.md"
+
+# | GSD 2 | 3.3, 3.4, 3.5 | ...   (resten af kolonnerne er fri tekst)
+# Intervaller inden for samme afsnit er tilladt: `0.1-0.8`.
+GSD_ROW = re.compile(r"^\|\s*GSD\s+(\d+)\s*\|\s*([0-9.,\s-]+?)\s*\|")
 
 DONE = "✓"
 PARTIAL = "◐"
@@ -159,6 +170,76 @@ def analyze(path: pathlib.Path = ROADMAP) -> dict:
     }
 
 
+def _expand(spec: str) -> list[str]:
+    ids: list[str] = []
+    for part in (p.strip() for p in spec.split(",")):
+        if not part:
+            continue
+        if "-" in part:
+            start, end = (s.strip() for s in part.split("-", 1))
+            s_phase, s_no = start.split(".")
+            e_phase, e_no = end.split(".")
+            if s_phase != e_phase or int(e_no) < int(s_no):
+                raise RoadmapError(f"ugyldigt interval {part!r} i GSD-mappingen")
+            ids.extend(f"{s_phase}.{n}" for n in range(int(s_no), int(e_no) + 1))
+        else:
+            ids.append(part)
+    return ids
+
+
+def analyze_gsd(gsd_path: pathlib.Path = GSD_ROADMAP, roadmap_path: pathlib.Path = ROADMAP) -> dict:
+    """Fremskridt pr. GSD-fase; nævneren er punkterne i docs/ROADMAP.md."""
+    data = analyze(roadmap_path)
+    if not gsd_path.exists():
+        raise RoadmapError(f"finder ikke {gsd_path}")
+
+    markers: dict[str, str] = {}
+    for line in roadmap_path.read_text(encoding="utf-8").splitlines():
+        if POINT_ROW.match(line):
+            cells = _cells(line)
+            markers[cells[0].replace(" ", "")] = _marker(cells[2]) or ""
+
+    phases: dict[str, dict] = {}
+    seen: dict[str, str] = {}
+    problems: list[str] = []
+    for line in gsd_path.read_text(encoding="utf-8").splitlines():
+        match = GSD_ROW.match(line)
+        if not match:
+            continue
+        phase = match.group(1)
+        ids = _expand(match.group(2))
+        bucket = phases.setdefault(phase, {"ids": [], "total": 0, "done": 0, "partial": 0, "missing": 0})
+        for identifier in ids:
+            if identifier not in markers:
+                problems.append(f"GSD {phase}: punkt {identifier} findes ikke i docs/ROADMAP.md")
+                continue
+            if identifier in seen:
+                problems.append(f"punkt {identifier} er mappet til både GSD {seen[identifier]} og GSD {phase}")
+                continue
+            seen[identifier] = phase
+            bucket["ids"].append(identifier)
+            bucket["total"] += 1
+            bucket[{DONE: "done", PARTIAL: "partial", MISSING: "missing"}[markers[identifier]]] += 1
+
+    if not phases:
+        raise RoadmapError(f"ingen `| GSD n | … |`-rækker i {gsd_path}")
+
+    unmapped = sorted(set(markers) - set(seen), key=lambda s: tuple(int(x) for x in s.split(".")))
+    if unmapped:
+        problems.append("ikke mappet til en GSD-fase: " + ", ".join(unmapped))
+
+    for bucket in phases.values():
+        bucket["percent"] = percent(bucket["done"], bucket["total"])
+
+    return {
+        "total": data["total"],
+        "done": data["done"],
+        "percent_exact": round(data["done"] * 100 / data["total"], 1) if data["total"] else 0.0,
+        "phases": {k: phases[k] for k in sorted(phases, key=int)},
+        "problems": problems,
+    }
+
+
 def percent(part: int, whole: int) -> int:
     if whole <= 0:
         return 0
@@ -216,9 +297,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--write", action="store_true", help="ret de udledte tal i filen")
     parser.add_argument("--file", default=None, help="alternativ roadmap-fil")
+    parser.add_argument("--gsd", action="store_true", help="fremskridt pr. GSD-fase i .planning/ROADMAP.md")
     args = parser.parse_args(argv)
 
     path = pathlib.Path(args.file) if args.file else ROADMAP
+
+    if args.gsd:
+        try:
+            gsd = analyze_gsd(GSD_ROADMAP, path)
+        except RoadmapError as err:
+            print(f"FEJL: {err}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(gsd, ensure_ascii=False, indent=2))
+        else:
+            print(f"GSD-roadmap : {GSD_ROADMAP.relative_to(ROOT)} (nævner: {path.name})")
+            print(f"I alt       : {gsd['done']}/{gsd['total']} ✓ = {gsd['percent_exact']} %")
+            for phase, bucket in gsd["phases"].items():
+                print(
+                    f"  GSD {phase}: {bucket['done']}/{bucket['total']} ✓ = {bucket['percent']} % "
+                    f"({bucket['partial']} ◐, {bucket['missing']} ☐) · {', '.join(bucket['ids'])}"
+                )
+            for problem in gsd["problems"]:
+                print(f"  PROBLEM: {problem}")
+        return 0 if not gsd["problems"] else 1
 
     try:
         data = analyze(path)

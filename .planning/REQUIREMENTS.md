@@ -7,9 +7,9 @@
 
 ### Kladde-, Schema- og Live-HTTP-Baseline
 
-- [x] **BASE-01**: Statisk site-byg (`python3 tools/build_site.py --check`) består uden fejl med alle 60 sider over 800 ord, 0 stubbe i `drafts/UNPUBLISHED.md`, gyldige relative links, 60 SVG-figurer, 60 OG WebP-billeder og 8 omdirigeringer.
-- [x] **BASE-02**: Repoets verifikationssuite (`python3 tools/verify.py`, 7/7 inkl. `php -l`), bro-/byg-tests (13/13 i `tools/tests/`) og FAQPage JSON-LD-kontrol (`python3 tools/brygguiden_faq_schema.py --check`, 60/60) passerer uden fejl.
-- [x] **BASE-03**: Alle 60 forbrugerkladder i `drafts/` er skannet og fri for uafklarede `[[...]]`/`{{...}}`-pladsholdere, `Humle91`-forfatternavne og utilsigtede `Kaffeguiden`-brandregressioner (samt afstemt mod de 9 interne driftsvejledninger i `docs/drift/`).
+- [x] **BASE-01**: Statisk site-byg (`python3 tools/build_site.py --check`) består uden fejl med alle 63 sider over 800 ord, 0 stubbe i `drafts/UNPUBLISHED.md`, gyldige relative links, 63 SVG-figurer, 63 OG WebP-billeder og 8 omdirigeringer.
+- [x] **BASE-02**: Repoets verifikationssuite (`python3 tools/verify.py`, 7/7 inkl. `php -l`), bro-/byg-tests (29/29 i `tools/tests/`, målt 10/12) og FAQPage JSON-LD-kontrol (`python3 tools/brygguiden_faq_schema.py --check`, 63/63) passerer uden fejl.
+- [x] **BASE-03**: Alle 63 forbrugerkladder i `drafts/` er skannet og fri for uafklarede `[[...]]`/`{{...}}`-pladsholdere, `Humle91`-forfatternavne og utilsigtede `Kaffeguiden`-brandregressioner (samt afstemt mod de 9 interne driftsvejledninger i `docs/drift/`).
 - [x] **BASE-04**: Read-only HTTP-baseline (`curl -sSI`) mod `https://brygguiden.dk/`, `https://brygguiden.dk/sitemap_index.xml` og `https://brygguiden.dk/robots.txt` returnerer `HTTP/2 200` uden live-mutationer.
 
 ### Command Center & Søgeordsdrift
@@ -17,7 +17,7 @@
 - [ ] **CMD-01**: WordPress-applikationsadgangskode er oprettet og forbundet i Command Center under Moduler → Forbindelser med bestået forbindelsestest (`docs/ROADMAP.md` 3.3).
 - [ ] **CMD-02**: De 29 prioriterede søgeord er importeret i Command Center, knyttet til entydige mål-URL'er uden kannibalisering, og første måling er gemt (`docs/ROADMAP.md` 3.4).
 - [ ] **CMD-03**: Flowet *Indholdsmaskinen* er opsat med tvungen kladde-først-spærring (ingen auto-publicering) og verificeret med mindst én kladdeleverance (`docs/ROADMAP.md` 3.5).
-- [ ] **CMD-04**: W3TC objektcache er skiftet fra Redis-bypass til `file`-engine efter ejerens godkendelse (`docs/CACHING.md`), og de 60 SVG-figurer er uploadet til `/wp-content/uploads/brygguiden/img/` svarende til sti-omskrivningen i `tools/brygguiden_push.py`.
+- [ ] **CMD-04**: W3TC objektcache er skiftet fra Redis-bypass til `file`-engine efter ejerens godkendelse (`docs/CACHING.md`), og de 63 SVG-figurer er uploadet til `/wp-content/uploads/brygguiden/img/` svarende til sti-omskrivningen i `tools/brygguiden_push.py`.
 
 ### Samtykke (CMP) & Search Console
 

@@ -119,6 +119,10 @@ Alle 39 punkter har mindst én reference i [`drafts/`](../drafts/) eller [`docs/
 | Sider der svarer 200 på brygguiden.dk | 51 af 66 (9. december 2026); 15 er planlagt af Autopilot |
 | Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 51 af 51 kontrolleret |
 
+## GSD-faser
+
+Punkterne ovenfor er ordnet i eksekveringsfaser med afhængigheder, ejer-/agent-handling og målte blokeringer i [`.planning/ROADMAP.md`](../.planning/ROADMAP.md). Den fil ejer ingen egne punkter; fremdriften pr. fase beregnes ud fra markeringerne her med `python3 tools/roadmap_status.py --gsd`.
+
 ## Regler for indholdet
 
 1. **Dansk.** Intet oversættes til engelsk; en engelsk udgave er et særskilt projekt med eget domæne.
