@@ -37,8 +37,10 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/nye-sider/espresso-forhold-og-dosis.html` | 6.6 — ny guide (batch 2) | `/espresso-forhold-og-dosis/` | 851 | nej |
 | `drafts/nye-sider/espressomaskine.html` | 6.2 — kerneside (espressomaskine) | `/espressomaskine/` | 906 | nej |
 | `drafts/nye-sider/flat-white-latte-cappuccino.html` | 6.6 — ny guide (batch 2) | `/flat-white-latte-cappuccino/` | 909 | nej |
-| `drafts/nye-sider/guides-oversigt.html` | 2.5 — genbrugelige blokke og guideoversigt | `/guides-oversigt/` | 885 | nej |
+| `drafts/nye-sider/guides-oversigt.html` | 2.5 — genbrugelige blokke og guideoversigt | `/guides-oversigt/` | 933 | nej |
+| `drafts/nye-sider/kaffe-beregner.html` | UNIFIED 1.2 / Uge 2 — interaktivt værktøj (repo-klar, afventer WP-udrulning) | `/kaffe-beregner/` | 963 | nej |
 | `drafts/nye-sider/kaffe-i-fryseren.html` | 6.6 — ny guide (batch 2) | `/kaffe-i-fryseren/` | 1116 | nej |
+| `drafts/nye-sider/kaffeabonnement-sammenligner.html` | UNIFIED 1.2 / Uge 5 — interaktivt værktøj (repo-klar, afventer WP-udrulning) | `/kaffeabonnement-sammenligner/` | 949 | nej |
 | `drafts/nye-sider/kaffeboenner-opbevaring.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/kaffeboenner-opbevaring/` | 835 | nej |
 | `drafts/nye-sider/kaffegrums-i-haven.html` | 6.6 — ny guide (batch 2) | `/kaffegrums-i-haven/` | 887 | nej |
 | `drafts/nye-sider/kaffemaskine-med-kvaern.html` | 6.2 — kerneside (ny) | `/kaffemaskine-med-kvaern/` | 849 | nej |
@@ -60,6 +62,7 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/nye-sider/stempelkande-vs-pour-over.html` | 6.2 — sammenligningsside (ny) | `/stempelkande-vs-pour-over/` | 913 | nej |
 | `drafts/nye-sider/supermarkedskaffe-vs-friskristet.html` | 6.6 — ny guide (batch 2) | `/supermarkedskaffe-vs-friskristet/` | 849 | nej |
 | `drafts/nye-sider/tamping-og-distribution.html` | 6.6 — ny guide (batch 2) | `/tamping-og-distribution/` | 957 | nej |
+| `drafts/nye-sider/udstyrs-finder.html` | UNIFIED 1.2 / Uge 2 — interaktivt værktøj (repo-klar, afventer WP-udrulning) | `/udstyrs-finder/` | 949 | nej |
 | `drafts/nye-sider/vandfilter-til-espressomaskine.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandfilter-til-espressomaskine/` | 836 | nej |
 | `drafts/nye-sider/vandkvalitet-til-kaffe.html` | 6.6 — ny guide (batch 2) | `/vandkvalitet-til-kaffe/` | 841 | nej |
 | `drafts/nye-sider/vandtemperatur-til-kaffe.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/vandtemperatur-til-kaffe/` | 841 | nej |

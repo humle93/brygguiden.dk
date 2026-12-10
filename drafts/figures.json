@@ -109,6 +109,11 @@
     "alt": "Illustration af smagshjul og skål til fejlfinding af sur og bitter kaffe",
     "caption": "Figur: sur kaffe skyldes underekstraktion, mens bitter kaffe skyldes overekstraktion."
   },
+  "kaffe-beregner": {
+    "motif": "udstyr",
+    "alt": "Illustration af digital vægt, kaffemængde og vandforhold til beregning af kaffeøkonomi og dosering",
+    "caption": "Figur: beregn din pris pr. kop, dit årlige bønneforbrug og den præcise dosering i gram."
+  },
   "kaffe-i-fryseren": {
     "motif": "bonner",
     "alt": "Illustration af tætsluttende pose med kaffebønner til nedfrysning",
@@ -118,6 +123,11 @@
     "motif": "bonner",
     "alt": "Illustration af friskristede kaffebønner og pose til fast kaffeabonnement",
     "caption": "Figur: med et kaffeabonnement får du nyristede bønner i det tempo, du drikker dem."
+  },
+  "kaffeabonnement-sammenligner": {
+    "motif": "bonner",
+    "alt": "Illustration af kaffepose og bønner til sammenligning af kaffeabonnementer efter ristning og pris pr. kilo",
+    "caption": "Figur: sammenlign kaffeabonnementer ud fra ristningsprofil, pris pr. kilo og dit månedlige forbrug."
   },
   "kaffeboenner-opbevaring": {
     "motif": "bonner",
@@ -278,6 +288,11 @@
     "motif": "espresso",
     "alt": "Illustration af espressomaskine og portafilter til lige tamping og distribution",
     "caption": "Figur: jævn fordeling og et plant, fast tryk med tamperen forhindrer kanaldannelse i espressoen."
+  },
+  "udstyrs-finder": {
+    "motif": "oversigt",
+    "alt": "Illustration af oversigtskort og udstyrsvalg til valg af brygmetode og kaffekværn",
+    "caption": "Figur: vælg brygmetode og kværntype ud fra budget, morgentid, smag og antal kopper."
   },
   "vandfilter-til-espressomaskine": {
     "motif": "vand",

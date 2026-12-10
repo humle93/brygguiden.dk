@@ -78,17 +78,17 @@ Plans:
 - [ ] 04-01: Synkronisér ads.txt, aktivér AdSense-kobling og udrul verificerede Partner-Ads/Adtraction `/go/`-links
 
 ### Phase 5: AI-Illustrationer & Dag-90 Evaluering
-**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle for fremhævede billeder til Pinterest), færdiggøre/afklare interaktive værktøjer samt CRO fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
+**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle for fremhævede billeder til Pinterest), udrulle/verificere de tre repo-byggede interaktive værktøjer live samt CRO fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
 **Depends on**: Phase 4
 **Requirements**: [GROW-01, GROW-02, GROW-03]
 **Success Criteria** (what must be TRUE):
   1. Billednøgle er aktiv på `brygguiden.dk`, og publicerede artikler har AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
-  2. De interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, abonnement-sammenligner) og evt. mail capture er enten testet live eller formelt scope-afklaret i projektbeslutning.
+  2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/` — nu bygget i `drafts/nye-sider/` med 19 beståede repo-tests) er udrullet til WordPress efter ejerens godkendelse, testet live på mobil/desktop (inkl. `.bg-tool`-CSS og evt. mail capture) eller formelt scope-afklaret.
   3. Dag-90 rapport med GSC-placeringer, affiliate-klik, konverteringsrate, kommission og RPM foreligger med en dokumenteret Go/No-Go-beslutning (`ROADMAP` 6.5).
 **Plans**: TBD
 
 Plans:
-- [ ] 05-01: Udrul AI-illustrationer, færdiggør CRO/værktøjer og gennemfør Dag-90 Go/No-Go-beslutning
+- [ ] 05-01: Udrul AI-illustrationer, udrul/test interaktive værktøjer live og gennemfør Dag-90 Go/No-Go-beslutning
 
 ## Progress
 

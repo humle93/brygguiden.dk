@@ -4,14 +4,14 @@
 
 - [Fælles 90-dages eksekveringsplan](docs/UNIFIED-90-DAY-EXECUTION-PLAN.md) — samler uge 1–12, succeskriterier, tekniske afhængigheder og kontrolbeviser
 - [Bro til WordPress](docs/BRIDGE-CONTRACT.md) — signeret job-API, håndhævet draft-first, `tools/job_runner.py` og `wp-plugin/brygguiden-bridge/`
-- [Kladdeindeks](drafts/INDEX.md) — 60 forbrugerkladder, hver med fil, roadmap-punkt, slug og ordtal
+- [Kladdeindeks](drafts/INDEX.md) — 63 forbrugerkladder (heraf 3 interaktive værktøjer), hver med fil, roadmap-punkt, slug og ordtal
 - [Ikke-publicerede kladder](drafts/UNPUBLISHED.md) — nu 0 stubbe under 800 ord samt filer i `drafts/`, der ikke er sider
 - [Interne driftsguides](docs/drift/) — 9 interne SOP- og opsætningsguides flyttet ud af `drafts/` af hensyn til AdSense-kvalitet
 - [Roadmap](docs/ROADMAP.md) — faser, status pr. punkt og næste skridt. Fremskridtet beregnes af `tools/roadmap_status.py` ud fra statusmarkeringerne i filen og skrives ikke i hånden her
 - [Deployplan](docs/DEPLOY-PLAN.md) — AdSense-klargøring, kontroller, adgang og rollback
 - [Caching](docs/CACHING.md) — page cache og objektcache på det levende site: målinger, Redis-bypass og kontroltrin
 - [Statisk site](tools/build_site.py) — `python3 tools/build_site.py` bygger hele sitet som rene HTML-sider i `site/`; [workflowen](.github/workflows/site.yml) kører verifikation på push og PR samt publicerer mappen til GitHub Pages ved push til `main`
-- [Figurer](assets/img/) — 60 SVG'er med `<title>` og unikke alt-/billedtekster, én pr. kladde, lavet af [`tools/make_figures.py`](tools/make_figures.py)
+- [Figurer](assets/img/) — 63 SVG'er med `<title>` og unikke alt-/billedtekster, én pr. kladde, lavet af [`tools/make_figures.py`](tools/make_figures.py)
 - [Open Graph-billeder](tools/make_og_images.py) — genererer standard [`assets/brygguiden-og.webp`](assets/brygguiden-og.webp) og pr-side OG-billeder (`1200×630`) til det statiske site
 - [AdSense CSS](assets/brygguiden-adsense.css) — CLS-sikret layout og annoncezoner til GeneratePress child-tema
 - [Child-tema-snippet](assets/brygguiden-child-functions.php) — forfatter, én dato, Kontakt-link i footer og korrekt brand i copyright
@@ -22,4 +22,4 @@ Grundteksterne til de første 14 sider ligger i [`humle93/steamgears-site`](http
 
 Hele verifikationen kører med ét kald: `python3 tools/verify.py` (tests, `php -l`, kompilering, links, push-script, PHP-struktur og beregnet roadmap-status). Broens og sitebyggets tests kan også køres alene: `python3 -m unittest discover -s tools/tests`.
 
-Sitet kan også køres helt statisk: `python3 tools/build_site.py --check` bygger `site/` ud fra de 60 forbrugerkladder, som push-scriptet sender til WordPress — 60 sider, forside, 404, sitemap, robots og OG-billeder — og `.github/workflows/site.yml` verificerer på push/PR og publicerer mappen til GitHub Pages ved push til `main`. Siderne ligger i git som kladder, indtil de udrulles.
+Sitet kan også køres helt statisk: `python3 tools/build_site.py --check` bygger `site/` ud fra de 63 forbrugerkladder, som push-scriptet sender til WordPress — 63 sider (inkl. `/udstyrs-finder/`, `/kaffe-beregner/` og `/kaffeabonnement-sammenligner/`), forside, 404, sitemap, robots og OG-billeder — og `.github/workflows/site.yml` verificerer på push/PR og publicerer mappen til GitHub Pages ved push til `main`. Siderne ligger i git som kladder, indtil de udrulles.

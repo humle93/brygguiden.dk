@@ -105,15 +105,15 @@ Alle 39 punkter har mindst én reference i [`drafts/`](../drafts/) eller [`docs/
 
 | Kontrol | Resultat |
 | --- | --- |
-| Forbrugerkladder i repoet | 60 (18 genudskrivninger, 38 nye sider, 4 fra `01`–`04`-serien) |
+| Forbrugerkladder i repoet | 63 (18 genudskrivninger, 41 nye sider inkl. 3 interaktive værktøjer, 4 fra `01`–`04`-serien) |
 | Interne drifts-/SOP-guides i `docs/drift/` | 9 (flyttet ud af `drafts/nye-sider/` som AdSense-beskyttelse) |
 | Kladder under 800 ord | 0 (alle tidligere stubbe i `02`–`04` er udbygget til 1.022–1.066 ord) |
-| Sider i det statiske byg | 60 (829–1.125 ord uden `<script>`) |
-| Kladder med FAQPage-schema | 60 af 60 |
+| Sider i det statiske byg | 63 (829–1.125 ord uden `<script>`) |
+| Kladder med FAQPage-schema | 63 af 63 |
 | Punkter med kladde-reference | 39 af 39 |
 | Kladde-dækning | 100 % |
 | Punkter uden side | 0 |
-| Kladder lagt i WordPress | 65 (8. december 2026) |
+| Kladder lagt i WordPress | 65 (8. december 2026; de 3 interaktive værktøjer fra 10. dec. afventer fortsat udrulning) |
 | Sider der svarer 200 på brygguiden.dk | 51 af 66 (9. december 2026); 15 er planlagt af Autopilot |
 | Publicerede kladder der svarer 200 med 800+ ord og FAQPage | 51 af 51 kontrolleret |
 
