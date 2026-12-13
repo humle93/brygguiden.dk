@@ -30,7 +30,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | GSD 2 | 3.3, 3.4, 3.5 | Oprette WP-applikationsadgangskode i Command Center; godkende W3TC `file`-objektcache | Importere `deploy/keywords-29.json`, sætte *Indholdsmaskinen* op som kladde-først, uploade 63 SVG'er via MCP |
 | GSD 3 | 4.2, 4.3, 4.4 | Vælge/aktivere TCF v2.2-CMP; bekræfte Search Console (Google-konto); godkende de planlagte sider | Verificere »Afvis« i privat browser, indsende sitemap via Site Kit, måle PageSpeed mobil |
 | GSD 4 | 5.1, 5.2, 5.3, 5.4, 5.5 | Bekræfte AdSense UI-status (`Fundet`/Godkendt); konti hos Partner-Ads/Adtraction | `assets/ads.txt` synkroniseret til live `pub-3051998776166018` (10/12); oprette `/go/`-links med `rel="sponsored nofollow"`, testklik |
-| GSD 5 | 6.4, 6.5 | Lægge OpenAI-billednøgle i AI Engine → Settings; tage Dag-90-beslutningen | Generere/udrulle »Illustration (AI)«-billeder, genstarte Pinterest-køen, samle Dag-90-tal |
+| GSD 5 | 6.4, 6.5 | Godkende liveændringer og Dag-90-beslutning | Validere og genbruge eksisterende billeder, afstemme Pinterest-kø, samle Dag-90-tal |
 
 **Snapshot 10/12 2026** (output af `python3 tools/roadmap_status.py --gsd`; genberegn før brug — tallet her er ikke kilden):
 
@@ -40,7 +40,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | GSD 2 | 0/3 | 0 % | `human_needed` — repo-del `02-01` verificeret; live-plan `02-02` afventer ejerens WP app-kode |
 | GSD 3 | 0/3 | 0 % | Planlagt (`03-01-PLAN.md`) — afventer GSD 2 & ejerens CMP/GSC-opsætning |
 | GSD 4 | 0/5 | 0 % | Planlagt (`04-01-PLAN.md`) — `assets/ads.txt` repo-paritet løst i `deba0b7`; live/UI afventer GSD 3 & ejer |
-| GSD 5 | 0/2 | 0 % | Planlagt (`05-01-PLAN.md`) — blokeret af billednøgle & MWAPI `401` |
+| GSD 5 | 0/2 | 0 % | Planlagt (`05-01-PLAN.md`) — afventer billedaudit, WP-/kømatch og livebevis |
 | **I alt** | **26/39** | **66,7 %** | 13 ◐ har kladde/driftsguide, men handlingen er ikke udført |
 
 > Plan-tælleren i `STATE.md` (`completed_plans/total_plans`) måler GSD-planer, ikke checklistepunkter. Ejerens tal er checkliste-tallet ovenfor (nævner 39).
@@ -49,9 +49,9 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 
 | Blokering | Målt | Kilde | Rammer | Løses af |
 | --- | --- | --- | --- | --- |
-| AI Engine har ingen OpenAI-/billednøgle på brygguiden.dk; MWAPI har kun tekstmodeller | 2/12 2026 | `steamgears-site/docs/projektstatus.md` (Brygguiden-rækken) | GSD 5 (6.4) | Ejer (`05-01` Task 1) |
-| Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (seneste opgørelse 10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md`, `steamgears-site/docs/library/noegle-guides-automatik-2026-12-10.md` | GSD 5, 90-dagesplan uge 7 | Følger af billednøglen (`05-01` Task 2) |
-| MWAPI-nøglen afvises med HTTP 401 på brygguiden.dk | 8/12 og 9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` (P38/P42) | Autopilot-tekst, `promote_new()` | Ejer fornyer nøgle (`05-01` Task 1) |
+| Historisk billednøgle manglede; ny nøgle er ikke en afhængighed | 2/12 2026 | `steamgears-site/docs/projektstatus.md` | Ingen ny billedgenerering i recovery | Genbrug eksisterende aktiver (PR #10) |
+| Fejlede Pinterest-opslag »needs a photo« (ingen udvalgt billede) | 22 (2/12), 27 (3/12), 23 (10/12) | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` | GSD 5 | Match eksisterende billeder og køelementer, verificér efter godkendelse |
+| Historisk MWAPI `HTTP 401` | 8–9/12 2026 | `steamgears-site/plugins/steamgears-autopilot/ROADMAP.md` | Ikke længere aktiv afhængighed | Brug kun gratis OpenRouter til tekstautomation; ingen MWAPI-kald |
 | ~~`assets/ads.txt` indeholder stadig `pub-XXXXXXXXXXXXXXXX`~~ **Løst i `deba0b7` (ikke længere åben repo-blokering):** synkroniseret til live `pub-3051998776166018` | 10/12 2026 (`curl` mod `https://brygguiden.dk/ads.txt`, `build_site.py --check` 0 advarsler, `test_ads_txt.py`) | `assets/ads.txt`, `tools/tests/test_ads_txt.py` (`deba0b7`) | GSD 4 (5.1 — `docs/ROADMAP.md` 5.1 forbliver `◐` indtil AdSense UI `Fundet`/Godkendt bekræftes) | Ejer bekræfter AdSense UI (`04-01` Task 2) |
 | WP-applikationsadgangskode til Command Center mangler | 10/12 2026 (STATE) | `docs/ROADMAP.md` 3.3 | GSD 2 | Ejer (`02-02` Task 1) |
 
@@ -116,17 +116,17 @@ Plans:
 - [ ] 04-01: `assets/ads.txt`-paritet udført i repoet (`pub-3051998776166018`, `deba0b7`); bekræft AdSense UI (`Fundet`/Godkendt), aktivér AdSense-kobling i Command Center og udrul Partner-Ads/Adtraction `/go/`-links
 
 ### Phase 5: AI-Illustrationer & Dag-90 Evaluering
-**Goal**: Tilføje AI-illustrationer mærket »Illustration (AI)« (og løse billednøgle + MWAPI `401` for fremhævede billeder til Pinterest), færdiggøre CRO/e-mail-afklaring på de interaktive værktøjer fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` og træffe en datadrevet Dag-90 Go/No-Go-beslutning (`docs/ROADMAP.md` 6.4–6.5).
+**Goal**: Validere og genbruge eksisterende AI-illustrationer mærket »Illustration (AI)«, afstemme Pinterest-køen, færdiggøre CRO/e-mail-afklaring og gennemføre Dag-90 Go/No-Go. Ingen nye billeder, betalte AI-kald eller MWAPI.
 **Depends on**: Phase 4
 **Requirements**: [GROW-01, GROW-02, GROW-03]
 **Success Criteria** (what must be TRUE):
-  1. OpenAI-/billednøgle i AI Engine og fornyet MWAPI-nøgle (uden `HTTP 401`) er aktive på `brygguiden.dk`, og publicerede artikler har `16:9` AI-illustrationer mærket »Illustration (AI)« med fremhævede billeder uden Pinterest-fejl (`ROADMAP` 6.4).
+  1. Eksisterende artikelbilleder og pins er valideret offline; entydigt WP-/kømatch er dokumenteret, og godkendte featured-media-ændringer er live-verificeret med »Illustration (AI)«-mærkning og uden nye billedfejl (`ROADMAP` 6.4).
   2. De tre interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) har dokumenteret live CRO / e-mail capture eller en eksplicit scope-afklaring fra ejeren (`GROW-02`).
   3. Dag-90 rapport med GSC-placeringer, affiliate-klik, konverteringsrate, kommission og RPM foreligger med en dokumenteret Go/No-Go-beslutning (`ROADMAP` 6.5).
 **Plans**: 1 plan
 
 Plans:
-- [ ] 05-01: Indsæt OpenAI-billednøgle + forny MWAPI-nøgle, generér/upload `16:9` »Illustration (AI)«-billeder, verificér Pinterest-køen og gennemfør Dag-90 Go/No-Go-evaluering
+- [ ] 05-01: Validér og genbrug eksisterende billeder, afstem Pinterest-køen efter ejerens godkendelse og gennemfør Dag-90 Go/No-Go-evaluering
 
 ## Progress
 

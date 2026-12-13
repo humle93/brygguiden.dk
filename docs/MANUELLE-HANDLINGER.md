@@ -31,5 +31,5 @@ Disse punkter i [`ROADMAP.md`](ROADMAP.md) kræver ejerens eget login. Et punkt 
 
 | # | Handling | Bevis |
 | --- | --- | --- |
-| 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)«. Udgives først efter ejerens ja. | Hver side har billede og mærkning |
+| 6.4 | Validér og genbrug eksisterende AI-billeder, mærket »Illustration (AI)«; afstem Pinterest-køen separat. Liveændringer først efter ejerens ja. | Entydigt match, billede og mærkning samt verificeret køstatus |
 | 6.5 | Dag 90-beslutning: fortsæt og skåler, eller skift niche. Krav: placering 4–30 på mindst 10 søgeord og de første klik på `/go/`. | Tal fra Search Console og affiliate-klik |
