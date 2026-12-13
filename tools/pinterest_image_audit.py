@@ -8,6 +8,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import sys
 from io import BytesIO
@@ -45,6 +46,10 @@ def lookup(collection, slug, auth):
     return [p for p in data if p.get("slug") == slug]
 
 
+def valid_digest(value, length):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{" + str(length) + "}", value) is not None
+
+
 def validate_inventory(entries, hashes):
     pins = [entry for entry in entries if entry.get("pin_file")]
     paths = [entry["pin_file"] for entry in pins]
@@ -54,17 +59,27 @@ def validate_inventory(entries, hashes):
         raise ValueError("Pin inventory does not match locked paths")
     if len({entry.get("slug") for entry in pins}) != EXPECTED_PINS:
         raise ValueError("Duplicate pin target slug")
+    if any(not valid_digest(entry.get("sha256"), 64) for entry in pins):
+        raise ValueError("Missing or invalid article SHA256")
+    if any(not valid_digest(hashes[path], 40) for path in paths):
+        raise ValueError("Missing or invalid pin Git blob hash")
     return pins
 
 
 def asset(path, expected_bytes, expected_hash=None, *, dimensions, git_hash=None):
+    if expected_hash is None and git_hash is None:
+        raise ValueError("Expected asset hash required")
+    if expected_hash is not None and not valid_digest(expected_hash, 64):
+        raise ValueError("Invalid expected SHA256")
+    if git_hash is not None and not valid_digest(git_hash, 40):
+        raise ValueError("Invalid expected Git blob hash")
     f = (ROOT / path).resolve()
     if not f.is_relative_to(ROOT / "assets"):
         raise ValueError("Asset outside assets directory")
     data = f.read_bytes()
     if len(data) != expected_bytes or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         raise ValueError("Invalid WebP or byte count: " + path)
-    if expected_hash and hashlib.sha256(data).hexdigest() != expected_hash:
+    if expected_hash is not None and hashlib.sha256(data).hexdigest() != expected_hash:
         raise ValueError("SHA256 mismatch: " + path)
     if git_hash is not None:
         blob = f"blob {len(data)}\0".encode("ascii") + data
