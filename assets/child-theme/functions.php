@@ -81,7 +81,7 @@ HTML;
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Se pris hos [[BUTIK]]</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Se dagspris hos forhandler (Reklamelink)</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
@@ -162,11 +162,11 @@ add_filter(
 	'generate_copyright',
 	function ( $copy ) {
 		$sider = array(
-			'om-kaffeguiden'    => __( 'Om', 'kaffeguiden' ),
-			'saadan-tester-vi'  => __( 'Sådan tester vi', 'kaffeguiden' ),
-			'affiliate'         => __( 'Affiliate', 'kaffeguiden' ),
-			'privatlivspolitik' => __( 'Privatliv og cookies', 'kaffeguiden' ),
-			'kontakt'           => __( 'Kontakt', 'kaffeguiden' ),
+			'om-brygguiden'        => __( 'Om', 'kaffeguiden' ),
+			'saadan-tester-vi'     => __( 'Sådan tester vi', 'kaffeguiden' ),
+			'affiliate-og-reklame' => __( 'Affiliate', 'kaffeguiden' ),
+			'privatliv-og-cookies' => __( 'Privatliv og cookies', 'kaffeguiden' ),
+			'kontakt'              => __( 'Kontakt', 'kaffeguiden' ),
 		);
 
 		$dele = array();
@@ -286,7 +286,7 @@ add_action(
 			return;
 		}
 
-		$om     = get_page_by_path( 'om-kaffeguiden' );
+		$om     = get_page_by_path( 'om-brygguiden' );
 		$tester = get_page_by_path( 'saadan-tester-vi' );
 
 		printf(
@@ -294,7 +294,7 @@ add_action(
 			esc_attr__( 'Om forfatteren', 'kaffeguiden' ),
 			esc_html( get_the_author() ),
 			esc_html__( 'Brygguiden er en uafhængig dansk guideside om kaffegrej og kaffebrygning derhjemme. Guiderne bygger på praktisk brug, producenternes dokumentation og anerkendte bryggeprincipper – ikke på betalte placeringer.', 'kaffeguiden' ),
-			esc_url( $om ? get_permalink( $om ) : home_url( '/om-kaffeguiden/' ) ),
+			esc_url( $om ? get_permalink( $om ) : home_url( '/om-brygguiden/' ) ),
 			esc_url( $tester ? get_permalink( $tester ) : home_url( '/saadan-tester-vi/' ) )
 		);
 	},
@@ -336,26 +336,29 @@ add_filter(
 			return $content;
 		}
 
-		$home = untrailingslashit( home_url() );
+		static $live_cache = array();
+		$home              = untrailingslashit( home_url() );
 
 		return preg_replace_callback(
 			'#<a\s[^>]*href="(?:' . preg_quote( $home, '#' ) . ')?/([a-z0-9-]+)/"[^>]*>(.*?)</a>#is',
-			function ( $m ) {
+			function ( $m ) use ( &$live_cache ) {
 				$slug = $m[1];
 				if ( in_array( $slug, array( 'go', 'wp-admin', 'feed' ), true ) ) {
 					return $m[0];
 				}
-				$post = get_page_by_path( $slug, OBJECT, array( 'post', 'page' ) );
-				if ( $post && 'publish' === $post->post_status ) {
-					return $m[0];
+				if ( ! array_key_exists( $slug, $live_cache ) ) {
+					$post = get_page_by_path( $slug, OBJECT, array( 'post', 'page' ) );
+					if ( $post && 'publish' === $post->post_status ) {
+						$live_cache[ $slug ] = true;
+					} elseif ( ! $post && url_to_postid( home_url( '/' . $slug . '/' ) ) ) {
+						$live_cache[ $slug ] = true;
+					} elseif ( ! $post && ( term_exists( $slug, 'category' ) || term_exists( $slug, 'post_tag' ) ) ) {
+						$live_cache[ $slug ] = true;
+					} else {
+						$live_cache[ $slug ] = false;
+					}
 				}
-				if ( ! $post && url_to_postid( home_url( '/' . $slug . '/' ) ) ) {
-					return $m[0];
-				}
-				if ( ! $post && ( term_exists( $slug, 'category' ) || term_exists( $slug, 'post_tag' ) ) ) {
-					return $m[0];
-				}
-				return $m[2];
+				return $live_cache[ $slug ] ? $m[0] : $m[2];
 			},
 			$content
 		);

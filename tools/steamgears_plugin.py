@@ -39,6 +39,7 @@ import io
 import json
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -95,6 +96,8 @@ def fetch(url: str, timeout: int = 30) -> bytes:
 
 def release(version: str | None = None) -> dict:
     """Udgivelsen fra GitHub: version, pakke-URL og checksum-URL. Fejler højlydt."""
+    if version is not None and not re.fullmatch(r"[0-9][0-9A-Za-z.\-]*", version):
+        raise FetchError("Ugyldigt versionsnummer")
     url = LATEST_URL if version is None else TAG_URL.format(version=version)
     raw = fetch(url)
     try:
@@ -108,6 +111,9 @@ def release(version: str | None = None) -> dict:
     found = tag[1:] if tag[:1] in ("v", "V") else tag
     if not re.fullmatch(r"[0-9][0-9A-Za-z.\-]*", found):
         raise FetchError(f"udgivelsen på {url} har intet læsbart versionsnummer (tag: {tag!r})")
+
+    if version is not None and found != version:
+        raise FetchError(f"Udgivelsen har version {found}, forventede {version}")
 
     assets = {
         str(asset.get("name")): str(asset.get("browser_download_url"))
@@ -147,7 +153,7 @@ class Report:
         return [text for ok, text in self.lines if not ok]
 
 
-def check_package(blob: bytes, version: str) -> Report:
+def check_package(blob: bytes, version: str, explicit_php: str | None = None) -> Report:
     report = Report()
 
     try:
@@ -156,7 +162,20 @@ def check_package(blob: bytes, version: str) -> Report:
         report.add(False, f"arkivet kan ikke åbnes: {err}")
         return report
 
-    names = [name for name in archive.namelist() if not name.endswith("/")]
+    # Reject unsafe or ambiguous paths before extracting anything.
+    all_names = archive.namelist()
+    unsafe = [
+        item.filename for item in archive.infolist()
+        if (item.filename.startswith("/") or "\\" in item.filename
+            or any(part in ("", ".", "..") or ":" in part
+                   for part in item.filename.rstrip("/").split("/"))
+            or stat.S_ISLNK(item.external_attr >> 16))
+    ]
+    if unsafe or len(all_names) != len(set(all_names)):
+        report.add(False, "usikre eller dublerede ZIP-stier")
+        archive.close()
+        return report
+    names = [name for name in all_names if not name.endswith("/")]
     report.add(bool(names), f"{len(names)} filer i pakken")
 
     roots = {name.split("/")[0] for name in names}
@@ -166,7 +185,11 @@ def check_package(blob: bytes, version: str) -> Report:
     report.add(not forbidden, "ingen testfiler, bytecode eller .git" if not forbidden
                else "uventede filer: " + ", ".join(forbidden[:5]))
 
-    with tempfile.TemporaryDirectory() as tmp:
+    if report.failures():
+        archive.close()
+        return report
+
+    with archive, tempfile.TemporaryDirectory() as tmp:
         archive.extractall(tmp)
         base = Path(tmp) / SLUG
 
@@ -193,17 +216,21 @@ def check_package(blob: bytes, version: str) -> Report:
         else:
             report.add(False, "CHANGELOG.md mangler i pakken")
 
-        php = php_binary()
+        php = php_binary(explicit_php)
         php_files = sorted(base.rglob("*.php"))
         if php is None:
-            report.add(True, f"php -l ikke kørt: php findes ikke (springer {len(php_files)} filer over)")
+            report.add(explicit_php is None, f"php -l ikke kørt: php findes ikke (springer {len(php_files)} filer over)")
         else:
             broken = []
             for path in php_files:
-                result = subprocess.run([php, "-l", str(path)], capture_output=True, text=True)
+                try:
+                    result = subprocess.run([php, "-l", str(path)], capture_output=True, text=True, timeout=30)
+                except (OSError, subprocess.TimeoutExpired) as err:
+                    broken.append(f"{path.relative_to(base).as_posix()}: {err}")
+                    break
                 if result.returncode != 0:
                     broken.append(f"{path.relative_to(base).as_posix()}: "
-                                  f"{(result.stdout + result.stderr).strip().splitlines()[-1]}")
+                                  f"{((result.stdout + result.stderr).strip().splitlines() or [str(result.returncode)])[-1]}")
             report.add(not broken, f"php -l: {len(php_files)} filer, "
                        + ("alle rene" if not broken else "; ".join(broken[:5])))
 
@@ -266,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print("[OK  ] SHA-256 matcher den publicerede checksum")
 
-    report = check_package(blob, version)
+    report = check_package(blob, version, args.php)
     for ok, text in report.lines:
         print(f"[{'OK  ' if ok else 'FEJL'}] {text}")
 

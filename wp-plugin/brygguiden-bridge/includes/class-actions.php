@@ -214,6 +214,13 @@ final class BG_Actions
             }
         }
 
+        BG_Store::stage_pending($slug, $content_hash, [
+            'title'   => $title,
+            'content' => $content,
+            'meta'    => self::meta($payload),
+            'job_id'  => $job_id,
+        ]);
+
         return [
             'state'        => $state,
             'post_id'      => (int) $post_id,
@@ -304,9 +311,6 @@ final class BG_Actions
         }
         if (preg_match('/\[\[|\{\{/', $content)) {
             return 'Indholdet indeholder pladsholdere ([[…]] eller {{…}}).';
-        }
-        if (substr_count(strtolower($content), '<h1') !== 1) {
-            return 'Indholdet skal have præcis ét H1.';
         }
 
         return null;

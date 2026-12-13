@@ -19,6 +19,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -136,6 +137,38 @@ class SteamgearsPluginTests(unittest.TestCase):
         found = sg.release(VERSION)
         self.assertEqual(found["version"], VERSION)
         self.assertIn(sg.TAG_URL.format(version=VERSION), source.calls)
+
+    def test_requested_version_mismatch_is_refused(self):
+        source = self.source()
+        source.responses[sg.TAG_URL.format(version="7.999.0")] = source.responses[sg.LATEST_URL]
+        sg.fetch = source
+        with self.assertRaisesRegex(sg.FetchError, "forventede"):
+            sg.release("7.999.0")
+
+    def test_unsafe_archive_is_refused_before_extraction(self):
+        for name in ("steamgears-autopilot/../evil.php", "/absolute.php", "steamgears-autopilot/evil\\\\file.php"):
+            with self.subTest(name=name):
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, "w") as archive:
+                    archive.writestr(name, "<?php")
+                with patch.object(zipfile.ZipFile, "extractall") as extract:
+                    self.assertTrue(sg.check_package(buf.getvalue(), VERSION).failures())
+                    extract.assert_not_called()
+
+    def test_explicit_php_is_forwarded(self):
+        with patch.object(sg, "php_binary", return_value="/test/php") as php:
+            with patch.object(sg.subprocess, "run") as run:
+                run.return_value.returncode = 0
+                code, output = self.run_main(self.source(), "--check", "--php", "/test/php")
+                self.assertEqual(code, 0, output)
+                php.assert_called_once_with("/test/php")
+                self.assertEqual(run.call_args.args[0][:2], ["/test/php", "-l"])
+
+    def test_explicit_unavailable_php_fails(self):
+        with patch.object(sg, "php_binary", return_value="/missing/php"):
+            with patch.object(sg.subprocess, "run", side_effect=FileNotFoundError("missing")):
+                code, output = self.run_main(self.source(), "--check", "--php", "/missing/php")
+                self.assertEqual(code, 1, output)
 
     # --- vejen igennem main() ----------------------------------------------
 

@@ -205,7 +205,258 @@ aside.widget-area {
   }
 }
 
-/* 5. PRINT */
+/* 5. INTERAKTIVE VÆRKTØJER */
+.bg-tool {
+  margin: 28px 0;
+  padding: 24px;
+  background: #fdfbf7;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  accent-color: var(--accent);
+}
+
+.bg-tool h2:first-child {
+  margin-top: 0;
+}
+
+.bg-tool-form {
+  display: grid;
+  gap: 18px;
+}
+
+.bg-tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bg-tool-field label,
+.bg-tool-fieldset legend {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.bg-tool-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.bg-tool-fieldset {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.bg-tool-fieldset legend {
+  padding: 0 6px;
+}
+
+.bg-tool-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bg-tool-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #fdfbf7;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.bg-tool-choice:has(input:checked) {
+  border-color: var(--accent-hover);
+  background: #f9f2ea;
+}
+
+.bg-tool-choice input[type="radio"],
+.bg-tool-choice input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.bg-tool-input,
+.bg-tool-select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #767676;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+.bg-tool-input[aria-invalid="true"],
+.bg-tool-select[aria-invalid="true"] {
+  border-color: #9e2a2b;
+  border-width: 2px;
+}
+
+.bg-tool-error {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #9e2a2b;
+}
+
+.bg-tool-error[hidden] {
+  display: none;
+}
+
+.bg-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.bg-btn-primary,
+.bg-btn-secondary {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.bg-btn-primary {
+  background: var(--accent-hover);
+  color: #ffffff;
+  border: 0;
+}
+
+.bg-btn-primary:hover {
+  background: #733c0f;
+}
+
+.bg-btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid #767676;
+}
+
+.bg-btn-secondary:hover {
+  background: var(--bg-ad);
+}
+
+.bg-tool :is(input, select, button, a):focus-visible {
+  outline: 3px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+.bg-tool-result {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.bg-tool-result h3 {
+  margin-top: 0;
+}
+
+.bg-tool-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.bg-tool-metric {
+  padding: 12px 14px;
+  background: #fdfbf7;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.bg-tool-metric-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.bg-tool-metric-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.bg-tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bg-tool-cards {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bg-tool-card {
+  padding: 14px 16px;
+  background: #fdfbf7;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.bg-tool-card[hidden] {
+  display: none;
+}
+
+.bg-tool-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.bg-tool-card p {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+}
+
+.bg-tool-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (pointer: coarse) {
+  .bg-tool-input,
+  .bg-tool-select,
+  .bg-tool-choice,
+  .bg-btn-primary,
+  .bg-btn-secondary {
+    min-height: 52px;
+  }
+}
+
+/* 6. PRINT */
 @media print {
   .bg-ad-slot,
   .bg-sidebar,

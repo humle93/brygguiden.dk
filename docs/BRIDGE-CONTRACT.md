@@ -43,7 +43,7 @@ Hemmeligheden er `BRIDGE_SECRET` i `wp-config.php`. Den ligger ikke i databasen,
 | `install_dependencies` | `install_plugins` | Installerer/aktiverer kun allowlistede wp.org-plugins (Rank Math, Complianz, Site Kit) |
 | `ensure_options` | `manage_options` | `/%postname%/`, `pt_post_sitemap=on`, sitemap-cache ryddes, rewrite flush. Idempotent |
 | `write_ads_txt` | `manage_options` | Skriver `ads.txt`, men afviser alt der ikke matcher `google.com, pub-…, DIRECT, f08c47fec0942fa0` |
-| `import_draft` | `edit_posts` | Opretter/opdaterer **kladde**. Publiceret målside røres ikke — forslaget lægges i karantæne |
+| `import_draft` | `edit_posts` | Opretter/opdaterer **kladde** og stager forslaget i `bg_bridge_pending_*`. Publiceret målside røres ikke |
 | `publish_job` | `publish_posts` | Publicerer et karantænelagt forslag, hvis `content_hash` og godkendelsessignatur passer |
 | `report` | `edit_posts` | Status for et job + de seneste revisionslog-poster |
 
@@ -55,16 +55,16 @@ Hemmeligheden er `BRIDGE_SECRET` i `wp-config.php`. Den ligger ikke i databasen,
 
 ## 6. Draft-first, håndhævet i plugin'et
 
-Repoets regel 1 (")altid kladde først") er ikke en konvention her — den er kodet:
+Repoets regel 1 ("altid kladde først") er ikke en konvention her — den er kodet:
 
 - `import_draft` skriver altid `post_status = draft`.
-- Findes der en **publiceret** side på slug'en, ændres den ikke. Indholdet lægges i `bg_bridge_pending_<md5(slug)>` og venter.
+- Både nye/opdaterede kladder og opdateringer til en **publiceret** side stages i `bg_bridge_pending_<md5(slug)>`, så live-siden aldrig røres uden godkendelse.
 - `publish_job` kræver HMAC over `approve:<job_id>:<content_hash>`, altså en bevidst handling fra Command Center efter menneskelig godkendelse.
 
 ## 7. Sikkerhedsprofil
 
 - Ingen `execute-php`, ingen vilkårlig kode — kun de syv handlinger ovenfor.
-- Alt valideres server-side: pladsholdere (`[[…]]`, `{{…}}`), præcis ét H1, slug, `ads.txt`-format.
+- Alt valideres server-side: `X-BG-Job` (`^[a-zA-Z0-9_-]{6,64}$`), pladsholdere (`[[…]]`, `{{…}}`), slug, `ads.txt`-format.
 - Revisionslog i `bg_bridge_audit` (maks. 500 poster) med tid, handling, bruger og job-id.
 - Job- og karantænelager i options med `autoload = no`, maks. 200 jobs.
 

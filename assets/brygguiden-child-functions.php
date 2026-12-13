@@ -64,7 +64,7 @@ function bg_author_box() {
 		'<div class="bg-brew-box bg-author-box"><p><strong>%1$s</strong></p><p>%2$s</p><p><a href="%3$s">Læs mere om redaktionen</a> · <a href="%4$s">Sådan tester vi</a></p></div>',
 		esc_html( BG_EDITOR_NAME ),
 		esc_html__( 'Vi brygger kaffe hver dag og tester grejet i eget køkken. Guiderne bygger på egne erfaringer og på producenternes dokumentation – ikke på betalte placeringer.', 'brygguiden' ),
-		esc_url( home_url( '/om-kaffeguiden/' ) ),
+		esc_url( home_url( '/om-brygguiden/' ) ),
 		esc_url( home_url( '/saadan-tester-vi/' ) )
 	);
 }

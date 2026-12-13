@@ -1,0 +1,433 @@
+<!--
+Titel: Kaffe-beregner: regn kaffeøkonomi og præcis dosering ud
+Slug: kaffe-beregner
+Rank Math Title: Kaffe-beregner — kaffepris pr. år og dosering i gram | Brygguiden
+Rank Math Description: Beregn hvad kaffe koster om måneden og året (café vs. kapsler vs. hele bønner), og find præcis dosering i gram kaffe og ml vand.
+Rank Math Focus Keyword: kaffe beregner
+Forfatter: Brygguiden Redaktionen
+Opdateret: 10. december 2026
+Roadmap: UNIFIED 1.2 / Uge 2 — interaktivt værktøj (repo-klar, afventer WP-udrulning)
+-->
+<figure class="bg-figure">
+  <img src="/assets/img/kaffe-beregner.svg" alt="Illustration af digital vægt, kaffemængde og vandforhold til beregning af kaffeøkonomi og dosering" width="960" height="540" fetchpriority="high" decoding="async">
+  <figcaption>Figur: beregn din pris pr. kop, dit årlige bønneforbrug og den præcise dosering i gram.</figcaption>
+</figure>
+
+<div class="bg-brew-box">
+  <p><strong>Det korte svar:</strong> En kop hjemmebryg af hele bønner koster typisk <strong>1,20–3,50 kr.</strong> afhængigt af bønnepris, mens kapsler typisk ligger på <strong>3,00–5,50 kr. pr. kop</strong> og cafékaffe på <strong>32–55 kr.</strong> Samtidig er standarddoseringen til filter og stempel <strong>60–65 gram kaffe pr. liter vand</strong>, hvilket svarer til 12–15 gram til et almindeligt dansk krus.</p>
+</div>
+
+<p>Siden indeholder links til købsguides med affiliate-links. Læs om vores redaktionelle principper på <a href="/saadan-tester-vi/">siden om hvordan vi vurderer udstyr</a> og på <a href="/affiliate-og-reklame/">siden om affiliate og reklame</a>. Beregneren er udarbejdet af <strong>Brygguiden Redaktionen</strong> med realistiske danske prisintervaller — ikke eksakte butikspriser.</p>
+
+<section class="bg-tool" aria-labelledby="kb-heading">
+  <h2 id="kb-heading">Interaktiv kaffe-beregner: økonomi og brygforhold</h2>
+  <p class="bg-tool-hint">Indtast dit daglige forbrug og din foretrukne brygmetode, så får du både din månedlige og årlige kaffeøkonomi samt den præcise dosering i gram kaffe og milliliter vand.</p>
+  <form class="bg-tool-form" id="kb-form" aria-labelledby="kb-heading" novalidate>
+    <div class="bg-tool-field">
+      <label for="kb-kopper">1. Antal kopper om dagen i husstanden (1–15)</label>
+      <p class="bg-tool-hint" id="kb-kopper-hint">Eksempel: 2 kopper om dagen svarer til ca. 60 kopper om måneden og 730 kopper om året.</p>
+      <input class="bg-tool-input" type="number" id="kb-kopper" name="kopper" min="1" max="15" step="1" value="2" inputmode="numeric" aria-describedby="kb-kopper-hint kb-kopper-err" required>
+      <p class="bg-tool-error" id="kb-kopper-err" role="alert" hidden>Fejl: Indtast et helt antal kopper pr. dag mellem 1 og 15.</p>
+    </div>
+
+    <div class="bg-tool-field">
+      <label for="kb-pris">2. Typisk prisniveau for hele bønner (DKK pr. kg)</label>
+      <select class="bg-tool-select" id="kb-pris" name="pris">
+        <option value="daglig">Hverdagsbønner / supermarkedstilbud (typisk 110–150 kr./kg)</option>
+        <option value="mellem" selected>Friskristet mellemleje (typisk 180–260 kr./kg)</option>
+        <option value="special">Mikroristeri og specialkaffe (typisk 280–380 kr./kg)</option>
+      </select>
+    </div>
+
+    <div class="bg-tool-field">
+      <label for="kb-sammenlign">3. Sammenligningsniveau for kapsler og café</label>
+      <select class="bg-tool-select" id="kb-sammenlign" name="sammenlign">
+        <option value="standard" selected>Standardkapsler (3,00–4,20 kr./kop) &amp; sort cafékaffe (32–42 kr./kop)</option>
+        <option value="premium">Mærkekapsler (4,20–5,50 kr./kop) &amp; café-latte/cappuccino (42–55 kr./kop)</option>
+      </select>
+    </div>
+
+    <div class="bg-tool-field">
+      <label for="kb-udstyr">4. Startinvestering til hjemmeudstyr (til tilbagebetalingstid)</label>
+      <select class="bg-tool-select" id="kb-udstyr" name="udstyr">
+        <option value="0">0 kr. — jeg har allerede kværn og brygger</option>
+        <option value="1200" selected>Ca. 1.200 kr. — filter/stempelkande + solid kaffekværn</option>
+        <option value="3800">Ca. 3.800 kr. — begynder-espressomaskine + espressokværn</option>
+      </select>
+    </div>
+
+    <div class="bg-tool-field">
+      <label for="kb-metode">5. Brygmetode til doseringsberegning</label>
+      <select class="bg-tool-select" id="kb-metode" name="metode">
+        <option value="filter" selected>Filterkaffe på maskine (forhold 1 : 16,5)</option>
+        <option value="pourover">Pour over — V60 / Chemex (forhold 1 : 16)</option>
+        <option value="stempel">Stempelkande (forhold 1 : 15)</option>
+        <option value="aeropress">AeroPress (forhold 1 : 15)</option>
+        <option value="mokka">Mokkakande (forhold 1 : 10)</option>
+        <option value="espresso">Espresso — dobbelt skud (forhold 1 : 2)</option>
+        <option value="coldbrew">Cold brew drikkeklar (forhold 1 : 12)</option>
+      </select>
+    </div>
+
+    <div class="bg-tool-field">
+      <label for="kb-vand">6. Vandmængde til dette bryg i ml (30–2000 ml)</label>
+      <p class="bg-tool-hint" id="kb-vand-hint">Ved espresso angives bryggevand/skudvægt mål (fx 36–40 ml til dobbelt skud). Et almindeligt krus er 200–250 ml.</p>
+      <input class="bg-tool-input" type="number" id="kb-vand" name="vand" min="30" max="2000" step="10" value="400" inputmode="numeric" aria-describedby="kb-vand-hint kb-vand-err" required>
+      <p class="bg-tool-error" id="kb-vand-err" role="alert" hidden>Fejl: Indtast en vandmængde mellem 30 og 2000 ml.</p>
+    </div>
+
+    <fieldset class="bg-tool-fieldset">
+      <legend>7. Ønsket styrke i koppen</legend>
+      <div class="bg-tool-choices">
+        <label class="bg-tool-choice" for="kb-styrke-mild">
+          <input type="radio" id="kb-styrke-mild" name="styrke" value="mild">
+          <span>Mildere kop (-8 % kaffe)</span>
+        </label>
+        <label class="bg-tool-choice" for="kb-styrke-bal">
+          <input type="radio" id="kb-styrke-bal" name="styrke" value="balanceret" checked>
+          <span>Balanceret standard</span>
+        </label>
+        <label class="bg-tool-choice" for="kb-styrke-kraft">
+          <input type="radio" id="kb-styrke-kraft" name="styrke" value="kraftig">
+          <span>Kraftigere kop (+8 % kaffe)</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="bg-tool-actions">
+      <button type="submit" class="bg-btn-primary">Beregn økonomi og dosering</button>
+      <button type="reset" class="bg-btn-secondary">Nulstil beregner</button>
+    </div>
+  </form>
+
+  <div class="bg-tool-result" id="kb-result" aria-live="polite">
+    <h3>Dit beregnede resultat</h3>
+    <div class="bg-tool-metrics">
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Kaffe til dette bryg</span>
+        <span class="bg-tool-metric-value" id="kb-out-gram">24 g (~4 spsk.)</span>
+      </div>
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Brygforhold &amp; vand</span>
+        <span class="bg-tool-metric-value" id="kb-out-ratio">1 : 16,5 · 400 ml</span>
+      </div>
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Bønneforbrug pr. måned / år</span>
+        <span class="bg-tool-metric-value" id="kb-out-kg">0,78 kg/md · 9,5 kg/år</span>
+      </div>
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Hele bønner (hjemme pr. år)</span>
+        <span class="bg-tool-metric-value" id="kb-out-boenner">1.900–2.700 kr./år</span>
+      </div>
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Kapselkaffe (pr. år)</span>
+        <span class="bg-tool-metric-value" id="kb-out-kapsel">2.190–3.065 kr./år</span>
+      </div>
+      <div class="bg-tool-metric">
+        <span class="bg-tool-metric-label">Cafékaffe (pr. år ved samme antal)</span>
+        <span class="bg-tool-metric-value" id="kb-out-cafe">23.360–30.660 kr./år</span>
+      </div>
+    </div>
+    <p id="kb-out-summary">Ved 2 kopper dagligt bruger du ca. 155–220 kr. om måneden på friskristede bønner inkl. filter og strøm, mod 180–255 kr. på standardkapsler eller 1.945–2.555 kr. på daglige cafékøb.</p>
+    <p id="kb-out-payback">Med typisk hverdagsbesparelse mod kapsler tager det ofte længere tid at tjene udstyr til 1.200 kr. hjem med specialbønner end med hverdagsbønner — men mod selv én enkelt ugentlig cafékaffe er udstyret hurtigt betalt.</p>
+    <ul class="bg-tool-links">
+      <li><a href="/kaffevaegt/">Se hvorfor en kaffevægt betyder alt</a></li>
+      <li><a href="/hvor-meget-kaffe-pr-kop/">Komplet doseringstabel for alle metoder</a></li>
+      <li><a href="/kapselkaffe-vs-hele-boenner/">Kapselkaffe vs. hele bønner</a></li>
+      <li><a href="/kaffeabonnement-sammenligner/">Planlæg bønnelevering</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById("kb-form");
+  if (!form) {
+    return;
+  }
+  var kopperInput = document.getElementById("kb-kopper");
+  var kopperErr = document.getElementById("kb-kopper-err");
+  var vandInput = document.getElementById("kb-vand");
+  var vandErr = document.getElementById("kb-vand-err");
+  var prisSelect = document.getElementById("kb-pris");
+  var sammenlignSelect = document.getElementById("kb-sammenlign");
+  var udstyrSelect = document.getElementById("kb-udstyr");
+  var metodeSelect = document.getElementById("kb-metode");
+  var outGram = document.getElementById("kb-out-gram");
+  var outRatio = document.getElementById("kb-out-ratio");
+  var outKg = document.getElementById("kb-out-kg");
+  var outBoenner = document.getElementById("kb-out-boenner");
+  var outKapsel = document.getElementById("kb-out-kapsel");
+  var outCafe = document.getElementById("kb-out-cafe");
+  var outSummary = document.getElementById("kb-out-summary");
+  var outPayback = document.getElementById("kb-out-payback");
+  var beanPrices = new Map([
+    ["daglig", [110, 150]],
+    ["mellem", [180, 260]],
+    ["special", [280, 380]]
+  ]);
+  var comparePrices = new Map([
+    ["standard", { capLow: 3.0, capHigh: 4.2, cafeLow: 32, cafeHigh: 42 }],
+    ["premium", { capLow: 4.2, capHigh: 5.5, cafeLow: 42, cafeHigh: 55 }]
+  ]);
+  var ratios = new Map([
+    ["filter", 16.5],
+    ["pourover", 16],
+    ["stempel", 15],
+    ["aeropress", 15],
+    ["mokka", 10],
+    ["espresso", 2],
+    ["coldbrew", 12]
+  ]);
+  function fmtKr(val) {
+    return Math.round(val).toLocaleString("da-DK");
+  }
+  function fmtDec(val, digits) {
+    return val.toFixed(digits).replace(".", ",");
+  }
+  function readStyrkeFactor() {
+    var checked = form.querySelector('input[name="styrke"]:checked');
+    var v = checked ? checked.value : "balanceret";
+    if (v === "mild") {
+      return 0.92;
+    }
+    if (v === "kraftig") {
+      return 1.08;
+    }
+    return 1.0;
+  }
+  function validateNumber(input, errEl, min, max, showError) {
+    var raw = input.value.trim();
+    var num = Number(raw);
+    var ok = raw !== "" && Number.isFinite(num) && num >= min && num <= max;
+    if (!ok && showError) {
+      input.setAttribute("aria-invalid", "true");
+      errEl.hidden = false;
+    } else if (ok) {
+      input.removeAttribute("aria-invalid");
+      errEl.hidden = true;
+    }
+    return ok ? num : null;
+  }
+  function calculate(showError) {
+    var kopper = validateNumber(kopperInput, kopperErr, 1, 15, showError);
+    var vand = validateNumber(vandInput, vandErr, 30, 2000, showError);
+    if (kopper === null || vand === null) {
+      return kopper === null ? kopperInput : vandInput;
+    }
+    var metode = metodeSelect.value;
+    var baseRatio = ratios.get(metode) || 16.5;
+    var factor = readStyrkeFactor();
+    var effRatio = baseRatio / factor;
+    var coffeeGrams = vand / effRatio;
+    var roundedGrams = Math.round(coffeeGrams * 2) / 2;
+    var spoons = Math.max(0.5, Math.round((roundedGrams / 6) * 2) / 2);
+    outGram.textContent = fmtDec(roundedGrams, roundedGrams % 1 === 0 ? 0 : 1) + " g (~" + fmtDec(spoons, spoons % 1 === 0 ? 0 : 1) + " spsk.)";
+    if (metode === "espresso") {
+      outRatio.textContent = "1 : " + fmtDec(effRatio, 1) + " · " + Math.round(vand) + " g skud ud";
+    } else {
+      outRatio.textContent = "1 : " + fmtDec(effRatio, 1) + " · " + Math.round(vand) + " ml vand";
+    }
+    var cupDose = metode === "espresso" ? Math.min(20, Math.max(14, roundedGrams)) : Math.min(20, Math.max(11, 210 / effRatio));
+    var kgMonth = (kopper * cupDose * 30) / 1000;
+    var kgYear = (kopper * cupDose * 365) / 1000;
+    outKg.textContent = fmtDec(kgMonth, 2) + " kg/md · " + fmtDec(kgYear, 1) + " kg/år";
+    var bp = beanPrices.get(prisSelect.value) || [180, 260];
+    var extrasYear = kopper * 365 * 0.25;
+    var beanYearLow = kgYear * bp[0] + extrasYear;
+    var beanYearHigh = kgYear * bp[1] + extrasYear * 1.4;
+    var cmp = comparePrices.get(sammenlignSelect.value) || { capLow: 3.0, capHigh: 4.2, cafeLow: 32, cafeHigh: 42 };
+    var capYearLow = kopper * 365 * cmp.capLow;
+    var capYearHigh = kopper * 365 * cmp.capHigh;
+    var cafeYearLow = kopper * 365 * cmp.cafeLow;
+    var cafeYearHigh = kopper * 365 * cmp.cafeHigh;
+    outBoenner.textContent = fmtKr(beanYearLow) + "–" + fmtKr(beanYearHigh) + " kr./år";
+    outKapsel.textContent = fmtKr(capYearLow) + "–" + fmtKr(capYearHigh) + " kr./år";
+    outCafe.textContent = fmtKr(cafeYearLow) + "–" + fmtKr(cafeYearHigh) + " kr./år";
+    outSummary.textContent = "Ved " + kopper + " kop(per) om dagen (" + fmtDec(cupDose, 1) + " g pr. kop) koster hele bønner ca. " + fmtKr(beanYearLow / 12) + "–" + fmtKr(beanYearHigh / 12) + " kr./md. inkl. filter/strøm, mens kapsler koster " + fmtKr(capYearLow / 12) + "–" + fmtKr(capYearHigh / 12) + " kr./md. og cafékaffe " + fmtKr(cafeYearLow / 12) + "–" + fmtKr(cafeYearHigh / 12) + " kr./md.";
+    var gearCost = Number(udstyrSelect.value) || 0;
+    if (gearCost === 0) {
+      outPayback.textContent = "Da du allerede har udstyr, sparer du op til ca. " + fmtKr(Math.max(0, capYearHigh - beanYearLow)) + " kr./år mod kapsler (eller markant mere, hvis hjemmebryg erstatter hyppige cafébesøg).";
+    } else {
+      var capDiffMid = (capYearLow + capYearHigh) / 2 - (beanYearLow + beanYearHigh) / 2;
+      var cafeOneDailySave = 365 * ((cmp.cafeLow + cmp.cafeHigh) / 2) - (beanYearLow + beanYearHigh) / 2;
+      var cafeMonths = Math.max(1, Math.round((gearCost / cafeOneDailySave) * 12));
+      if (capDiffMid > 120) {
+        var capMonths = Math.max(1, Math.round((gearCost / capDiffMid) * 12));
+        outPayback.textContent = "Et udstyrsbudget på " + fmtKr(gearCost) + " kr. er tjent ind på ca. " + capMonths + " måneder mod kapsler — eller ca. " + cafeMonths + " måneder, hvis hjemmekaffen erstatter 1 cafékop om dagen.";
+      } else {
+        outPayback.textContent = "Dyre specialbønner koster næsten det samme pr. kop som billige kapsler, men erstatter dit setup på " + fmtKr(gearCost) + " kr. bare 1 daglig cafékop, er udstyret tjent ind på ca. " + cafeMonths + " måneder.";
+      }
+    }
+    return null;
+  }
+  kopperInput.addEventListener("input", function () {
+    if (kopperInput.getAttribute("aria-invalid") === "true") {
+      validateNumber(kopperInput, kopperErr, 1, 15, false);
+    }
+    calculate(false);
+  });
+  kopperInput.addEventListener("blur", function () {
+    validateNumber(kopperInput, kopperErr, 1, 15, true);
+  });
+  vandInput.addEventListener("input", function () {
+    if (vandInput.getAttribute("aria-invalid") === "true") {
+      validateNumber(vandInput, vandErr, 30, 2000, false);
+    }
+    calculate(false);
+  });
+  vandInput.addEventListener("blur", function () {
+    validateNumber(vandInput, vandErr, 30, 2000, true);
+  });
+  metodeSelect.addEventListener("change", function () {
+    if (metodeSelect.value === "espresso" && Number(vandInput.value) > 120) {
+      vandInput.value = "36";
+    } else if (metodeSelect.value !== "espresso" && Number(vandInput.value) < 120) {
+      vandInput.value = "400";
+    }
+    calculate(false);
+  });
+  form.addEventListener("change", function () {
+    calculate(false);
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstInvalid = calculate(true);
+    if (firstInvalid) {
+      firstInvalid.focus();
+    }
+  });
+  form.addEventListener("reset", function () {
+    window.setTimeout(function () {
+      kopperInput.removeAttribute("aria-invalid");
+      vandInput.removeAttribute("aria-invalid");
+      kopperErr.hidden = true;
+      vandErr.hidden = true;
+      calculate(false);
+    }, 0);
+  });
+  calculate(false);
+})();
+</script>
+
+<h2>Sådan læser du tallene for kaffeøkonomi og brygforhold</h2>
+<p>Kiloprisen afgør regnestykket. En kapsel rummer 5–7 gram kaffe og koster i praksis <strong>300–600 kr./kg</strong>, men har nul spild og en billig maskine.</p>
+<p>Med hele bønner styrer du både prisleje og friskhed. Ved hverdagsbønner til 110–150 kr./kg tjener besparelsen hurtigt en <a href="/kaffekvaern/">kaffekværn</a> og en <a href="/kaffevaegt/">kaffevægt</a> ind. Vælger du specialkaffe til 280–380 kr./kg, er gevinsten først og fremmest højere smag på niveau med en <a href="/espressomaskine/">espressomaskine</a> eller cafébryg. Læs mere i <a href="/kapselkaffe-vs-hele-boenner/">kapselkaffe vs. hele bønner</a>.</p>
+
+<h2>Standardforhold for kaffe og vand efter brygmetode</h2>
+<figure class="wp-block-table">
+  <table>
+    <caption>Vejledende standarddosering i gram pr. kop, pr. liter og brygforhold</caption>
+    <thead>
+      <tr>
+        <th scope="col">Brygmetode</th>
+        <th scope="col">Forhold</th>
+        <th scope="col">Pr. 2 dl kop</th>
+        <th scope="col">Pr. liter</th>
+        <th scope="col">Guide</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Filterkaffemaskine</th>
+        <td>1 : 16,5</td>
+        <td>12 g (~2 spsk.)</td>
+        <td>60 g</td>
+        <td><a href="/hvor-meget-kaffe-pr-kop/">Dosering pr. kop</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Pour over (V60 / Chemex)</th>
+        <td>1 : 16</td>
+        <td>12,5 g (~2 spsk.)</td>
+        <td>62,5 g</td>
+        <td><a href="/pour-over/">Pour over</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Stempelkande</th>
+        <td>1 : 15</td>
+        <td>13–14 g</td>
+        <td>65–67 g</td>
+        <td><a href="/stempelkande/">Stempelkande</a></td>
+      </tr>
+      <tr>
+        <th scope="row">AeroPress</th>
+        <td>1 : 15</td>
+        <td>13–15 g</td>
+        <td>65–67 g</td>
+        <td><a href="/aeropress/">AeroPress</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Mokkakande</th>
+        <td>1 : 10</td>
+        <td>15–18 g (3-kops)</td>
+        <td>100 g</td>
+        <td><a href="/mokkakande/">Mokkakande</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Espresso (dobbelt)</th>
+        <td>1 : 2</td>
+        <td>18 g → 36 g ud</td>
+        <td>—</td>
+        <td><a href="/espresso-forhold-og-dosis/">Espresso-forhold</a></td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Hvorfor gram slår spiseskefulde</h2>
+<p>En spiseskefuld formalet kaffe svinger fra 5 gram ved mørkristet kaffe til 7–8 gram ved tætte, lysristede bønner. Afviger du bare 2 gram pr. kop, svinger styrken mærkbart. En simpel <a href="/kaffevaegt/">kaffevægt</a> fjerner usikkerheden, og du kan omsætte dit månedsforbrug direkte i vores <a href="/kaffeabonnement-sammenligner/">kaffeabonnement-sammenligner</a> eller i <a href="/udstyrs-finder/">udstyrs-finderen</a>.</p>
+
+<h2>Fejlfinding: når beregningen eller koppen driller</h2>
+<figure class="wp-block-table">
+  <table>
+    <caption>Fejlfinding af dosering, prisforbrug og ekstraktion</caption>
+    <thead>
+      <tr>
+        <th scope="col">Problem</th>
+        <th scope="col">Typisk årsag</th>
+        <th scope="col">Hurtig rettelse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Tynd kaffe trods 60 g/l</th>
+        <td>Målt med skefuld eller malet for groft.</td>
+        <td>Vej kaffen og mal finere på din <a href="/kaffekvaern-til-filterkaffe/">kaffekværn</a>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Højere månedsforbrug end beregnet</th>
+        <td>Spild ved dosering eller mange små poser med fragt.</td>
+        <td>Vej fast op og køb 500 g-poser ved 2+ kopper dagligt.</td>
+      </tr>
+      <tr>
+        <th scope="row">Bitter smag ved kraftig dosis</th>
+        <td>Overekstraktion eller for fin formaling.</td>
+        <td>Hold 1:16 og justér grovere — se <a href="/hvorfor-smager-kaffe-sur-eller-bitter/">sur eller bitter kaffe</a>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Espresso løber for hurtigt</th>
+        <td>For grov formaling eller ældre bønner.</td>
+        <td>Finjustér i mindre trin — se <a href="/espressokvaern/">espressokværn</a>.</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2>Ofte stillede spørgsmål</h2>
+
+<h3>Hvor mange kopper får jeg ud af 1 kg hele bønner?</h3>
+<p>Ved en standardkop på 12–14 gram giver <strong>1 kg bønner cirka 70–83 almindelige krus filterkaffe</strong>. Til dobbelt espresso (18 gram pr. skud) rækker 1 kg til omkring 50–55 skud, inklusiv et lille spild ved indstilling.</p>
+
+<h3>Hvor meget sparer man ved at skifte fra kapsler til hele bønner?</h3>
+<p>Drikker du to kopper om dagen, ligger forskellen typisk på <strong>800–2.000 kr. om året</strong> afhængigt af bønnepris. Drikker du fire kopper dagligt i husstanden, fordobles besparelsen — og en god kværn er ofte tjent ind på under et år.</p>
+
+<h3>Skal jeg ændre forholdet, når jeg brygger til fire personer?</h3>
+<p>Selve forholdet (fx <strong>1 : 16</strong> eller 60 g/l) forbliver det samme — så til 800 ml vand bruger du ca. 50 gram kaffe. Dog bør du male lidt grovere ved store bryg, fordi et tykkere kaffelag bremser vandet længere tid.</p>
+
+<h3>Regner I strøm og papirfiltre med i hjemmebryg?</h3>
+<p>Ja, beregneren lægger et vejledende tillæg på ca. 0,25–0,35 kr. pr. kop til papirfilter og el til opvarmning af vand, så sammenligningen med kapsler er realistisk.</p>
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor mange kopper får jeg ud af 1 kg hele bønner?","acceptedAnswer":{"@type":"Answer","text":"Ved en standardkop på 12–14 gram giver 1 kg bønner cirka 70–83 almindelige krus filterkaffe . Til dobbelt espresso (18 gram pr. skud) rækker 1 kg til omkring 50–55 skud, inklusiv et lille spild ved indstilling."}},{"@type":"Question","name":"Hvor meget sparer man ved at skifte fra kapsler til hele bønner?","acceptedAnswer":{"@type":"Answer","text":"Drikker du to kopper om dagen, ligger forskellen typisk på 800–2.000 kr. om året afhængigt af bønnepris. Drikker du fire kopper dagligt i husstanden, fordobles besparelsen — og en god kværn er ofte tjent ind på under et år."}},{"@type":"Question","name":"Skal jeg ændre forholdet, når jeg brygger til fire personer?","acceptedAnswer":{"@type":"Answer","text":"Selve forholdet (fx 1 : 16 eller 60 g/l) forbliver det samme — så til 800 ml vand bruger du ca. 50 gram kaffe. Dog bør du male lidt grovere ved store bryg, fordi et tykkere kaffelag bremser vandet længere tid."}},{"@type":"Question","name":"Regner I strøm og papirfiltre med i hjemmebryg?","acceptedAnswer":{"@type":"Answer","text":"Ja, beregneren lægger et vejledende tillæg på ca. 0,25–0,35 kr. pr. kop til papirfilter og el til opvarmning af vand, så sammenligningen med kapsler er realistisk."}}]}
+</script>

@@ -98,7 +98,7 @@ def build(keyword: str, *, slug: str | None = None, title: str | None = None, se
 
     parts.append('<div class="adsense-zone" data-bg-zone="after-content"></div>')
 
-    content = f"<h1>{h1}</h1>" + "\n".join(parts)
+    content = "\n".join(parts)
 
     return {
         "title": h1,
@@ -132,9 +132,6 @@ def validate(package: dict) -> list[str]:
     words = word_count(content)
     if words < MIN_WORDS:
         problems.append(f"for få ord: {words} < {MIN_WORDS}")
-
-    if content.lower().count("<h1") != 1:
-        problems.append("skal have præcis ét H1")
 
     slug = package.get("slug", "")
     if not SLUG_RE.match(slug):
