@@ -101,7 +101,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 
 ### Historiske driftsobservationer (2.–9. december 2026)
 
-Se [afstemningen af PR #4, #7 og #8](GSD-EVIDENCE-2026-12-13.md). Partner-Ads, samtykke, GSC og Lighthouse-observationer er bevaret med dato og kilde; de er ikke ny live-verifikation. Kontroller især rapporterede planlagte indlæg før eventuel automatisk udgivelse. Checklistemarkeringerne er uændrede.
+Se [samlet afstemning af PR #4, #7, #8 og #13](GSD-EVIDENCE-2026-12-13.md). Affiliate-, samtykke-, GSC- og SEO-observationer er bevaret med dato og kilde; de er ikke ny live-verifikation. Kontrollér begge abonnementsslugs og rapporterede planlagte indlæg før eventuel liveændring. Checklistemarkeringerne er uændrede.
 
 ## Kladde-dækning
 

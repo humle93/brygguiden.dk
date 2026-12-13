@@ -36,4 +36,4 @@ Disse punkter i [`ROADMAP.md`](ROADMAP.md) kræver ejerens eget login. Et punkt 
 
 ## Afstemning før live-handlinger
 
-Se [historiske observationer og aktuelle beviskrav](GSD-EVIDENCE-2026-12-13.md). Kontrollér rapporterede planlagte indlæg via read-only WordPress-statusser; foretag ingen liveændringer uden særskilt godkendelse.
+Se [historiske observationer og aktuelle beviskrav](GSD-EVIDENCE-2026-12-13.md). Kontrollér rapporterede planlagte indlæg via read-only WordPress-statusser og begge abonnementsslugs før import; foretag ingen liveændringer uden særskilt godkendelse.
