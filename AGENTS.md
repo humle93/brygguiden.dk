@@ -20,3 +20,7 @@ Dette repo er **plan-, dokumentations- og designrepoet** for **Brygguiden** (`br
 5. **Sproget er dansk**, tekniske termer på engelsk.
 6. **Hold `docs/ROADMAP.md` og `docs/DEPLOY-PLAN.md` opdateret**, før en fase meldes færdig — "kode skrevet" er ikke det samme som "udrullet og verificeret".
 7. **Commit og push i samme tur** som arbejdet er lavet.
+
+8. **Monetisering:** Kun AdSense/displayannoncer og affiliate. Ingen WooCommerce, webshop, POD eller MWAPI.
+9. **AI og billeder:** Tekstautomation bruger kun OpenRouter `:free` / `openrouter/free`; stop frem for betalt fallback. Genbrug eksisterende billeder i Pinterest-recovery; ingen ny billedgenerering.
+10. **Draft-first og ejer-gates:** Nye WordPress-indlæg skal altid være `draft`. Ingen liveændringer, publicering eller Pinterest-retry uden eksplicit ejer-godkendelse. Ingen ændring af Novamira-pluginnet.

@@ -57,21 +57,21 @@ Progress (checkliste, nævner 39): 26/39 ✓ = 66,7 % pr. 10/12 — GSD 1 26/26,
 - [Phase 2 / 02-01 & 02-02]: Implementerede `tools/cc_seed_export.py` og `deploy/keywords-29.json` (29 kanoniske danske søgeord, 1:1 mål-URL'er, 0 kannibalisering, `publish_policy: "draft"`, 7 unit tests) i `02-01`. Udskilte live-udrulningen til `02-02-PLAN.md` (`autonomous: false`: ejer WP app-kode → agent synkroniserer 63 kladder + 63 SVG, skifter W3TC cache `redis` → `file`, importerer 29 søgeord og tester *Indholdsmaskinen*) og dokumenterede status i `02-VERIFICATION.md` (`status: human_needed`).
 - [Phase 3 / 03-01]: Planlagde `CONTEXT.md` og `03-01-PLAN.md` (`autonomous: false`) for Google TCF v2.2 CMP uden Complianz-dobbeltbanner, Site Kit/GSC med `sitemap_index.xml`, ejer-godkendt publicering/mobil+desktop-verifikation af de 3 interaktive værktøjer og de 15 planlagte Autopilot-indlæg samt mobil Core Web Vitals.
 - [Phase 4 / MON-01 repo-paritet (`deba0b7`)]: Synkroniserede `assets/ads.txt` til live `pub-3051998776166018` med 2 regressionstests i `tools/tests/test_ads_txt.py` (`REQUIRED_TESTS = 31`) og nul `build_site.py --check`-advarsler; `assets/ads.txt`-pladsholderadvarslen er dermed lukket og ikke længere en åben blokering, mens `docs/ROADMAP.md` `5.1` fastholdes ærligt som `◐`, indtil ejeren bekræfter `Fundet`/Godkendt i Google AdSense UI (`04-01-PLAN.md`).
-- [Phase 5 / 05-01]: Planlagde `CONTEXT.md` og `05-01-PLAN.md` (`autonomous: false`) for ejerens OpenAI-billednøgle i AI Engine + fornyelse af MWAPI `401`-nøglen, generering/upload af `16:9` WebP-artikelbilleder mærket »Illustration (AI)«, efterprøvning af de 23 fejlede Pinterest-opslag, værktøjs-CRO/e-mail-afklaring og datadrevet Dag-90 Go/No-Go-evaluering.
+- [Phase 5 / 05-01, beslutning 13/12]: Genbrug de 39 eksisterende pin-aktiver fra PR #10; match til WordPress og de 23 historiske køelementer separat. Billednøgle og MWAPI er ikke længere krav. Ingen nye billeder eller betalte AI-kald; tekstautomation må kun bruge OpenRouter `:free` / `openrouter/free`. Bevar ejer-gates for liveændringer og Dag-90-beslutningen.
 
 ### Pending Todos
 
 - **Fase 2 (`02-02-PLAN.md`):** Ejer opretter WP-applikationsadgangskode i Command Center (`CMD-01`) og godkender W3TC `file`-cache → agent synkroniserer 63 kladder + 63 SVG'er (`CMD-04`), importerer `deploy/keywords-29.json` med første måling (`CMD-02`) og tester *Indholdsmaskinen* (`CMD-03`).
 - **Fase 3 (`03-01-PLAN.md`):** Aktivér TCF v2.2 CMP uden dobbeltbanner (`COMP-01`), forbind Site Kit/GSC + `sitemap_index.xml` (`COMP-02`), publicér og live-verificér de 3 interaktive værktøjer + 15 planlagte indlæg efter ejer-ja og mål mobil CWV (`COMP-03`).
 - **Fase 4 (`04-01-PLAN.md`):** Bekræft AdSense `Fundet`/Godkendt i Google AdSense UI (`5.1`), forbind AdSense i Command Center (`5.2`), opret/godkend Partner-Ads og Adtraction (`5.3`–`5.4`) og test `/go/<navn>/`-links i ThirstyAffiliates (`5.5`).
-- **Fase 5 (`05-01-PLAN.md`):** Indsæt OpenAI-billednøgle i AI Engine + forny MWAPI `401`-nøgle, udrul `16:9` »Illustration (AI)«-billeder og verificér Pinterest-køen (`6.4`), afklar værktøjs-CRO/e-mail capture og gennemfør Dag-90 Go/No-Go (`6.5`).
+- **Fase 5 (`05-01-PLAN.md`):** Afslut offline audit i PR #10, match eksisterende aktiver til WP og historisk Pinterest-kø, afklar manglende billeder uden ny generering, og efterprøv live efter ejerens godkendelse. Afklar CRO og gennemfør Dag-90 Go/No-Go.
 
 ### Blockers/Concerns
 
 - **Åbne ejer-/nøgleblokeringer** (kilder i `.planning/ROADMAP.md` → *Blokeringer*):
   1. WP-applikationsadgangskode til Command Center mangler (`02-02` / `CMD-01`).
   2. TCF v2.2 CMP, Google Search Console, AdSense UI-godkendelse (`5.1`) og Partner-Ads/Adtraction-konti kræver ejerens login (`03-01`, `04-01`).
-  3. Ingen OpenAI-/billednøgle i AI Engine på `brygguiden.dk` (målt 2/12), MWAPI-nøgle afvist med `HTTP 401` (målt 8–9/12), og 23 fejlede Pinterest-opslag »needs a photo« (opgjort 10/12) (`05-01`).
+  3. Historisk: billednøgle manglede (2/12), MWAPI gav `HTTP 401` (8–9/12), og 23 Pinterest-opslag fejlede (10/12). Nøglefornyelser er udgået som afhængighed; resterende blokeringer er verificeret WP-/kømatch, adgang og Pinterest-standardadgang.
 - **Lukket repo-blokering (`deba0b7`):** Pladsholder-advarslen i `assets/ads.txt` er løst (`pub-3051998776166018`, dækket af `tools/tests/test_ads_txt.py` og 0 advarsler i `tools/build_site.py --check`).
 
 ## Session Continuity

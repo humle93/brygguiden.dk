@@ -1,13 +1,13 @@
 # Phase 5: AI-Illustrationer & Dag-90 Evaluering - Context
 
 **Gathered:** 2026-12-10
-**Status:** Ready for planning (afventer ejerens OpenAI-billednøgle + MWAPI-nøglefornyelse samt data fra Fase 3–4)
+**Status:** Ready for planning (afventer offline audit, entydigt WP-/kømatch og data fra Fase 3–4)
 
 <domain>
 ## Phase Boundary
 
 Fase 5 afslutter v1.0-milepælen for Brygguiden (`brygguiden.dk`) under `GROW-01`..`GROW-03` svarende til `docs/ROADMAP.md` 6.4–6.5 og Fase 2–3 i `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md`:
-1. **`GROW-01` (6.4 + Pinterest-afvikling):** Ejeren indsætter en aktiv OpenAI-/billednøgle i *AI Engine → Settings* på `brygguiden.dk` og fornyer den afviste MWAPI-nøgle (`HTTP 401` målt 8/12 og 9/12). Herefter genererer og uploader agenten konsistente `16:9` WebP-artikelbilleder og udvalgte billeder efter `docs/drift/billedguide-ai.html`, tydeligt mærket »Illustration (AI)« (kun udgivet efter ejerens ja), og verificerer at Pinterest-køens 23 fejlede opslag (»needs a photo«) behandles uden fejl.
+1. **`GROW-01` (6.4 + Pinterest-afvikling):** Genbrug de eksisterende 39 pin-aktiver i PR #10. Validér artikelbilleder og pins offline, match WordPress og de 23 historiske køelementer separat, og verificér godkendte ændringer efter ejerens ja. Ingen nye billeder, MWAPI eller betalte AI-kald.
 2. **`GROW-02` (Værktøjs-CRO & e-mail capture):** Efter live-udrulningen af de 3 interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, `/kaffeabonnement-sammenligner/`) gennemføres eller scope-afklares simpel e-mail capture (med GDPR-samtykke) og udgående CTA-/CRO-forbedringer baseret på faktiske GSC- og klikdata.
 3. **`GROW-03` (6.5 — Dag-90 Go/No-Go):** Indsamling af faktiske 90-dages nøgletal fra Google Search Console, GA4, Google AdSense og Partner-Ads/Adtraction (indekserede sider, placeringer 4–30 på mindst 10 søgeord, `/go/`-klik, konverteringsrate, kommission i kr. og AdSense RPM) og dokumenteret Go/No-Go-beslutning (inkl. originalplanens kill-switch eller begrundet forlængelse af måleperioden ved utilstrækkeligt datagrundlag).
 
@@ -16,8 +16,8 @@ Fase 5 afslutter v1.0-milepælen for Brygguiden (`brygguiden.dk`) under `GROW-01
 <decisions>
 ## Implementation Decisions
 
-### Nøglefornyelse, `16:9` AI-illustrationer og tydelig mærkning (`GROW-01`)
-- **D-01:** To målte nøgleblokeringer på `brygguiden.dk` skal løses af ejeren i `wp-admin` som første skridt (aldrig i git): (a) OpenAI-/billednøgle i *AI Engine → Settings* (målt manglende 2/12; MWAPI udstiller kun tekstmodeller), og (b) ny gyldig MWAPI-nøgle til erstatning for den nøgle, der svarede `HTTP 401` den 8/12 og 9/12.
+### Billedgenbrug, `16:9` AI-illustrationer og tydelig mærkning (`GROW-01`)
+- **D-01:** Historiske nøglefejl (OpenAI-billednøgle manglede 2/12; MWAPI `HTTP 401` 8–9/12) er ikke længere aktive krav. Genbrug eksisterende aktiver; tekstautomation må kun anvende OpenRouter `:free` eller `openrouter/free`. Ingen nye billeder i recovery.
 - **D-02:** Alle AI-genererede artikelbilleder følger `docs/drift/billedguide-ai.html`: rolig nordisk redaktionel stil, `16:9`-format (`1200×675` WebP, lav filstørrelse til mobil LCP), faste `width`/`height`-attributter (0 CLS), beskrivende dansk `alt`-tekst, aldrig fotorealistiske forfalskninger af specifikke varemærkemaskiner som »egne testfotos«, og altid synlig billedtekst med mærkningen »Illustration (AI)«.
 - **D-03:** Hver publiceret artikel tildeles et gyldigt `featured_media` (udvalgt billede), hvorefter Autopilot/Pinterest-køen verificeres: antagelsen om at de 23 fejlede Pinterest-opslag (»needs a photo«, opgjort 10/12) forsvinder når udvalgte billeder er sat, skal efterprøves og måles på `brygguiden.dk` — ikke antages på forhånd.
 
@@ -34,7 +34,7 @@ Fase 5 afslutter v1.0-milepælen for Brygguiden (`brygguiden.dk`) under `GROW-01
 <specifics>
 ## Specific Ideas
 
-- **Samspil med eksisterende SVG-figurer:** Repoets 63 deterministiske SVG-diagrammer (`assets/img/<slug>.svg`) forbliver tekniske oversigtsfigurer i guiderne, mens de nye `16:9` »Illustration (AI)«-WebP'er tjener som redaktionelle artikelillustrationer og WordPress `featured_media` til sociale kort og Pinterest.
+- **Samspil med eksisterende SVG-figurer:** Repoets 63 deterministiske SVG-diagrammer (`assets/img/<slug>.svg`) forbliver tekniske oversigtsfigurer i guiderne, mens de eksisterende `16:9` »Illustration (AI)«-WebP'er tjener som redaktionelle artikelillustrationer og WordPress `featured_media` til sociale kort og Pinterest.
 - **Pinterest-verifikation:** Kontrollér både eksisterende 23 fejlede kø-elementer og mindst ét nyt planlagt pin-opslag for destinations-URL, billede og status (Uge 7 i 90-dagesplanen: 20–30 pins).
 
 </specifics>

@@ -95,7 +95,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 6.1 | Søgeordskort for de første 20 sider (OpenSEO) | ✓ | [`soegeord-i-command-center.html`](drift/soegeord-i-command-center.html) |
 | 6.2 | De 6 manglende kerne-/sammenligningssider: Espressomaskine, Kaffevægt + 4 sammenligninger | ✓ | [`espressomaskine.html`](../drafts/nye-sider/espressomaskine.html), [`kaffevaegt.html`](../drafts/genudskrivning/kaffevaegt.html) + 4 i [`nye-sider/`](../drafts/nye-sider/) |
 | 6.3 | 10 høj-trafik danske SEO-artikler (dosering, formaling, sur/bitter, afkalkning, vandtemperatur m.fl.) | ✓ | 4 i [`drafts/`](../drafts/) + 6 i [`nye-sider/`](../drafts/nye-sider/) |
-| 6.4 | AI-billeder pr. side efter billedguiden, mærket »Illustration (AI)« | ◐ | [`billedguide-ai.html`](drift/billedguide-ai.html) |
+| 6.4 | Genbrug af eksisterende AI-billeder efter billedguiden, mærket »Illustration (AI)«; verificeret Pinterest-kømatch | ◐ | [`billedguide-ai.html`](drift/billedguide-ai.html) |
 | 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche | ◐ | [`dag-90-beslutning.html`](drift/dag-90-beslutning.html) |
 | 6.6 | 20 nye guides i batch 2: opbevaring, tampning, mælkekaffe, oprindelse, forarbejdning og kaffekultur | ✓ | 21 filer i [`nye-sider/`](../drafts/nye-sider/) |
 

@@ -34,7 +34,7 @@
 
 ### AI-Illustrationer, Værktøjer & Dag-90 Evaluering
 
-- [ ] **GROW-01**: Billednøgle er konfigureret i AI Engine, og AI-illustrationer mærket »Illustration (AI)« samt fremhævede billeder er rullet ud efter `billedguide-ai`, så Pinterest-køen ikke fejler (`docs/ROADMAP.md` 6.4).
+- [ ] **GROW-01**: Eksisterende artikelbilleder og pins er valideret, entydigt matchet til WordPress og Pinterest-køen, og efter ejerens godkendelse er fremhævede billeder med »Illustration (AI)« live-verificeret uden nye billedfejl. Ingen ny billedgenerering eller MWAPI (`docs/ROADMAP.md` 6.4).
 - [ ] **GROW-02**: Status på interaktive værktøjer (`/udstyrs-finder/`, `/kaffe-beregner/`, abonnement-sammenligner) og e-mail capture fra `docs/UNIFIED-90-DAY-EXECUTION-PLAN.md` er implementeret eller eksplicit scope-afklaret.
 - [ ] **GROW-03**: GSC-baseret CRO-optimering og Dag-90 økonomi (klik, konverteringsrate, kommission, RPM) er opgjort med en begrundet Go/No-Go-beslutning (`docs/ROADMAP.md` 6.5).
 
