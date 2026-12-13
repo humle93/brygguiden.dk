@@ -33,3 +33,7 @@ Disse punkter i [`ROADMAP.md`](ROADMAP.md) kræver ejerens eget login. Et punkt 
 | --- | --- | --- |
 | 6.4 | Validér og genbrug eksisterende AI-billeder, mærket »Illustration (AI)«; afstem Pinterest-køen separat. Liveændringer først efter ejerens ja. | Entydigt match, billede og mærkning samt verificeret køstatus |
 | 6.5 | Dag 90-beslutning: fortsæt og skåler, eller skift niche. Krav: placering 4–30 på mindst 10 søgeord og de første klik på `/go/`. | Tal fra Search Console og affiliate-klik |
+
+## Afstemning før live-handlinger
+
+Se [historiske observationer og aktuelle beviskrav](GSD-EVIDENCE-2026-12-13.md). Kontrollér rapporterede planlagte indlæg via read-only WordPress-statusser og begge abonnementsslugs før import; foretag ingen liveændringer uden særskilt godkendelse.

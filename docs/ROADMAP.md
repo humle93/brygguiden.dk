@@ -99,6 +99,10 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 6.5 | **Dag 90-beslutning:** fortsæt og skalér, eller skift niche | ◐ | [`dag-90-beslutning.html`](drift/dag-90-beslutning.html) |
 | 6.6 | 20 nye guides i batch 2: opbevaring, tampning, mælkekaffe, oprindelse, forarbejdning og kaffekultur | ✓ | 21 filer i [`nye-sider/`](../drafts/nye-sider/) |
 
+### Historiske driftsobservationer (2.–9. december 2026)
+
+Se [samlet afstemning af PR #4, #7, #8 og #13](GSD-EVIDENCE-2026-12-13.md). Affiliate-, samtykke-, GSC- og SEO-observationer er bevaret med dato og kilde; de er ikke ny live-verifikation. Kontrollér begge abonnementsslugs og rapporterede planlagte indlæg før eventuel liveændring. Checklistemarkeringerne er uændrede.
+
 ## Kladde-dækning
 
 Alle 39 punkter har mindst én reference i [`drafts/`](../drafts/) eller [`docs/drift/`](drift/). De 13 punkter, der står som ◐, har en færdig side eller driftsguide, som forklarer opsætningen eller beslutningen trinvist — men selve handlingen kræver ejerens konto, adgang eller dato. Siden er skrevet, punktet er ikke udført.
