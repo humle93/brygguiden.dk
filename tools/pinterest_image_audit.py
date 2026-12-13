@@ -10,11 +10,17 @@ import json
 import os
 from pathlib import Path
 import sys
+from io import BytesIO
+from PIL import Image
 import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://brygguiden.dk/wp-json/wp/v2"
+EXPECTED_PINS = 39
+ARTICLE_SIZE = (1200, 675)
+PIN_SIZE = (1000, 1500)
+PIN_LOCK = ROOT / "assets/pins-lock.json"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -39,7 +45,19 @@ def lookup(collection, slug, auth):
     return [p for p in data if p.get("slug") == slug]
 
 
-def asset(path, expected_bytes, expected_hash=None):
+def validate_inventory(entries, hashes):
+    pins = [entry for entry in entries if entry.get("pin_file")]
+    paths = [entry["pin_file"] for entry in pins]
+    if len(pins) != EXPECTED_PINS or len(hashes) != EXPECTED_PINS:
+        raise ValueError(f"Expected {EXPECTED_PINS} pins and locked hashes")
+    if len(set(paths)) != EXPECTED_PINS or set(paths) != set(hashes):
+        raise ValueError("Pin inventory does not match locked paths")
+    if len({entry.get("slug") for entry in pins}) != EXPECTED_PINS:
+        raise ValueError("Duplicate pin target slug")
+    return pins
+
+
+def asset(path, expected_bytes, expected_hash=None, *, dimensions, git_hash=None):
     f = (ROOT / path).resolve()
     if not f.is_relative_to(ROOT / "assets"):
         raise ValueError("Asset outside assets directory")
@@ -48,6 +66,14 @@ def asset(path, expected_bytes, expected_hash=None):
         raise ValueError("Invalid WebP or byte count: " + path)
     if expected_hash and hashlib.sha256(data).hexdigest() != expected_hash:
         raise ValueError("SHA256 mismatch: " + path)
+    if git_hash is not None:
+        blob = f"blob {len(data)}\0".encode("ascii") + data
+        if hashlib.sha1(blob, usedforsecurity=False).hexdigest() != git_hash:
+            raise ValueError("Git blob hash mismatch: " + path)
+    with Image.open(BytesIO(data)) as image:
+        if image.format != "WEBP" or image.size != dimensions:
+            raise ValueError("Unexpected actual WebP dimensions or format: " + path)
+        image.load()
     return path
 
 
@@ -72,7 +98,14 @@ def main():
     if not args.offline and bool(user) != bool(password):
         parser.error("Provide both WP_USER and WP_APP_PASSWORD, or neither.")
     auth = base64.b64encode(f"{user}:{password}".encode()).decode("ascii") if user and password else None
-    entries = json.loads((ROOT / "assets/illustrations/manifest.json").read_text(encoding="utf-8"))
+    try:
+        entries = json.loads((ROOT / "assets/illustrations/manifest.json").read_text(encoding="utf-8"))
+        hashes = json.loads(PIN_LOCK.read_text(encoding="utf-8"))["git_blob_sha1"]
+        entries = validate_inventory(entries, hashes)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(json.dumps({"mode": "offline" if args.offline else "read_only",
+                          "error": str(exc), "queue_verified": False}, ensure_ascii=False))
+        return 1
     rows = []
     errors = 0
     slugs = set()
@@ -90,8 +123,9 @@ def main():
                 raise ValueError("Unexpected manifest article dimensions")
             if not row["alt"] or "Illustration (AI)" not in (row["caption"] or ""):
                 raise ValueError("Missing alt text or AI disclosure")
-            asset(row["file"], entry["bytes"], entry["sha256"])
-            asset(row["pin_file"], entry["pin_bytes"])
+            asset(row["file"], entry["bytes"], entry["sha256"], dimensions=ARTICLE_SIZE)
+            asset(row["pin_file"], entry["pin_bytes"], dimensions=PIN_SIZE,
+                  git_hash=hashes[row["pin_file"]])
             if args.offline:
                 row["result"] = "assets_validated"
             else:
