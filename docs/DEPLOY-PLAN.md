@@ -193,3 +193,7 @@ rigtigt. På WordPress er 301-reglerne samlet i `wp-plugin/brygguiden-redirects.
 
 ## 02-12-2026
 - Autopilot post 294 "opbevaring-af-kaffeboenner" (was scheduled for 12-12-2026) is back in draft at the owner's request. It duplicates the published post 342 "kaffeboenner-opbevaring". 16 scheduled Autopilot posts remain.
+
+## Sikker publicering af det statiske GitHub Pages-spejl
+
+Push til `main` og pull requests skal kun bygge og validere. GitHub Pages publiceres kun ved et bevidst, manuelt workflow-kald på `main` med input `confirm` sat til `PUBLISH` (Actions → Byg og publicér det statiske site → Run workflow). Kontrollér den valgte commit og godkend indholdet først. Dette er ikke en godkendelse af WordPress-publicering; WordPress har sin egen draft-first-gate. Kør aldrig workflow-dispatch som automatisk opfølgning på en merge.
