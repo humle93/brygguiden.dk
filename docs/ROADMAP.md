@@ -78,6 +78,8 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ◐ | [`site-kit-og-search-console.html`](drift/site-kit-og-search-console.html) |
 | 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
 
+**Historiske driftsobservationer fra 9. december:** [afstemning af PR #7 og #8](DRIFTSBEVIS-2026-12-09.md) dokumenterer rapporteret affiliate-, CMP-, SEO- og værktøjsstatus. Observationerne er ikke ny live-verifikation. Statusmarkeringer fastholdes, indtil de aktuelle kriterier er verificeret. Kontrollér begge abonnementsslugs før WordPress-import.
+
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |
