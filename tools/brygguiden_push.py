@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Brygguiden – udrulning af kladder til WordPress (roadmap 4.1, 6.2, 6.3).
 
-Læser HTML-kladderne i drafts/genudskrivning/ og drafts/nye-sider/, finder
-målsiden via slug og opretter eller opdaterer den via WordPress REST.
-
-VIKTIGT: scriptet skriver ALTID kladder. Også når målsiden findes i forvejen.
-Det følger repoets regel 1 ("altid kladde først"): en publiceret side må ikke
-ændres af en automatisk kørsel. Publicering sker gennem broen med en signeret
-godkendelse — se docs/BRIDGE-CONTRACT.md og tools/job_runner.py --publish.
+Læser HTML-kladderne i drafts/genudskrivning/ og drafts/nye-sider/.
+REST-klienten opretter kun nye kladder på den betroede HTTPS-origin.
+Eksisterende indhold ændres aldrig direkte, heller ikke eksisterende kladder:
+REST tilbyder ingen atomisk statusbetingelse, som beskytter mod samtidig
+publicering. Brug broens import_draft og signerede godkendelsesflow til
+opdateringer — se docs/BRIDGE-CONTRACT.md og tools/job_runner.py.
 
 Standard er TØR KØRSEL: intet skrives. Med --apply kræves WP_USER og
 WP_APP_PASSWORD (applikationsadgangskode fra Brugere → Profil).
@@ -31,6 +30,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urlencode
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,8 +39,9 @@ DIRS = (ROOT / "drafts" / "genudskrivning", ROOT / "drafts" / "nye-sider")
 sys.path.insert(0, str(ROOT / "tools"))
 from sitegen.pages import unpublished_slugs  # noqa: E402
 
-BASE = os.environ.get("WP_URL", "https://brygguiden.dk").rstrip("/")
-API = f"{BASE}/wp-json/wp/v2"
+TRUSTED_ORIGIN = "https://brygguiden.dk"
+BASE = os.environ.get("WP_URL", TRUSTED_ORIGIN).rstrip("/")
+API = f"{TRUSTED_ORIGIN}/wp-json/wp/v2"
 USER = os.environ.get("WP_USER", "")
 APP_PASSWORD = os.environ.get("WP_APP_PASSWORD", "")
 
@@ -49,9 +50,34 @@ APP_PASSWORD = os.environ.get("WP_APP_PASSWORD", "")
 DRAFT_STATUS = "draft"
 
 
+class LookupError(RuntimeError):
+    """Et usikkert opslag må aldrig behandles som et manglende mål."""
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Også redirects til samme origin afvises: ingen videresendelse af auth.
+        return None
+
+
 def request(path: str, *, method: str = "GET", payload: dict | None = None, auth: bool = True):
-    url = path if path.startswith("http") else f"{API}{path}"
-    headers = {"Accept": "application/json", "User-Agent": "brygguiden-push/1.0"}
+    if BASE != TRUSTED_ORIGIN:
+        return 0, {"error": "WP_URL skal være den betroede HTTPS-origin."}
+    # Tillad kun kendte samlinger; ingen absolutte URL'er, id-opdateringer
+    # eller brugerleverede sti-segmenter. Slug-query bygges med urlencode.
+    if method == "GET":
+        if not re.fullmatch(r"/(?:pages|posts)(?:\?[^#\r\n]*)?", path) or payload is not None:
+            return 0, {"error": "Ugyldigt REST-opslag."}
+    elif method == "POST":
+        if path != "/pages" or not isinstance(payload, dict) or payload.get("status") != DRAFT_STATUS:
+            return 0, {"error": "Kun oprettelse af nye kladder er tilladt."}
+        if set(payload) - {"title", "slug", "content", "status", "meta"}:
+            return 0, {"error": "Ugyldige kladdefelter."}
+        if not (auth and USER and APP_PASSWORD):
+            return 0, {"error": "Oprettelse kræver autentificering."}
+    else:
+        return 0, {"error": "REST-metoden er ikke tilladt."}
+    headers = {"Accept": "application/json", "User-Agent": "brygguiden-push/1.1"}
     data = None
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
@@ -59,14 +85,18 @@ def request(path: str, *, method: str = "GET", payload: dict | None = None, auth
     if auth and USER and APP_PASSWORD:
         token = base64.b64encode(f"{USER}:{APP_PASSWORD}".encode()).decode("ascii")
         headers["Authorization"] = f"Basic {token}"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    req = urllib.request.Request(f"{API}{path}", data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        opener = urllib.request.build_opener(NoRedirect())
+        with opener.open(req, timeout=45) as resp:
             return resp.status, json.loads(resp.read().decode("utf-8") or "null")
     except urllib.error.HTTPError as err:
-        return err.code, {"error": err.read().decode("utf-8", "replace")[:300]}
-    except Exception as err:  # netværk
-        return 0, {"error": str(err)}
+        code = err.code
+        err.close()
+        # Serverens svar kan indeholde hemmeligheder; log kun status.
+        return code, {"error": f"HTTP {code}; ingen redirect følges."}
+    except Exception:
+        return 0, {"error": "REST-kald mislykkedes."}
 
 
 HEADER_RE = re.compile(r"<!--(.*?)-->", re.S)
@@ -123,15 +153,36 @@ def word_count(html: str) -> int:
 
 
 def find_target(slug: str) -> tuple[str, int, int] | None:
-    """Returnerer (content_type, id, ord) for den side, der har slugen."""
+    """Returnerer et eksisterende mål; ved usikkerhed stoppes opslaget."""
+    if not slug or not USER or not APP_PASSWORD:
+        raise LookupError("Målopslag kræver slug og WordPress-legitimationsoplysninger.")
+    query = urlencode({"slug": slug, "status": "any", "context": "edit", "per_page": 2})
     for collection in ("pages", "posts"):
-        status, data = request(f"/{collection}?slug={slug}&status=any&per_page=1", auth=True)
-        if status == 200 and isinstance(data, list) and data:
+        status, data = request(f"/{collection}?{query}", auth=True)
+        if status != 200 or not isinstance(data, list):
+            raise LookupError(f"Opslag i {collection} mislykkedes (HTTP {status}).")
+        if data:
             item = data[0]
-            content = item.get("content", {})
+            if not isinstance(item, dict) or item.get("slug") != slug or type(item.get("id")) is not int or item["id"] <= 0:
+                raise LookupError(f"Uventet målsvar fra {collection}.")
+            content = item.get("content") or {}
+            if not isinstance(content, dict):
+                raise LookupError(f"Uventet indhold fra {collection}.")
             html = content.get("raw") or content.get("rendered") or ""
-            return collection, int(item["id"]), word_count(html)
+            return collection, item["id"], word_count(html)
     return None
+
+
+def write_draft(payload: dict):
+    # Slug-opslag gentages umiddelbart før oprettelse. Selv ved samtidighed
+    # sendes aldrig POST til et eksisterende id (WordPress kan vælge ny slug).
+    try:
+        target = find_target(payload["slug"])
+    except LookupError as err:
+        return 0, {"error": str(err)}
+    if target is not None:
+        return 409, {"error": "Eksisterende indhold bevaret; brug den signerede bro til opdatering."}
+    return request("/pages", method="POST", payload=payload)
 
 
 def main() -> int:
@@ -160,10 +211,20 @@ def main() -> int:
     planned = 0
     for draft in drafts:
         words = word_count(draft["body"])
-        target = None if args.report_only else find_target(draft["slug"])
-        if target:
-            action = "kladde"
-            info = f"{target[2]:>4} → {words}"
+        lookup_error = False
+        try:
+            target = None if args.report_only else find_target(draft["slug"])
+        except LookupError as err:
+            target = None
+            lookup_error = True
+            print(f"  STOP {draft['slug']}: {err}")
+            problems += 1
+        if lookup_error:
+            action = "stop"
+            info = f"{'?':>4}   {words}"
+        elif target:
+            action = "bevar"
+            info = f"{target[2]:>4} → {words} (brug broen)"
         elif args.report_only:
             action = "?"
             info = f"{'':>4}   {words}"
@@ -181,6 +242,7 @@ def main() -> int:
         planned += 1
         draft["_words"] = words
         draft["_target"] = target
+        draft["_lookup_error"] = lookup_error
 
     print("-" * 118)
     print(f"{planned} kladder · {problems} problem(er)")
@@ -216,8 +278,12 @@ def main() -> int:
         return 1 if problems else 0
 
     if not args.apply:
-        print(f"\nTØR KØRSEL – intet er ændret. {planned} kladder ville blive oprettet/opdateret som kladder med --apply.")
+        print(f"\nTØR KØRSEL – intet er ændret. Kun nye kladder kan oprettes med --apply; eksisterende mål bevares.")
         return 1 if problems else 0
+
+    if problems:
+        print("STOP: validering eller opslag fejlede; ingen kladder skrevet.", file=sys.stderr)
+        return 1
 
     failures = 0
     for draft in drafts:
@@ -236,10 +302,9 @@ def main() -> int:
         if wp_meta:
             payload["meta"] = wp_meta
         if draft["_target"]:
-            collection, item_id, _ = draft["_target"]
-            status, body = request(f"/{collection}/{item_id}", method="POST", payload=payload)
+            status, body = 409, {"error": "Eksisterende indhold bevaret; brug den signerede bro."}
         else:
-            status, body = request("/pages", method="POST", payload=payload)
+            status, body = write_draft(payload)
         if status in (200, 201):
             print(f"  OK   {draft['slug']} ({draft['_words']} ord) — gemt som kladde")
         else:
