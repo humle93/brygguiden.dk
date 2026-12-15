@@ -73,6 +73,8 @@ Verificér TCF v2.2-banner med tydelig »Afvis«; bekræft domænet i Search Con
 
 **Kontrol:** ingen indekseringsfejl, og forbindelsestesten er grøn.
 
+Livekontrollen 15/12 bekræftede [det annoncerede Rank Math-sitemap](https://brygguiden.dk/sitemap_index.xml), 63 af 63 SVG-filer og en gammel sitemap-URL med viderestilling. Se [livekontrollen i roadmappet](ROADMAP.md#søgesynlighed-og-livekontrol--15-december-2026) før næste Search Console-kontrol.
+
 ### 5. Ansøg om AdSense & Affiliate (løbende, ejerens konti)
 
 Indsend sitet til AdSense; både det levende site og repoets [`assets/ads.txt`](../assets/ads.txt) har nu den verificerede linje med publisher-id `pub-3051998776166018` (synkroniseret read-only 10. december 2026), mens status `Fundet`/Godkendt i Google AdSense stadig afventer ejerens bekræftelse. Ansøg via Partner-Ads og Adtraction; opret godkendte links som `/go/<navn>/` med `rel="sponsored nofollow"`. Trinvis: [`affiliate-og-reklame`](../drafts/nye-sider/affiliate-og-reklame.html), [`partner-ads-og-affiliate`](drift/partner-ads-og-affiliate.html), [`affiliate-netvaerk`](drift/affiliate-netvaerk.html), [`adsense-forbindelse`](drift/adsense-forbindelse.html).

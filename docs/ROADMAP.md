@@ -78,6 +78,14 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 4.3 | Site Kit forbundet, Search Console bekræftet og sitemap indsendt | ◐ | [`site-kit-og-search-console.html`](drift/site-kit-og-search-console.html) |
 | 4.4 | Kontrol: ingen `[[…]]`-pladsholdere og PageSpeed mobil uden røde CWV | ◐ | [`saadan-tester-vi.html`](../drafts/nye-sider/saadan-tester-vi.html) |
 
+## Søgesynlighed og livekontrol · 15. december 2026
+
+Domænesøgninger med `site:brygguiden.dk` og domænenavn viste ingen sider fra Brygguiden. Status pr. URL afklares med [URL Inspection i Google Search Console](https://support.google.com/webmasters/answer/12482179).
+
+- **Fase 2 · Plan 02-02.** Alle 63 SVG-filer svarede HTTP 200 med `image/svg+xml` på den planlagte WordPress-sti. Det lokale seed bestod for 29 af 29 søgeord. Kladdeparitet, W3TC's cacheindstilling, import og kladdetesten i Command Center kræver adgang til de respektive systemer.
+- **Fase 3 · Plan 03-01.** [robots.txt](https://brygguiden.dk/robots.txt) annoncerer [sitemap_index.xml](https://brygguiden.dk/sitemap_index.xml). Begge XML-undersitemaps svarede HTTP 200 og listede i alt 91 URL'er (75 indlæg og 16 sider). Alle 91 endte på HTTP 200 uden `noindex`. 90 havde en selvrefererende canonical. `/om-kaffeguiden/` viderestiller til `/om-brygguiden/`.
+- **Næste kontrol.** Afstem den gamle URL med WordPress og få sitemappet til kun at liste destinations-URL'en. Bevar viderestillingen for eksisterende links. Bekræft indsendelse af sitemap og inspicér forsiden samt [guiden om ristedato](https://brygguiden.dk/ristedato-kaffe/) i Search Console.
+
 ## 5. Indtægt (AdSense & Affiliate)
 
 | # | Punkt | Status | Kladde |

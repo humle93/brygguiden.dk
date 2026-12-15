@@ -101,6 +101,8 @@ Plans:
 Plans:
 - [ ] 03-01: Aktivér TCF v2.2 CMP + Site Kit/GSC, live-verificér de 3 interaktive værktøjer og 15 planlagte indlæg efter ejer-ja, og mål mobil CWV
 
+**Livekontrol 15/12:** Alle 63 SVG-filer til Plan 02-02 er tilgængelige, og seedet for 29 søgeord består lokalt. Plan 03-01's sitemap svarer og viser 91 URL'er, herunder den gamle `/om-kaffeguiden/`, der viderestiller. Search Console-status, Command Center-kladdetest og W3TC er endnu ikke verificeret. [Måling og næste kontroller](../docs/ROADMAP.md#søgesynlighed-og-livekontrol--15-december-2026).
+
 ### Phase 4: AdSense & Danske Affiliate-Netværk
 **Goal**: Synkronisere `assets/ads.txt` i repoet med ejerens verificerede `pub-`-id på live-sitet, forbinde AdSense i Command Center og aktivere godkendte danske affiliate-programmer (Partner-Ads, Adtraction) som `/go/<navn>/` med korrekt reklamemarkering (`docs/ROADMAP.md` 5.1–5.5).
 **Depends on**: Phase 3
