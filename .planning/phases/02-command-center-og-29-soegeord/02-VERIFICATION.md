@@ -23,6 +23,12 @@ behavior_unverified: 4
 **Verified:** 2026-12-10T16:10:00Z
 **Status:** human_needed
 
+## Livekontrol 15. december 2026
+
+- `CMD-01`: Den konfigurerede Brygguiden-forbindelse returnerede HTTP 401 fra WordPress. Der kræves en fungerende applikationsadgangskode.
+- `CMD-02`: Delvis verificeret. Command Center `7.118.0` indeholder 21 af de 29 søgerækker efter import. De 7 eksisterende tracker-rækker blev bevaret. Fem planlagte mål giver 404, tre andre rækker afventer validering af søgefrasen. Ingen baseline blev målt. [Liveimport og afvigelser](../../../docs/ROADMAP.md#command-center--liveimport-15-december-2026).
+- `CMD-03`: Ingen WordPress-kladdeleverance registreret for de eksisterende Command Center-kladder. Live-testen afventer fungerende WordPress-adgang.
+
 ## Goal Achievement
 
 ### Observable Truths

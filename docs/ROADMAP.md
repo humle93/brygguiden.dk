@@ -66,8 +66,19 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 | 3.1 | Projektet findes i Command Center (`deploy/projects.seed.json`) | ✓ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
 | 3.2 | 7 opgaver til brygguiden i Command Centers Todo (`deploy/todos.seed.json`) | ✓ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
 | 3.3 | WordPress forbundet via applikationsadgangskode under Moduler → Forbindelser | ◐ | [`wordpress-app-kode.html`](drift/wordpress-app-kode.html) |
-| 3.4 | De 29 søgeord lagt ind og første måling taget (repo-eksport klar i `deploy/keywords-29.json`; afventer live Command Center-import) | ◐ | [`soegeord-i-command-center.html`](drift/soegeord-i-command-center.html) + [`keywords-29.json`](../deploy/keywords-29.json) |
+| 3.4 | De 29 søgeord lagt ind og første måling taget (21 af 29 i det kørende Command Center; første måling udestår) | ◐ | [`soegeord-i-command-center.html`](drift/soegeord-i-command-center.html) + [`keywords-29.json`](../deploy/keywords-29.json) |
 | 3.5 | Flowet *Indholdsmaskinen* sat op (laver kun kladder) | ◐ | [`indholdsmaskinen.html`](drift/indholdsmaskinen.html) |
+
+## Command Center · liveimport 15. december 2026
+
+- **03.3:** Produktions-Command Center `7.118.0` svarede HTTP 200 på health-check. Brygguidens gemte WordPress-forbindelse returnerede HTTP 401 ved godkendt identitetsopslag. I samme kontrol bestod SteamGears og PhotonSleep med HTTP 200, og Warpstorm havde ingen WordPress-adgang i Command Center.
+- **03.4:** Alle 29 mål-URL'er blev afprøvet. 24 svarede HTTP 200 og stod i det aktive sitemap. 21 havde også selvrefererende canonical og det tildelte søgeord i titel eller brødtekst efter normalisering af tegnsætning. De 21 blev importeret til Brygguidens rangsporing under Sites. SQLite-backuppen bestod `quick_check`. Genlæsning viste 28 rækker inklusive de 7 eksisterende. De 21 nye målinger står tomme. Search Console har ingen aktiv forbindelse eller gemt egenskab for Brygguiden. SerpAPI er ikke konfigureret.
+- **03.5:** Brug en fungerende WordPress-applikationsadgangskode til kladdeprøven. De eksisterende lokale Command Center-kladder har ingen dokumenteret WordPress-leverance.
+
+| Udskudt fra import | Årsag |
+| --- | --- |
+| Arabica vs robusta, afkalkning af kaffemaskine, kaffens formaling, hvorfor smager kaffe sur eller bitter, kaffeabonnement sammenligner | De fem planlagte URL'er svarer HTTP 404 og mangler i sitemap. |
+| Rens kaffekværn, udstyrs finder kaffe, kaffe beregner | URL'erne svarer HTTP 200 og står i sitemap. Den eksakte søgefrase blev ikke fundet i titel eller brødtekst efter normalisering af tegnsætning. |
 
 ## 4. AdSense-klargøring & indeksering
 
@@ -82,7 +93,7 @@ Sitet har over 20 danske guides og de vigtigste tillidssider live. Tillidssidern
 
 Domænesøgninger med `site:brygguiden.dk` og domænenavn viste ingen sider fra Brygguiden. Status pr. URL afklares med [URL Inspection i Google Search Console](https://support.google.com/webmasters/answer/12482179).
 
-- **Fase 2 · Plan 02-02.** Alle 63 SVG-filer svarede HTTP 200 med `image/svg+xml` på den planlagte WordPress-sti. Det lokale seed bestod for 29 af 29 søgeord. Kladdeparitet, W3TC's cacheindstilling, import og kladdetesten i Command Center kræver adgang til de respektive systemer.
+- **Fase 2 · Plan 02-02.** Alle 63 SVG-filer svarede HTTP 200 med `image/svg+xml` på den planlagte WordPress-sti. Det lokale seed bestod for 29 af 29 søgeord. Den efterfølgende livekontrol bekræftede import af 21 søgeord. Kladdeparitet, W3TC og kladdetesten udestår. [Liveimport og afvigelser](#command-center--liveimport-15-december-2026).
 - **Fase 3 · Plan 03-01.** [robots.txt](https://brygguiden.dk/robots.txt) annoncerer [sitemap_index.xml](https://brygguiden.dk/sitemap_index.xml). Begge XML-undersitemaps svarede HTTP 200 og listede i alt 91 URL'er (75 indlæg og 16 sider). Alle 91 endte på HTTP 200 uden `noindex`. 90 havde en selvrefererende canonical. `/om-kaffeguiden/` viderestiller til `/om-brygguiden/`.
 - **Næste kontrol.** Afstem den gamle URL med WordPress og få sitemappet til kun at liste destinations-URL'en. Bevar viderestillingen for eksisterende links. Bekræft indsendelse af sitemap og inspicér forsiden samt [guiden om ristedato](https://brygguiden.dk/ristedato-kaffe/) i Search Console.
 
