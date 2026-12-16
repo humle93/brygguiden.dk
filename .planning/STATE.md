@@ -24,8 +24,8 @@ See: .planning/PROJECT.md (updated 2026-12-10)
 
 Phase: 2 of 5 (Command Center App-Kode & 29 Søgeord)
 Plan: 1 of 2 in current phase (`02-01` complete; `02-02` planned & `human_needed`; Phases 3, 4 & 5 planned with `CONTEXT.md` + `*-01-PLAN.md`)
-Status: In progress (`human_needed`) — Fase 1 `passed` (63 sider, 31/31 tests, 7/7 `verify.py`); Fase 2 `02-01` færdig og `02-02` + `02-VERIFICATION.md` (`human_needed`) oprettet; Fase 3 (`03-01-PLAN.md`), Fase 4 (`04-01-PLAN.md`, `assets/ads.txt` pladsholder-advarsel løst i `deba0b7`) og Fase 5 (`05-01-PLAN.md`) fuldt planlagt uden live-mutationer
-Last activity: 2026-12-10 — Oprettede `02-02-PLAN.md` og `02-VERIFICATION.md` (`status: human_needed`), samt `CONTEXT.md` + `*-01-PLAN.md` for Fase 3 (`03-cmp-tcf-og-search-console`) og Fase 5 (`05-ai-illustrationer-og-dag-90`); afstemte `.planning/ROADMAP.md` og `.planning/STATE.md` (inkl. lukket `assets/ads.txt` pladsholder-blokering fra `deba0b7`)
+Status: Fase 1 bestået. Fase 2 afventer verificeret Command Center-forbindelse og kladdetest.
+Last activity: 2026-12-16 — 29/29 mål bestod lokalt. 63/63 SVG-filer svarede korrekt. W3TC viste 56/95 diskcache-træffere. WordPress viste 9 indlæg i kladde og 15 planlagte. Ingen masseændring af publicerede indlæg. Seneste dokumenterede CC-import var 21/29. Forbindelse, første måling, kladdeparitet og prøveleverance er stadig ikke verificeret.
 
 Progress (GSD-planer): [███░░░░░░░] 33% — 2 af 6 planlagte planer gennemført (`01-01`, `02-01`); ikke ejerens hovedtal
 Progress (checkliste, nævner 39): 26/39 ✓ = 66,7 % pr. 10/12 — GSD 1 26/26, GSD 2 0/3, GSD 3 0/3, GSD 4 0/5, GSD 5 0/2. Genberegn med `python3 tools/roadmap_status.py --gsd`.

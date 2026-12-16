@@ -142,3 +142,9 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 3. CMP/TCF v2.2 & Search Console | 0/1 | Planned | - |
 | 4. AdSense & Danske Affiliate-Netværk | 0/1 | Planned (`assets/ads.txt` paritet i `deba0b7`) | - |
 | 5. AI-Illustrationer & Dag-90 Evaluering | 0/1 | Planned | - |
+
+## Driftskontrol 16. december 2026
+
+29/29 mål bestod lokalt. 63/63 SVG-filer svarede korrekt. W3TC viste 56/95 diskcache-træffere. WordPress viste 9 indlæg i kladde og 15 planlagte. Ingen masseændring af publicerede indlæg. Seneste dokumenterede CC-import var 21/29. Forbindelse, første måling, kladdeparitet og prøveleverance er stadig ikke verificeret.
+
+17 af 18 planlagte /go/-stier gav HTTP 307 med korrekt Partner-Ads-kode via ThirstyAffiliates. 12 eksisterende links fik ændret statuskode, og 5 nye fik KitchenOne-destinationer. Timemore C3 afventer gyldig produktside. Ingen salg eller provision verificeret. AI Engine er deaktiveret. security.txt er aktiv. MU-plugin ligger lokalt i deploy/, da serveren afviste PHP-upload uden for sandkassen. /kaffeabonnementer/ giver fortsat 404.

@@ -1,6 +1,6 @@
 ---
 phase: 02-command-center-og-29-soegeord
-verified: 2026-12-10T16:10:00Z
+verified: 2026-12-16T18:11:52Z
 status: human_needed
 score: 4/8 must-haves verified (02-01 repo-pakke 4/4 bestået; 02-02 live-udrulning 0/4 afventer ejer)
 covered_files:
@@ -13,7 +13,7 @@ covered_files:
   - tools/brygguiden_push.py
   - tools/cc_seed_export.py
   - tools/tests/test_cc_seed_export.py
-covered_digest: "v4:sha256:51377478ac8538f6a904a948695c92be818fa76df68d3fe4f72840f4bb94ea74"
+covered_digest: "v4:sha256:ddc362b0d9ddb1428a4ebb6435b784f01ddfe817d1ac595b8c6f7bddd50dfc51"
 behavior_unverified: 4
 ---
 
@@ -84,3 +84,7 @@ behavior_unverified: 4
 ---
 *Verified: 2026-12-10T16:10:00Z*
 *Verifier: Antigravity subagent*
+
+## Genkontrol 16. december 2026
+
+29/29 mål bestod lokalt. 63/63 SVG-filer svarede korrekt. W3TC viste 56/95 diskcache-træffere. WordPress viste 9 indlæg i kladde og 15 planlagte. Ingen masseændring af publicerede indlæg. Seneste dokumenterede CC-import var 21/29. Forbindelse, første måling, kladdeparitet og prøveleverance er stadig ikke verificeret.

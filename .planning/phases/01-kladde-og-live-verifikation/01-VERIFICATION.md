@@ -1,6 +1,6 @@
 ---
 phase: 01-kladde-og-live-verifikation
-verified: 2026-12-10T14:58:35Z
+verified: 2026-12-16T18:11:51Z
 status: passed
 score: 4/4 must-haves verified
 covered_files:
@@ -16,7 +16,7 @@ covered_files:
   - tools/tests/test_cc_seed_export.py
   - tools/tests/test_interactive_tools.py
   - tools/verify.py
-covered_digest: "v4:sha256:c735ab04a3b9dc777b96cc0484063d61003ded7e0f923fa5ef06f43558909a7d"
+covered_digest: "v4:sha256:15489059b63a73a24829c5d08fbc3324917d0fbd3ab1470e696d7f8c0d559f44"
 behavior_unverified: 0
 ---
 
@@ -100,3 +100,7 @@ None — alle Fase 1-kriterier er verificerbare read-only via CLI og HTTP og er 
 ---
 *Verified: 2026-12-10T14:58:35Z*
 *Verifier: Antigravity subagent*
+
+## Genkontrol 16. december 2026
+
+63 sider bygget uden fejl. 63 kladder og FAQ-kontrollen bestod. 63 tests bestod uden spring, 7/7 kontroller inkl. PHP-lint. Forside, sitemap og robots.txt gav HTTP 200. robots.txt svarede dog med text/html.
