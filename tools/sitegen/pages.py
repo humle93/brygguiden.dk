@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import figures
+from .editorial import reason
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DRAFTS = ROOT / "drafts"
@@ -105,6 +106,9 @@ def load_pages(verbose: bool = True) -> list[Page]:
         if slug in seen:
             raise SystemExit(f"{rel}: slug »{slug}« bruges også i {seen[slug]}")
         body = clean_body(raw[match.end():])
+        issue = reason(slug, title, body, *fields.values())
+        if issue:
+            raise ValueError(f"Udgivelse stoppet: {issue}")
         words = word_count(body)
         if words < MIN_WORDS:
             # Gamle stubbe under repoets egen 800-ords-standard publiceres ikke, men de
