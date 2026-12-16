@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+from sitegen.editorial import reason  # noqa: E402
 
 import blueprint as bp  # noqa: E402
 from bridge_client import BridgeClient, BridgeError, approval_signature, new_job_id  # noqa: E402
@@ -58,6 +59,10 @@ def run(args) -> int:
     else:
         package = bp.build(args.keyword, slug=args.slug)
 
+    issue = reason(package.get("slug"), *package.values())
+    if issue:
+        print(f"STOP: {issue}", file=sys.stderr)
+        return 1
     problems = bp.validate(package)
     words = bp.word_count(package.get("content_html", ""))
 
@@ -105,6 +110,9 @@ def run(args) -> int:
 
 
 def publish(args) -> int:
+    if reason(args.slug):
+        print("STOP: intern driftsguide", file=sys.stderr)
+        return 1
     if not (args.job_id and args.slug and args.content_hash):
         print("--publish kræver --job-id, --slug og --content-hash", file=sys.stderr)
         return 2
