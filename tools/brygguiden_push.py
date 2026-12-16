@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIRS = (ROOT / "drafts" / "genudskrivning", ROOT / "drafts" / "nye-sider")
 
 sys.path.insert(0, str(ROOT / "tools"))
+from sitegen.editorial import reason  # noqa: E402
 from sitegen.pages import unpublished_slugs  # noqa: E402
 
 TRUSTED_ORIGIN = "https://brygguiden.dk"
@@ -174,6 +175,9 @@ def find_target(slug: str) -> tuple[str, int, int] | None:
 
 
 def write_draft(payload: dict):
+    issue = reason(payload.get("slug"), *payload.values())
+    if issue:
+        return 422, {"error": issue}
     # Slug-opslag gentages umiddelbart før oprettelse. Selv ved samtidighed
     # sendes aldrig POST til et eksisterende id (WordPress kan vælge ny slug).
     try:
@@ -198,6 +202,9 @@ def main() -> int:
         return 2
 
     drafts = [parse_draft(p) for p in draft_paths()]
+    if any(reason(d["slug"], d["title"], d["body"], *d["meta"].values()) for d in drafts):
+        print("STOP: intern vejledning eller mulig chatdialog", file=sys.stderr)
+        return 1
 
     if not drafts:
         print("Ingen kladder fundet i drafts/genudskrivning/, drafts/nye-sider/ eller drafts/0*.html.")
