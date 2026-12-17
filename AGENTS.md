@@ -48,3 +48,13 @@
 1. **0 forekomster** af det gamle forbudte brugernavn, `AFFILIATE_URL_`, `[mwai_` eller *"bedst i test"*.
 2. **100 % dækning** på Rank Math `title` (≤ 58 tegn), `description` (≤ 155 tegn), `.bg-brew-box` øverst, gyldig `FAQPage` JSON-LD og affiliate-oplysning over folden.
 3. Flush cache og udskriv den korte **4-punkts Ejer-Tjekliste** til Henning (Partner-ads/Adtraction ID'er, GSC sitemap, gennemlæsning + klik **Publicér** med Hub nr. 1 først, samt planlægning af de 5 `@kaffeguiden.dk` SoMe-opslag).
+
+
+## Codex: autonom live-køreplan (tilføjet 17/12/2026)
+
+**Læs og følg `docs/CODEX-ROADMAP-LIVE.md` først** (batches, live-kørselsmodel med snapshot/måling/rollback, publiceringsgate og hårde grænser). Baggrund og målinger: `docs/CODEX-ROADMAP-4-SITES.md`.
+
+- Dette repo → site `brygguiden.dk` → Novamira-server `novamira_brygguiden` i `~/.codex/config.toml`. Brug KUN den; ingen krydssite-skrivning.
+- Mål før/efter hver batch: `python3 tools/live_baseline.py brygguiden.dk --out docs/baselines/<batch>`, `python3 tools/quality_gate.py brygguiden.dk`, `node tools/consent_check.js brygguiden.dk /`.
+- Rollback-filer i `docs/rollback/<batch>/`; checkpoints i `docs/CHECKPOINT.md`.
+- Eksisterende regler i denne fil gælder fortsat og går forud ved konflikt.
