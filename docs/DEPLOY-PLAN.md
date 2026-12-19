@@ -199,3 +199,8 @@ rigtigt. På WordPress er 301-reglerne samlet i `wp-plugin/brygguiden-redirects.
 ## Sikker publicering af det statiske GitHub Pages-spejl
 
 Push til `main` og pull requests skal kun bygge og validere. GitHub Pages publiceres kun ved et bevidst, manuelt workflow-kald på `main` med input `confirm` sat til `PUBLISH` (Actions → Byg og publicér det statiske site → Run workflow). Kontrollér den valgte commit og godkend indholdet først. Dette er ikke en godkendelse af WordPress-publicering; WordPress har sin egen draft-first-gate. Kør aldrig workflow-dispatch som automatisk opfølgning på en merge.
+
+## 2026-12-18 – Brand-rettelse affiliate-linje (afventer udrulning)
+- `bg_fix_affiliate_bar_brand()` i `assets/brygguiden-child-functions.php` retter "Kaffeguiden kan modtage provision" → "Brygguiden ...".
+- Status: kode skrevet, `php -l` OK. IKKE udrullet/verificeret. Kræver ejer-godkendelse og udrulning via Command Center.
+- Mangler: sociale URLs (`kaffeguiden.dk`) afventer bekræftede handles; menu (21 punkter) uløst.

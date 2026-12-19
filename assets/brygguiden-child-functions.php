@@ -149,3 +149,21 @@ function bg_footer_brand_and_contact( $output ) {
 	return $output;
 }
 add_filter( 'generate_copyright', 'bg_footer_brand_and_contact', 10, 1 );
+
+/**
+ * Retter brandnavnet i affiliate-linjen øverst ("Kaffeguiden kan modtage
+ * provision ..."). Erstatter kun den præcise sætning, ikke URL'er, så
+ * sociale links ikke brydes. Social-URL'er rettes separat, når de rigtige
+ * Brygguiden-konti er bekræftet.
+ */
+function bg_fix_affiliate_bar_brand() {
+	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
+		return;
+	}
+	ob_start(
+		static function ( $html ) {
+			return str_replace( 'Kaffeguiden kan modtage provision', 'Brygguiden kan modtage provision', $html );
+		}
+	);
+}
+add_action( 'template_redirect', 'bg_fix_affiliate_bar_brand', 1 );
