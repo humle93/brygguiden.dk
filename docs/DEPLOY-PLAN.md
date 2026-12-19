@@ -203,4 +203,4 @@ Push til `main` og pull requests skal kun bygge og validere. GitHub Pages public
 ## 2026-12-18 – Brand-rettelse affiliate-linje (afventer udrulning)
 - `bg_fix_affiliate_bar_brand()` i `assets/brygguiden-child-functions.php` retter "Kaffeguiden kan modtage provision" → "Brygguiden ...".
 - Status: kode skrevet, `php -l` OK. IKKE udrullet/verificeret. Kræver ejer-godkendelse og udrulning via Command Center.
-- Mangler: sociale URLs (`kaffeguiden.dk`) afventer bekræftede handles; menu (21 punkter) uløst.
+- Mangler: sociale URLs (`kaffeguiden.dk`) afventer bekræftede handles; menuen er uløst (antal punkter står i docs/ROADMAP.md).
