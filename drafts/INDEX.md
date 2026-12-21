@@ -19,7 +19,7 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/genudskrivning/kaffekvaern-til-filterkaffe.html` | 4.1 — genudskrivning (live: 331 ord) | `/kaffekvaern-til-filterkaffe/` | 820 | nej |
 | `drafts/genudskrivning/kaffevaegt.html` | 4.1 — genudskrivning (live: 430 ord) | `/kaffevaegt/` | 899 | nej |
 | `drafts/genudskrivning/latte-art.html` | 4.1 — genudskrivning (live: 473 ord) | `/latte-art/` | 849 | nej |
-| `drafts/genudskrivning/maelkeskummer.html` | 4.1 — genudskrivning (live: 439 ord) | `/maelkeskummer/` | 869 | nej |
+| `drafts/genudskrivning/maelkeskummer.html` | 4.1 — genudskrivning (live: 439 ord) | `/maelkeskummer/` | 1007 | nej |
 | `drafts/genudskrivning/manuel-eller-fuldautomatisk-espressomaskine.html` | 4.1 — genudskrivning (live: 380 ord) | `/manuel-eller-fuldautomatisk-espressomaskine/` | 826 | nej |
 | `drafts/genudskrivning/manuel-kaffekvaern.html` | 4.1 — genudskrivning (live: 494 ord) | `/manuel-kaffekvaern/` | 854 | nej |
 | `drafts/genudskrivning/mokkakande.html` | 4.1 — genudskrivning (live: 413 ord) | `/mokkakande/` | 837 | nej |

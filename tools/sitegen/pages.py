@@ -36,6 +36,7 @@ class Page:
     body: str
     source: str
     figure: dict[str, str] | None = None
+    seo_title: str = ""
 
     @property
     def canonical(self) -> str:
@@ -124,6 +125,7 @@ def load_pages(verbose: bool = True) -> list[Page]:
             Page(
                 slug=slug,
                 title=title,
+                seo_title=fields.get("Rank Math Title", ""),
                 description=description,
                 body=body,
                 source=rel,

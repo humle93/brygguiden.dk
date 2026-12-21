@@ -178,7 +178,7 @@ def page(item: Page, slugs: set[str]) -> str:
     )
     return (
         head(
-            title=item.title,
+            title=item.seo_title or item.title,
             description=item.description,
             canonical=item.canonical,
             prefix=prefix,
