@@ -29,6 +29,7 @@ Genereret af `tools/brygguiden_push.py --index`. Kør scriptet igen, når du til
 | `drafts/nye-sider/affiliate-og-reklame.html` | 5.5, 5.1 — affiliate-mærkning og annonceplads | `/affiliate-og-reklame/` | 844 | nej |
 | `drafts/nye-sider/americano-vs-filterkaffe.html` | 6.6 — ny guide (batch 2) | `/americano-vs-filterkaffe/` | 849 | nej |
 | `drafts/nye-sider/arabica-vs-robusta.html` | 6.6 — ny guide (batch 2) | `/arabica-vs-robusta/` | 903 | nej |
+| `drafts/nye-sider/bedste-kaffekvaern.html` | Konkurrent-drevet ny side (kaffe-eksperten.dk /kaffekvaern-test/ + hjemmebarista.dk /bedste-kaffekvaern/) | `/bedste-kaffekvaern/` | 2662 | nej |
 | `drafts/nye-sider/bryggetid-og-ekstraktion.html` | 6.3 — høj-trafik SEO-artikel (ny) | `/bryggetid-og-ekstraktion/` | 843 | nej |
 | `drafts/nye-sider/chemex-brygning.html` | 6.6 — ny guide (batch 2) | `/chemex-brygning/` | 848 | nej |
 | `drafts/nye-sider/cortado-og-macchiato.html` | 6.6 — ny guide (batch 2) | `/cortado-og-macchiato/` | 835 | nej |

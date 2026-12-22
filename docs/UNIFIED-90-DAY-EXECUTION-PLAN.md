@@ -175,3 +175,7 @@ Ingen af disse afhængigheder må løses ved at opfinde credentials eller marker
 
 ---
 **Vedligeholdelse:** Opdatér status efter hver ugentlig kontrol. Bevar originalplanens mål og succeskriterier; registrér ændringer som eksplicitte beslutninger i stedet for at overskrive dem stiltiende.
+## Strategiopdatering · 17. december 2026
+
+Den tværgående business/SEO/AEO-plan er samlet i [`BUSINESS-SEO-AEO-PLAN-2026-12-17.md`](BUSINESS-SEO-AEO-PLAN-2026-12-17.md). Den afløser ikke ugeplanens acceptkriterier. Seneste verificerede livekontrol og de konkrete ejergates står fortsat i [`ROADMAP.md`](ROADMAP.md); GSC og affiliateindtægt må ikke markeres målt uden kildedata.
+

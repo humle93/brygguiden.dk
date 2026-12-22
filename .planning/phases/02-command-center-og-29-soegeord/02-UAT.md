@@ -1,14 +1,18 @@
 ---
-status: complete
+status: testing
 phase: 02-command-center-og-29-soegeord
-source: [02-01-SUMMARY.md, 02-VERIFICATION.md, 02-02-PLAN.md]
-started: 2026-12-13T23:00:48.926868+00:00
-updated: 2026-12-13T23:11:35.395Z
+source: [02-01-SUMMARY.md, 02-VERIFICATION.md, 02-02-PLAN.md, 02-LIVE-20261217.md]
+started: 2026-12-17T06:10:54.991736+00:00
+updated: 2026-12-17T10:07:56.032411+00:00
 ---
 
 ## Current Test
 
-[testing complete]
+number: 4
+name: Første måling af søgeord
+expected: |
+  Command Center skal vise 29 aktive søgeord med en gemt måling for hvert. Jeg fandt alle 29 søgeord i Brygguidens projekt, men ingen gemte målinger. Viser din oversigt også 0 af 29? Svar i så fald „mangler målinger“.
+awaiting: user response
 
 ## Tests
 
@@ -23,21 +27,22 @@ result: pass
 ### 3. W3TC object cache
 expected: The owner-approved file engine is active, Object Caching is above zero, and no new Redis bypass files appear.
 result: pass
+evidence: W3TC file, 28/159 cachetræffere, ingen Redis-bypassfiler i de kontrollerede mapper.
 
-### 4. Keyword baseline
+### 4. Første måling af søgeord
 expected: Command Center shows 29 active imported keywords and their first saved baseline measurement.
-result: pass
+result: [pending]
 
 ### 5. Draft-first delivery
 expected: One Indholdsmaskinen test run creates a WordPress draft without publishing.
-result: pass
+result: [pending]
 
 ## Summary
 
 total: 5
-passed: 5
+passed: 3
 issues: 0
-pending: 0
+pending: 2
 skipped: 0
 blocked: 0
 

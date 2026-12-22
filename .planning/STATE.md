@@ -18,14 +18,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-10)
 
 **Core value:** Troværdige, faktatjekede danske kaffeguides uden opdigtede tests eller priser, hvor alle ændringer går gennem kladder først og verificeres før publicering.
-**Current focus:** Phase 2 — Command Center App-Kode & 29 Søgeord (`02-01` færdig og verificeret i repoet; `02-02-PLAN.md` + `02-VERIFICATION.md` (`human_needed`) afventer ejerens WP-applikationsadgangskode; samtlige Faser 2–5 er nu planlagt)
+**Current focus:** Fase 2, plan 02-02. Verificér første søgeordsmåling, kladdeleverance og forskelle i liveindhold.
 
 ## Current Position
 
 Phase: 2 of 5 (Command Center App-Kode & 29 Søgeord)
 Plan: 1 of 2 in current phase (`02-01` complete; `02-02` planned & `human_needed`; Phases 3, 4 & 5 planned with `CONTEXT.md` + `*-01-PLAN.md`)
 Status: Fase 1 bestået. Fase 2 afventer verificeret Command Center-forbindelse og kladdetest.
-Last activity: 2026-12-16 — 29/29 mål bestod lokalt. 63/63 SVG-filer svarede korrekt. W3TC viste 56/95 diskcache-træffere. WordPress viste 9 indlæg i kladde og 15 planlagte. Ingen masseændring af publicerede indlæg. Seneste dokumenterede CC-import var 21/29. Forbindelse, første måling, kladdeparitet og prøveleverance er stadig ikke verificeret.
+Last activity: 2026-12-17 — 29 søgeord og 29 forskellige mål-URL’er i projekt 3. Ingen gemte målinger. REST-adgang og 63 SVG-filer verificeret. Se 02-LIVE-20261217.md.
 
 Progress (GSD-planer): [███░░░░░░░] 33% — 2 af 6 planlagte planer gennemført (`01-01`, `02-01`); ikke ejerens hovedtal
 Progress (checkliste, nævner 39): 26/39 ✓ = 66,7 % pr. 10/12 — GSD 1 26/26, GSD 2 0/3, GSD 3 0/3, GSD 4 0/5, GSD 5 0/2. Genberegn med `python3 tools/roadmap_status.py --gsd`.

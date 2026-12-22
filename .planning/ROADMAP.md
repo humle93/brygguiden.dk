@@ -37,7 +37,7 @@ Checklisten gentages ikke her — punkterne står i [`docs/ROADMAP.md`](../docs/
 | Fase | ✓ / punkter | % | Status |
 | --- | --- | --- | --- |
 | GSD 1 | 26/26 | 100 % | Complete (verificeret 10/12) |
-| GSD 2 | 0/3 | 0 % | `human_needed` — repo-del `02-01` verificeret; live-plan `02-02` afventer ejerens WP app-kode |
+| GSD 2 | 0/3 | 0 % | `human_needed` — repo-del `02-01` verificeret; live-plan `02-02` mangler måling og dokumenteret prøveleverance |
 | GSD 3 | 0/3 | 0 % | Planlagt (`03-01-PLAN.md`) — afventer GSD 2 & ejerens CMP/GSC-opsætning |
 | GSD 4 | 0/5 | 0 % | Planlagt (`04-01-PLAN.md`) — `assets/ads.txt` repo-paritet løst i `deba0b7`; live/UI afventer GSD 3 & ejer |
 | GSD 5 | 0/2 | 0 % | Planlagt (`05-01-PLAN.md`) — afventer billedaudit, WP-/kømatch og livebevis |
@@ -74,6 +74,9 @@ Plans:
 - [x] 01-01: Kør fuld kladde-, schema-, brand-, unit-test- og read-only live-HTTP-verifikation og dokumentér baseline
 
 ### Phase 2: Command Center App-Kode & 29 Søgeord
+
+**Kontrol 17/12 2026.** Projekt 3 har 29/29 mål og 0/29 målinger. WP REST virker. De 45 udgivne og 14 planlagte sider blev bevaret. Se [livekontrol](phases/02-command-center-og-29-soegeord/02-LIVE-20261217.md).
+
 **Goal**: Etablere verificeret WordPress-forbindelse fra Command Center via applikationsadgangskode, forberede og importere de 29 prioriterede søgeord med første måling, aktivere kladde-først-flowet *Indholdsmaskinen*, uploade de 63 SVG-figurer til WP uploads og skifte W3TC objektcache (`docs/ROADMAP.md` 3.3–3.5, `docs/CACHING.md`).
 **Depends on**: Phase 1
 **Requirements**: [CMD-01, CMD-02, CMD-03, CMD-04]

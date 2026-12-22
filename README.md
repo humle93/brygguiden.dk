@@ -24,4 +24,8 @@ Grundteksterne til de første 14 sider ligger i [`humle93/steamgears-site`](http
 
 Hele verifikationen kører med ét kald: `python3 tools/verify.py` (tests, `php -l`, kompilering, links, push-script, PHP-struktur og beregnet roadmap-status). Broens, sitebyggets og søgeordseksportens tests kan også køres alene: `python3 -m unittest discover -s tools/tests`.
 
-Sitet kan også køres helt statisk: `python3 tools/build_site.py --check` bygger `site/` ud fra de 63 forbrugerkladder, som push-scriptet sender til WordPress — 63 sider (inkl. `/udstyrs-finder/`, `/kaffe-beregner/` og `/kaffeabonnement-sammenligner/`), forside, 404, sitemap, robots og OG-billeder — og `.github/workflows/site.yml` verificerer på push/PR og publicerer mappen til GitHub Pages ved push til `main`. Siderne ligger i git som kladder, indtil de udrulles.
+Sitet kan også køres helt statisk: `python3 tools/build_site.py --check` bygger `site/` ud fra de 63 forbrugerkladder, som push-scriptet sender til WordPress — 63 sider (inkl. `/udstyrs-finder/`, `/kaffe-beregner/` og `/kaffeabonnement-sammenligner/`), forside, 404, sitemap, robots og OG-billeder — og `.github/workflows/site.yml` verificerer på push/PR og publicerer mappen til GitHub Pages ved push til `main`. Siderne ligger i git som kladder, indtil de udrulles.## Planer og prioritering
+
+- [Business, keywords og AEO (17/12/2026)](docs/BUSINESS-SEO-AEO-PLAN-2026-12-17.md) — samlet forretningsmodel, seed-prioritering og målbare gates.
+
+
