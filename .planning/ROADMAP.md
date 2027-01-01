@@ -151,3 +151,17 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 29/29 mål bestod lokalt. 63/63 SVG-filer svarede korrekt. W3TC viste 56/95 diskcache-træffere. WordPress viste 9 indlæg i kladde og 15 planlagte. Ingen masseændring af publicerede indlæg. Seneste dokumenterede CC-import var 21/29. Forbindelse, første måling, kladdeparitet og prøveleverance er stadig ikke verificeret.
 
 17 af 18 planlagte /go/-stier gav HTTP 307 med korrekt Partner-Ads-kode via ThirstyAffiliates. 12 eksisterende links fik ændret statuskode, og 5 nye fik KitchenOne-destinationer. Timemore C3 afventer gyldig produktside. Ingen salg eller provision verificeret. AI Engine er deaktiveret. security.txt er aktiv. MU-plugin ligger lokalt i deploy/, da serveren afviste PHP-upload uden for sandkassen. /kaffeabonnementer/ giver fortsat 404.
+
+## Live-scan 1. januar 2027
+
+**Faktisk tilstand målt live over HTTPS + WP REST (1. januar 2027):**
+
+- **Publiceret indhold:** `133` publicerede indlæg og `21` sider (`0` uden udvalgt billede og `0` under 300 ord i de første 100 indlæg).
+- **Teknisk bundlag (`HTTP 200`):** `/`, `/robots.txt`, `/sitemap_index.xml`, `/ads.txt` (`pub-3051998776166018`), `/llms.txt` og `/.well-known/security.txt` (`kontakt@brygguiden.dk`). `1` canonical, `1` meta-description, `1` H1 og `cmplz_blocking=True` på både forside og seneste indlæg.
+- **Værktøjer og tidligere 404-stier (`HTTP 200`):** `/kaffe-beregner/`, `/udstyrs-finder/`, `/kaffeabonnement-sammenligner/` (samt `/abonnement-sammenligner/` → redirect til `/kaffeabonnement-sammenligner/`), `/kaffens-formaling/`, `/hvorfor-smager-kaffe-sur-eller-bitter/` og `/afkalkning-af-kaffemaskine/`.
+- **Affiliate (`/go/`):** `/go/timemore-c3/` svarer nu `HTTP 307` videre til Partner-Ads (`partnerid=58095`).
+- **Åbne krav (kun det, der reelt mangler — jf. `command-center/.planning/PORTFOLIO-GSD-ORDER.md`):**
+  1. **GSD 2 (`02-02`):** `mwai/v1` og `mwai-ui/v1` optræder igen i `/wp-json/` — bekræft og deaktivér `ai-engine` (rør aldrig `novamira`). Indsæt `SERPAPI_KEY` i Command Centers `.env`, så de 29 importerede søgeord i `p3.db` får første placeringsmåling, og gennemfør én verificeret prøveleverance (kladde) i *Indholdsmaskinen*.
+  2. **GSD 3–4 (`03-01` / `04-01`):** Aflæs Googles præcise AdSense-afslagsgrund fra 17./27. december i Politikcenter/Websites, kontrollér Rank Math-sitemappet mod GSC for eventuelle omdirigerede URL'er, mål mobil Core Web Vitals, og genindsend først AdSense-vurdering når årsagen er lukket.
+  3. **GSD 5 (`05-01`):** Gennemgå Prio 3-kladden fra 26/12 (kaffemaskine til bil og camping, 12V), genbrug eksisterende billeder (ingen betalte AI-billedkald) og kør Dag-90 evaluering.
+
